@@ -42,6 +42,7 @@ Small touches: achievement toasts as you reach each camp, scroll reveals, tilt a
 * History is a second carousel built from the same `carousel()` function in `main.js` as Travel. Each stop is a `.hist__stop` button with its own `data-photos`, so a new one only needs a photo and a short line of text.
 * The "What surprised you about me the most?" form builds a `mailto:` link from the email address already on the page, so nothing is stored and no third party is involved. If a hosted form service is wanted later, swap the handler in the question block near the end of `main.js`.
 * The Music tile links to the Spotify playlist, with the tracking parameters (`si`, `utm_source`, `pi`) trimmed off the copied share link.
+* The altitude tracker at the bottom left follows the scroll in both directions. The camp count is how many camps have gone past the reading line, so it falls again when you scroll back up. Base Camp holds Houston's 80 ft, and the Let's build together section carries the altitude down to 0 ft at the very bottom of the page.
 * The mountain art is a flat SVG in the hero of `index.html`. The camp list (names and altitudes) lives in the `data-camp`, `data-alt`, and `data-name` attributes on each section.
 
 ## How to Run Locally

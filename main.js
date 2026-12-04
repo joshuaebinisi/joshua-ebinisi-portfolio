@@ -319,8 +319,13 @@
     camps.forEach(function (el) {
       pts.push({ y: el.getBoundingClientRect().top + window.scrollY, a: +el.getAttribute('data-alt') });
     });
-    pts.push({ y: docH, a: BASE_FT });
-    var alt = BASE_FT;
+    /* base camp is Houston at 80 ft, and the Let's build together section carries on down to sea level so the page ends at 0 ft */
+    var maxRef = docH - window.innerHeight * 0.65; /* the furthest the reading line can go */
+    var contact = document.getElementById('contact');
+    var contactTop = contact ? contact.getBoundingClientRect().top + window.scrollY : maxRef;
+    pts.push({ y: Math.min(contactTop, maxRef - 1), a: BASE_FT });
+    pts.push({ y: maxRef, a: 0 });
+    var alt = 0;
     for (var i = 0; i < pts.length - 1; i++) {
       if (ref >= pts[i].y && ref < pts[i + 1].y) {
         var span = pts[i + 1].y - pts[i].y || 1;
@@ -329,8 +334,15 @@
       }
     }
     if (ref < pts[0].y) alt = SUMMIT_FT;
+    if (ref >= pts[pts.length - 1].y) alt = 0;
     hudAlt.textContent = fmt(alt);
-    hudFill.style.setProperty('--p', (1 - (alt - BASE_FT) / (SUMMIT_FT - BASE_FT)).toFixed(3));
+    hudFill.style.setProperty('--p', (1 - alt / SUMMIT_FT).toFixed(3));
+    /* the camp count follows the scroll in both directions: every camp whose top has gone past the reading line counts */
+    if (hudCamps) {
+      var line = window.innerHeight * 0.45, passed = 0;
+      camps.forEach(function (el) { if (el.getBoundingClientRect().top <= line) passed++; });
+      hudCamps.textContent = passed;
+    }
   };
 
   var mark = function (n) {
@@ -343,7 +355,6 @@
     seen[n] = true;
     seenCount++;
     mark(n);
-    if (hudCamps) hudCamps.textContent = seenCount;
     toast('Camp ' + (n < 10 ? '0' + n : n) + ' reached', el.getAttribute('data-name') + ' \u00B7 ' + fmt(el.getAttribute('data-alt')) + ' ft', '\u25B2');
     if (seenCount === TOTAL_CAMPS) {
       setTimeout(function () { toast('Mountain cleared', 'All 8 camps visited', '\u2726'); }, 3900);
