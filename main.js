@@ -563,7 +563,8 @@
         var k = KINDS[i];
         if (!el.matches(k.sel)) continue;
         if (k.type !== 'data') return { kind: k.kind, type: k.type, sel: k.sel };
-        return { kind: el.getAttribute('data-pull'), type: el.classList.contains('travel__card') ? 'photo' : 'feature', sel: k.sel };
+        var isPhoto = el.classList.contains('travel__card') || el.classList.contains('hist__stop');
+        return { kind: el.getAttribute('data-pull'), type: isPhoto ? 'photo' : 'feature', sel: k.sel };
       }
       return null;
     };
@@ -605,7 +606,8 @@
       } else if (k.type === 'photo') {
         /* a travel card: the picture (or the state mark) fills the card, with a row of thumbnails when there is more than one */
         title = (el.getAttribute('aria-label') || '').split(', pull')[0];
-        var status = el.querySelector('.travel__st').textContent;
+        var isHist = el.classList.contains('hist__stop'); /* a history stop captions the card with its own line */
+        var status = isHist ? '' : el.querySelector('.travel__st').textContent;
         var items = travelMedia(el);
         var frame = document.createElement('div');
         frame.className = 'pull__photo';
@@ -635,7 +637,7 @@
               node.alt = m.alt;
             }
             frame.appendChild(node);
-            note.textContent = status + ' · ' + m.alt;
+            note.textContent = isHist ? el.querySelector('.hist__text').textContent : status + ' · ' + m.alt;
             buttons.forEach(function (b, j) { if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
           };
           if (items.length > 1) {
