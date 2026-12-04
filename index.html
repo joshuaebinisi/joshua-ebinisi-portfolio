@@ -106,8 +106,6 @@
 
           <p class="hero__lead">
             <b>Computer Engineering</b> student and <b>aspiring Quantitative Analyst</b>.
-            I write the code, backtest the strategy, and model
-            the risk behind decisions that have to be right.
           </p>
 
           <div class="hero__socials">
@@ -156,8 +154,10 @@
               </g>
 
               <g class="peak__clouds" aria-hidden="true">
-                <g class="peak__cloud peak__cloud--1"><ellipse cx="90" cy="110" rx="46" ry="11"/><ellipse cx="116" cy="102" rx="26" ry="10"/></g>
-                <g class="peak__cloud peak__cloud--2"><ellipse cx="545" cy="70" rx="40" ry="10"/><ellipse cx="524" cy="63" rx="22" ry="9"/></g>
+                <g class="peak__cloud peak__cloud--1"><ellipse cx="50" cy="110" rx="46" ry="11"/><ellipse cx="76" cy="102" rx="26" ry="10"/></g>
+                <g class="peak__cloud peak__cloud--2"><ellipse cx="50" cy="66" rx="40" ry="10"/><ellipse cx="29" cy="59" rx="22" ry="9"/></g>
+                <g class="peak__cloud peak__cloud--3"><ellipse cx="50" cy="150" rx="52" ry="12"/><ellipse cx="80" cy="141" rx="28" ry="11"/></g>
+                <g class="peak__cloud peak__cloud--4"><ellipse cx="50" cy="32" rx="34" ry="8"/><ellipse cx="68" cy="26" rx="18" ry="7"/></g>
               </g>
 
               <g class="peak__main" clip-path="url(#mtnClip)">
@@ -206,6 +206,21 @@
                 <line x1="320" y1="40" x2="320" y2="8"/>
                 <path d="M320 8 L352 18 L320 28 Z"/>
               </g>
+
+              <g class="peak__man is-top" id="peakMan" aria-hidden="true">
+                <rect class="man__hit" x="-18" y="-56" width="36" height="60"/>
+                <g class="man__say"><rect x="20" y="-64" width="104" height="20" rx="10"/><text x="72" y="-50" text-anchor="middle">Joshua Ebinisi</text></g>
+                <g transform="scale(1.3)">
+                  <g class="man__pose">
+                    <g transform="translate(0,-13)"><g class="man__limb man__leg man__leg--l"><line x1="0" y1="0" x2="0" y2="13"/></g></g>
+                    <g transform="translate(0,-13)"><g class="man__limb man__leg man__leg--r"><line x1="0" y1="0" x2="0" y2="13"/></g></g>
+                    <line class="man__torso" x1="0" y1="-13" x2="0" y2="-26"/>
+                    <circle class="man__head" cx="0" cy="-32" r="5.2"/>
+                    <g transform="translate(0,-24)"><g class="man__limb man__arm man__arm--l"><line x1="0" y1="0" x2="0" y2="11"/></g></g>
+                    <g transform="translate(0,-24)"><g class="man__limb man__arm man__arm--r"><line x1="0" y1="0" x2="0" y2="11"/></g></g>
+                  </g>
+                </g>
+              </g>
             </svg>
           </div>
 
@@ -213,7 +228,7 @@
         <li><a href="#pnc" data-i="0" data-label="PNC Quant Analytics" data-ft="12,260"><span class="n">01</span><span class="t">PNC Quant Analytics<small>Summer 2026 &middot; 12,260 ft</small></span></a></li>
         <li><a href="#hackathon" data-i="1" data-label="Data for Good Hackathon" data-ft="10,520"><span class="n">02</span><span class="t">Data for Good Hackathon<small>JPMorganChase x NBPA &middot; 10,520 ft</small></span></a></li>
         <li><a href="#programs" data-i="2" data-label="Programs" data-ft="8,780"><span class="n">03</span><span class="t">Programs<small>SEO and CodePath &middot; 8,780 ft</small></span></a></li>
-        <li><a href="#projects" data-i="3" data-label="Projects" data-ft="7,040"><span class="n">04</span><span class="t">Projects<small>Four builds &middot; 7,040 ft</small></span></a></li>
+        <li><a href="#projects" data-i="3" data-label="Projects" data-ft="7,040"><span class="n">04</span><span class="t">Projects<small>Six builds &middot; 7,040 ft</small></span></a></li>
         <li><a href="#trading" data-i="4" data-label="Trading Desk" data-ft="5,300"><span class="n">05</span><span class="t">Trading Desk<small>Backtests and order flow &middot; 5,300 ft</small></span></a></li>
         <li><a href="#studio" data-i="5" data-label="Content" data-ft="3,560"><span class="n">06</span><span class="t">Content<small>Short-form &middot; 3,560 ft</small></span></a></li>
         <li><a href="#leadership" data-i="6" data-label="Leadership" data-ft="1,820"><span class="n">07</span><span class="t">Leadership<small>NSBE and service &middot; 1,820 ft</small></span></a></li>
@@ -261,6 +276,7 @@
           <div><b>3.73</b><span class="mono mono--dim">GPA &middot; Honors Program</span></div>
           <div><b>3</b><span class="mono mono--dim">Languages in production</span></div>
         </dl>
+        <p class="thesis__note">I write the code, backtest the strategy, and model the risk behind decisions that have to be right.</p>
       </div>
     </section>
 
@@ -397,6 +413,40 @@
           <span class="kicker">Projects</span>
         </div>
         <div class="grid projects">
+          <article class="project interactive-card">
+            <div class="project__head">
+              <h4 class="project__name">BTC Options<br/>Heston Model</h4>
+              <span class="mono mono--xs mono--dim">Dec 2026</span>
+            </div>
+            <ul class="project__desc project__desc--list">
+              <li>Priced Bitcoin options with Black-Scholes, Heston stochastic volatility, and Heston with jumps, then fit each one to the live Deribit option chain</li>
+              <li>Heston reproduces the downside skew that a single volatility number cannot, cutting the 84-day error from 8.57 to 0.72 volatility points in sample</li>
+              <li>Checked the pricing against put-call parity, finite-difference Greeks, and Monte Carlo, and wrote down where the fit leans on its parameter bounds</li>
+            </ul>
+            <div class="stat-row">
+              <div class="stat"><b class="pos">0.72</b><span>Vol-point fit error</span></div>
+              <div class="stat"><b>133</b><span>Live Deribit quotes</span></div>
+            </div>
+            <div class="method"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">pytest</span></div>
+          </article>
+
+          <article class="project interactive-card">
+            <div class="project__head">
+              <h4 class="project__name">Bond Pricer<br/>Treasury Yield Curve</h4>
+              <span class="mono mono--xs mono--dim">Dec 2026</span>
+            </div>
+            <ul class="project__desc project__desc--list">
+              <li>Bootstrapped a discount curve from the US Treasury daily par yield curve, then priced bonds and a 10-week bill off it</li>
+              <li>Computed clean and dirty price, yield, duration, convexity, and DV01, and showed how a wide bid-ask turns into price uncertainty through DV01</li>
+              <li>Tested that par bonds reprice at 100, yields round trip, and a parallel shift matches DV01</li>
+            </ul>
+            <div class="stat-row">
+              <div class="stat"><b class="pos">5</b><span>Bonds priced</span></div>
+              <div class="stat"><b>0.0774</b><span>DV01, 10y 5% bond</span></div>
+            </div>
+            <div class="method"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">pytest</span></div>
+          </article>
+
           <article class="project interactive-card">
             <div class="project__head">
               <h4 class="project__name">ThesisLedger</h4>
@@ -793,8 +843,7 @@
                 <div class="lo-air__copy">
                   <span class="lo-tile__label">Flying</span>
                   <h4 class="lo-tile__title">Watch me in the sky</h4>
-                  <p class="lo-tile__text">I have flown a plane before, and I have 30 minutes under my belt. The next adventurous thing on my list is paragliding.</p>
-                  <div class="lo-links"><span class="tag tag--hot">Next adventure</span><span class="tag">Paragliding</span></div>
+                  <p class="lo-tile__text">I have flown a plane before, and I have 30 minutes under my belt.</p>
                 </div>
                 <figure class="lo-air__clip">
                   <video controls playsinline loop preload="none" poster="assets/travel/flight-poster.jpg" aria-label="A short clip from the cockpit during my flight">
@@ -811,37 +860,37 @@
                 </div>
                 <div class="travel travel--hist" id="hist">
                   <div class="travel__track" id="histTrack">
-                  <button class="hist__stop" type="button" data-pull="History" data-pull-group="history" data-photos="old-stone-house" data-alts="The Old Stone House, built in 1765" aria-label="Old Stone House, pull the card out">
+                  <button class="hist__stop" type="button" data-pull="History" data-pull-group="history" data-photos="old-stone-house" data-alts="The Old Stone House, built in 1765" aria-label="Old Stone House, pull the card out" data-url="https://www.nps.gov/places/old-stone-house.htm">
                     <span class="hist__photo"><img src="assets/travel/old-stone-house.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async" /></span>
                     <span class="hist__yr">1765</span>
                     <span class="hist__name">Old Stone House</span>
                     <span class="hist__text">Built in 1765, the oldest building still standing in DC.</span>
                   </button>
-                  <button class="hist__stop" type="button" data-pull="History" data-pull-group="history" data-photos="georgetown-university" data-alts="Georgetown University, founded in 1789" aria-label="Georgetown University, pull the card out">
+                  <button class="hist__stop" type="button" data-pull="History" data-pull-group="history" data-photos="georgetown-university" data-alts="Georgetown University, founded in 1789" aria-label="Georgetown University, pull the card out" data-url="https://www.georgetown.edu">
                     <span class="hist__photo"><img src="assets/travel/georgetown-university.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async" /></span>
                     <span class="hist__yr">1789</span>
                     <span class="hist__name">Georgetown University</span>
                     <span class="hist__text">Founded in 1789, one of the oldest universities in the country.</span>
                   </button>
-                  <button class="hist__stop" type="button" data-pull="History" data-pull-group="history" data-photos="painted-ceiling" data-alts="Inside Dumbarton Oaks" aria-label="Dumbarton Oaks, pull the card out">
+                  <button class="hist__stop" type="button" data-pull="History" data-pull-group="history" data-photos="painted-ceiling" data-alts="Inside Dumbarton Oaks" aria-label="Dumbarton Oaks, pull the card out" data-url="https://www.doaks.org">
                     <span class="hist__photo"><img src="assets/travel/painted-ceiling.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async" /></span>
                     <span class="hist__yr">1944</span>
                     <span class="hist__name">Dumbarton Oaks</span>
                     <span class="hist__text">The Georgetown estate where delegations met in 1944 to plan the United Nations.</span>
                   </button>
-                  <button class="hist__stop" type="button" data-pull="History" data-pull-group="history" data-photos="jazz-set" data-alts="Live jazz at Blues Alley" aria-label="Blues Alley, pull the card out">
+                  <button class="hist__stop" type="button" data-pull="History" data-pull-group="history" data-photos="jazz-set" data-alts="Live jazz at Blues Alley" aria-label="Blues Alley, pull the card out" data-url="https://www.bluesalley.com">
                     <span class="hist__photo"><img src="assets/travel/jazz-set.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async" /></span>
                     <span class="hist__yr">1965</span>
                     <span class="hist__name">Blues Alley</span>
                     <span class="hist__text">A Georgetown jazz club open since 1965, and one of the oldest in the country.</span>
                   </button>
-                  <button class="hist__stop" type="button" data-pull="History" data-pull-group="history" data-photos="kennedy-center-flags" data-alts="The Hall of Nations at the Kennedy Center" aria-label="Kennedy Center, pull the card out">
+                  <button class="hist__stop" type="button" data-pull="History" data-pull-group="history" data-photos="kennedy-center-flags" data-alts="The Hall of Nations at the Kennedy Center" aria-label="Kennedy Center, pull the card out" data-url="https://www.kennedy-center.org">
                     <span class="hist__photo"><img src="assets/travel/kennedy-center-flags.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async" /></span>
                     <span class="hist__yr">1971</span>
                     <span class="hist__name">Kennedy Center</span>
                     <span class="hist__text">Opened in 1971, with the flags of the countries the US recognizes hanging in its Hall of Nations.</span>
                   </button>
-                  <button class="hist__stop" type="button" data-pull="History" data-pull-group="history" data-photos="o-museum" data-alts="Inside the O Museum in the Mansion" aria-label="O Museum in the Mansion, pull the card out">
+                  <button class="hist__stop" type="button" data-pull="History" data-pull-group="history" data-photos="o-museum" data-alts="Inside the O Museum in the Mansion" aria-label="O Museum in the Mansion, pull the card out" data-url="https://www.omuseum.org">
                     <span class="hist__photo"><img src="assets/travel/o-museum.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async" /></span>
                     <span class="hist__yr">1980</span>
                     <span class="hist__name">O Museum in the Mansion</span>
@@ -981,7 +1030,7 @@
           </div>
           <div class="foot__col" style="align-items:flex-end;text-align:right;">
             <a class="to-top mono mono--xs" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
-            <span class="mono mono--xs mono--dim">Designed and built by Joshua Ebinisi. &copy; 2026</span>
+            <span class="mono mono--xs mono--dim">Designed and built by Joshua Ebinisi. &copy; <span data-year>2026</span></span>
           </div>
         </footer>
       </div>

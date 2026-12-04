@@ -45,7 +45,7 @@
   --mtn-a: #2b2f2f;
   --mtn-b: #363b3b;
   --mtn-snow: #edebe7;
-  --mtn-cloud: #2a2d2d;
+  --mtn-cloud: #3a3f3f;
   --mtn-ridge: rgba(223, 221, 217, .1);
   --mtn-edge: rgba(223, 221, 217, .3);
 
@@ -516,9 +516,13 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 .peak__far path { fill: var(--mtn-far); }
 .peak__cloud ellipse { fill: var(--mtn-cloud); }
-.peak__cloud--1 { animation: cloudDrift 26s ease-in-out infinite alternate; }
-.peak__cloud--2 { animation: cloudDrift 34s ease-in-out infinite alternate-reverse; }
-@keyframes cloudDrift { from { transform: translateX(-26px); } to { transform: translateX(34px); } }
+/* the clouds travel all the way across the picture and come back round at the left */
+.peak__cloud { animation: cloudPass 70s linear infinite; }
+.peak__cloud--1 { animation-duration: 64s; animation-delay: -18s; }
+.peak__cloud--2 { animation-duration: 92s; animation-delay: -61s; }
+.peak__cloud--3 { animation-duration: 54s; animation-delay: -40s; }
+.peak__cloud--4 { animation-duration: 118s; animation-delay: -9s; }
+@keyframes cloudPass { from { transform: translateX(-140px); } to { transform: translateX(780px); } }
 
 .peak__band { cursor: pointer; outline: none; }
 .peak__band rect {
@@ -550,6 +554,41 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .peak__flag line { stroke: var(--color--off-white-darker); stroke-width: 2; }
 .peak__flag path { fill: var(--color--orange); transform-origin: 320px 18px; animation: flagWave 2.2s ease-in-out infinite; }
 @keyframes flagWave { 50% { transform: skewY(-6deg) scaleX(.9); } }
+
+/* the stick man: stands by the flag with an arm in the air, slides down to the layer you point at and climbs back up when you point higher or let go */
+.peak__man { transform: translate(335px, 68px); transition: transform .8s cubic-bezier(.45, 0, .2, 1); pointer-events: none; }
+.peak__man.is-top { pointer-events: all; }
+.man__hit { fill: transparent; }
+.peak__man line, .peak__man circle { stroke: var(--color--off-white); stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.man__pose, .man__limb { transition: transform .35s ease; }
+.man__leg--l { transform: rotate(4deg); }
+.man__leg--r { transform: rotate(-4deg); }
+.man__arm--l { transform: rotate(16deg); }
+.man__arm--r { transform: rotate(-138deg); }
+.peak__man.is-top .man__arm--r { animation: manWave 1.5s ease-in-out infinite; }
+@keyframes manWave { 0%, 100% { transform: rotate(-126deg); } 50% { transform: rotate(-152deg); } }
+.peak__man.is-slide .man__pose { transform: rotate(-30deg); }
+.peak__man.is-slide .man__leg--l { transform: rotate(-58deg); }
+.peak__man.is-slide .man__leg--r { transform: rotate(-42deg); }
+.peak__man.is-slide .man__arm--l { transform: rotate(148deg); }
+.peak__man.is-slide .man__arm--r { transform: rotate(-148deg); }
+/* climbing is a lean into the slope with the legs braced and still, and the arms pulling hand over hand */
+.peak__man.is-climb .man__pose { animation: manPull .9s ease-in-out infinite; }
+.peak__man.is-climb .man__leg--l { transform: rotate(34deg); }
+.peak__man.is-climb .man__leg--r { transform: rotate(-22deg); }
+.peak__man.is-climb .man__arm--l { animation: manReachA .9s ease-in-out infinite; }
+.peak__man.is-climb .man__arm--r { animation: manReachB .9s ease-in-out infinite; }
+@keyframes manPull { 0%, 100% { transform: rotate(-18deg) translateY(0); } 50% { transform: rotate(-18deg) translateY(-2.5px); } }
+@keyframes manReachA { 0%, 100% { transform: rotate(158deg); } 50% { transform: rotate(40deg); } }
+@keyframes manReachB { 0%, 100% { transform: rotate(40deg); } 50% { transform: rotate(158deg); } }
+.peak__man.is-hold .man__pose { transform: rotate(-10deg); }
+.peak__man.is-hold .man__arm--l { transform: rotate(40deg); }
+.peak__man.is-hold .man__arm--r { transform: rotate(-40deg); }
+/* the name shows when you point at him up by the flag */
+.man__say { opacity: 0; transform: translateY(5px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+.man__say rect { fill: var(--color--charcoal); stroke: var(--color--orange); stroke-width: 1.2; }
+.man__say text { font-family: var(--font--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; fill: var(--color--white); }
+.peak__man.is-top:hover .man__say { opacity: 1; transform: none; }
 
 /* label that follows the pointer over the mountain */
 .peak__tip {
@@ -763,6 +802,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .thesis__text .sub { color: var(--color--dim); }
 .thesis__meta { grid-column: 3 / -1; margin-top: clamp(1.5rem,3vw,2.5rem); display:flex; gap: clamp(1.5rem,4vw,4rem); flex-wrap: wrap; }
 .thesis__meta div { display:flex; flex-direction:column; gap:.3rem; }
+.thesis__note { grid-column: 3 / -1; margin: 0; max-width: 52ch; font-size: .8rem; line-height: 1.5; color: var(--color--dim); }
 .thesis__meta b { font-family: var(--font--main); font-size: clamp(1.6rem,3vw,2.4rem); text-transform: uppercase; color: var(--color--white); font-weight:700; }
 
 /* =============================================================
@@ -1831,6 +1871,8 @@ html.is-pulling { overflow: hidden; }
 .pull__facts dt { font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--color--dim); margin-bottom: .3rem; }
 .pull__facts dd { margin: 0; font-weight: 500; }
 .pull__facts dd.pos { color: var(--color--orange); font-family: var(--font--main); font-weight: 700; font-size: 1.7rem; line-height: 1; }
+.pull__link { align-self: flex-start; font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--color--orange); border-bottom: 1px solid var(--color--orange); padding-bottom: .15rem; }
+.pull__link:hover, .pull__link:focus-visible { color: var(--color--white); }
 .pull__note { font-family: var(--font--mono); font-size: .6875rem; line-height: 1.5; letter-spacing: .04em; color: var(--color--dim); }
 
 .pull__backframe {
@@ -1851,7 +1893,7 @@ html.is-pulling { overflow: hidden; }
 /* the "you bagged one" glow: a soft orange aura and two rings that burst out when the card lands */
 .pull__glow {
   position: absolute; inset: 0; border-radius: 24px; pointer-events: none; opacity: 0;
-  box-shadow: 0 0 44px 6px rgba(204, 100, 55, .4);
+  box-shadow: 0 0 32px 2px rgba(204, 100, 55, .24);
 }
 .pull__ring {
   position: absolute; inset: -6%; border: 2px solid var(--color--orange); border-radius: 36px; pointer-events: none; opacity: 0;
@@ -1859,8 +1901,8 @@ html.is-pulling { overflow: hidden; }
 .pull.is-bagged .pull__glow { animation: pullGlow 2.8s ease-in-out .35s infinite; }
 .pull.is-bagged .pull__ring { animation: pullRing 1.2s cubic-bezier(.2, .7, .3, 1) .15s both; }
 .pull.is-bagged .pull__ring--2 { animation-delay: .4s; }
-@keyframes pullGlow { 0%, 100% { opacity: .15; } 50% { opacity: .55; } }
-@keyframes pullRing { from { opacity: .5; scale: .85; } to { opacity: 0; scale: 1.45; } }
+@keyframes pullGlow { 0%, 100% { opacity: .08; } 50% { opacity: .32; } }
+@keyframes pullRing { from { opacity: .28; scale: .85; } to { opacity: 0; scale: 1.45; } }
 
 /* travel cards pulled out: the picture (or the state mark) fills the card */
 .pull__body--photo { gap: .8rem; }
@@ -1893,6 +1935,7 @@ html.is-pulling { overflow: hidden; }
 :root[data-theme="light"] .camp-tag,
 :root[data-theme="light"] .lo-tile__label,
 :root[data-theme="light"] .lo-genres dt,
+:root[data-theme="light"] .pull__link,
 :root[data-theme="light"] .hist__yr,
 :root[data-theme="light"] .travel__st,
 :root[data-theme="light"] .toast__t,
@@ -1952,6 +1995,7 @@ html.is-pulling { overflow: hidden; }
   .thesis__glyph { grid-column: 1 / -1; }
   .thesis__text { grid-column: 1 / -1; }
   .thesis__meta { grid-column: 1 / -1; }
+  .thesis__note { grid-column: 1 / -1; }
 
   .row { grid-template-columns: 1fr; gap: .7rem; }
   .row__geo { text-align: left; }

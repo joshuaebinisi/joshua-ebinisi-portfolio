@@ -4,6 +4,9 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* the copyright year in the footer follows the visitor's calendar, so it turns to 2027 on its own on January 1 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (el) { el.textContent = new Date().getFullYear(); });
+
   /* ---- Sticky nav state ---- */
   var nav = document.getElementById('nav');
   var onScroll = function () {
@@ -400,8 +403,30 @@
   var peak = document.getElementById('peak');
   var tip = document.getElementById('peakTip');
   var stage = peak ? peak.querySelector('.peak__stage') : null;
+  /* the stick man slides down to the layer that is pointed at, climbs back up for a higher one, and goes home to the flag when nothing is pointed at */
+  var man = document.getElementById('peakMan');
+  var MAN_HOME = [335, 68];
+  var MAN_TRAIL = [[363, 150], [401, 210], [443, 270], [465, 330], [512, 390], [567, 450], [617, 510], [638, 541]]; /* feet on the right slope at each layer, and on the top edge of the last one so he never sinks into the mountain */
+  var manAt = -1, manSettle = null, manHomeTimer = null;
+  var manTo = function (i) {
+    if (!man || i === manAt) return;
+    var down = i > manAt; /* the flag counts as above layer 01 */
+    var pt = i < 0 ? MAN_HOME : MAN_TRAIL[i];
+    man.style.transform = 'translate(' + pt[0] + 'px, ' + pt[1] + 'px)';
+    man.classList.remove('is-top', 'is-slide', 'is-climb', 'is-hold');
+    man.classList.add(down ? 'is-slide' : 'is-climb');
+    manAt = i;
+    clearTimeout(manSettle);
+    manSettle = setTimeout(function () {
+      man.classList.remove('is-slide', 'is-climb');
+      man.classList.add(i < 0 ? 'is-top' : 'is-hold');
+    }, 820);
+  };
   var setHot = function (i, on) {
     [bands[i], legendLinks[i]].forEach(function (el) { if (el) el.classList.toggle('is-hot', on); });
+    clearTimeout(manHomeTimer);
+    if (on) manTo(i);
+    else manHomeTimer = setTimeout(function () { manTo(-1); }, 180);
   };
   var labelFor = function (i) {
     var a = legendLinks[i];
@@ -742,6 +767,16 @@
         if (thumbs) body.appendChild(thumbs);
         body.insertAdjacentHTML('beforeend', '<h3 class="aside-card__title">' + esc(title) + '</h3>');
         body.appendChild(note);
+        /* a history stop can carry the place's own website, shown under the description */
+        if (isHist && el.getAttribute('data-url')) {
+          var site = document.createElement('a');
+          site.className = 'pull__link';
+          site.href = el.getAttribute('data-url');
+          site.target = '_blank';
+          site.rel = 'noopener noreferrer';
+          site.innerHTML = 'Visit the website <span aria-hidden="true">&#8599;</span>';
+          body.appendChild(site);
+        }
       } else {
         body.innerHTML = el.innerHTML;
         if (k.type === 'feature') body.classList.add('pull__body--feature');
