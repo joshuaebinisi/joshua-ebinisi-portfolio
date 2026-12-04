@@ -115,6 +115,18 @@
     if (e.key === 'Escape' && nav.classList.contains('is-open')) setMenu(false);
   });
 
+  /* ---- Jump from Market talk to the question: scroll there, then put the cursor in the answer box ---- */
+  Array.prototype.forEach.call(document.querySelectorAll('.lo-jump'), function (a) {
+    a.addEventListener('click', function (e) {
+      var target = document.getElementById((a.getAttribute('href') || '').slice(1));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      var field = target.querySelector('textarea');
+      if (field) setTimeout(function () { field.focus({ preventScroll: true }); }, reduceMotion ? 0 : 700);
+    });
+  });
+
   /* ---- Seamless marquee: fill one half past the screen width, then repeat it so -50% loops cleanly. Copies are hidden from screen readers and the tab key ---- */
   var track = document.getElementById('marquee');
   if (track && track.firstElementChild) {

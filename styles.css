@@ -1251,6 +1251,17 @@ html.has-loader:not(.is-loaded) .peak { opacity: 0; transform: translateY(14px);
 .lo-tile__text { color: var(--color--off-white-darker); max-width: 62ch; }
 .lo-link { color: var(--color--white); border-bottom: 1px solid var(--color--orange); transition: color .2s ease; }
 .lo-link:hover, .lo-link:focus-visible { color: var(--color--orange); }
+/* a plain jump from one tile to the next, pinned to the foot of the tile */
+.lo-jump {
+  margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .85rem 1rem; border: 1px dashed var(--color--orange); border-radius: 10px;
+  font-family: var(--font--mono); font-size: var(--fs-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--color--orange);
+  transition: background-color .2s ease, color .2s ease, border-style .2s ease;
+}
+.lo-jump i { font-style: normal; display: inline-block; transition: translate .2s ease; }
+.lo-jump:hover, .lo-jump:focus-visible { background: var(--color--orange); color: var(--color--on-accent); border-style: solid; }
+.lo-jump:hover i, .lo-jump:focus-visible i { translate: 0 .2rem; }
+.lo-jump:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 3px; }
 .lo-genres { margin: .2rem 0 0; display: flex; flex-direction: column; gap: .6rem; }
 .lo-genres > div { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: .8rem; align-items: baseline; }
 .lo-genres dt { font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--color--orange); }
@@ -1886,6 +1897,7 @@ html.is-pulling { overflow: hidden; }
 :root[data-theme="light"] .camp-tag,
 :root[data-theme="light"] .lo-tile__label,
 :root[data-theme="light"] .lo-genres dt,
+:root[data-theme="light"] .lo-jump:not(:hover):not(:focus-visible),
 :root[data-theme="light"] .hist__yr,
 :root[data-theme="light"] .travel__st,
 :root[data-theme="light"] .toast__t,
