@@ -732,32 +732,17 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   will-change: transform;
   animation: marquee 32s linear infinite;
 }
-.marquee__track span {
-  font-family: var(--font--main);
-  text-transform: uppercase;
-  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
-  font-weight: 600;
-  letter-spacing: .01em;
-  padding-inline: clamp(1.1rem, 2.4vw, 2.2rem);
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(1.1rem, 2.4vw, 2.2rem);
-}
-.marquee__track span::after { content: "\2726"; color: var(--color--orange); font-size: .7em; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
-/* favorite quote: plain line, marker highlight on hover, the source shows with it */
-.quote { margin: 0; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.6rem; }
+/* favorite quote: slides across the band, the line you hover gets a marker highlight and the slide stops so the source link can be clicked */
+.marquee:hover .marquee__track, .marquee:focus-within .marquee__track { animation-play-state: paused; }
+.quote { margin: 0; flex: none; display: inline-flex; align-items: baseline; gap: 1.1rem; white-space: nowrap; padding-inline: clamp(2rem, 5vw, 4.5rem); }
 .quote__text { margin: 0; font-family: var(--font--main); text-transform: uppercase; font-weight: 600; font-size: clamp(1.1rem, 1.8vw, 1.6rem); letter-spacing: .01em; line-height: 1.25; }
 .quote__text span { padding: .08em .35em; margin-inline: -.35em; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-color .2s ease, color .2s ease; }
 .quote:hover .quote__text span, .quote:focus-within .quote__text span { background: var(--color--orange); color: var(--color--on-accent); }
 .quote__src { margin: 0; font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .12em; text-transform: uppercase; }
 .quote__src a { color: inherit; border-bottom: 1px solid var(--color--orange); }
 .quote__src a:hover, .quote__src a:focus-visible { border-bottom-width: 2px; }
-@media (hover: hover) {
-  .quote__src { opacity: 0; transition: opacity .2s ease; }
-  .quote:hover .quote__src, .quote:focus-within .quote__src { opacity: 1; }
-}
 
 /* =============================================================
    THESIS
@@ -1748,6 +1733,7 @@ html.has-cursor .cursor { opacity: .9; }
 @media (hover: hover) {
   .project.pullable:hover, .feature.pullable:hover, .travel__card.pullable:hover, .hist__stop.pullable:hover, .lo-snap.pullable:hover { border-color: var(--color--orange); box-shadow: 6px 6px 0 var(--color--orange); translate: -2px -3px; }
   .prog-item.pullable:hover { box-shadow: 0 0 0 1px var(--color--orange), 5px 5px 0 var(--color--orange); translate: -2px -3px; }
+  .rows .row.pullable:hover { background: var(--color--orange-dim); box-shadow: -4px 0 0 var(--color--orange); }
   .ledger tbody tr.pullable:hover > * { background: var(--color--orange-dim); }
   .ledger tbody tr.pullable:hover > th { box-shadow: inset 4px 0 0 var(--color--orange); }
 }
@@ -1797,6 +1783,11 @@ html.is-pulling { overflow: hidden; }
 .pull__body--prog ul { display: flex; flex-direction: column; gap: .75rem; }
 .pull__body--prog li { display: flex; gap: .7rem; font-size: var(--fs-small); color: var(--color--off-white-darker); }
 .pull__body--prog li::before { content: "\2192"; color: var(--color--orange); }
+/* a leadership row on the pulled card, stacked instead of in columns */
+.pull__body--row { gap: .7rem; }
+.pull__body--row .row__title { font-size: clamp(1.5rem, 4.4vw, 2rem); }
+.pull__body--row .row__body { font-size: var(--fs-small); }
+.pull__body--row .row__geo { text-align: left; white-space: normal; }
 .pull__facts { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.2rem; margin: 0; }
 .pull__facts dt { font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--color--dim); margin-bottom: .3rem; }
 .pull__facts dd { margin: 0; font-weight: 500; }

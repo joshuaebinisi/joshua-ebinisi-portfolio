@@ -115,9 +115,20 @@
     if (e.key === 'Escape' && nav.classList.contains('is-open')) setMenu(false);
   });
 
-  /* ---- Seamless marquee (duplicate track so -50% loops cleanly) ---- */
+  /* ---- Seamless marquee: fill one half past the screen width, then repeat it so -50% loops cleanly. Copies are hidden from screen readers and the tab key ---- */
   var track = document.getElementById('marquee');
-  if (track) track.innerHTML += track.innerHTML;
+  if (track && track.firstElementChild) {
+    var first = track.firstElementChild;
+    var copyOf = function () {
+      var c = first.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      Array.prototype.forEach.call(c.querySelectorAll('a'), function (a) { a.tabIndex = -1; });
+      return c;
+    };
+    var half = 1, reach = Math.max(window.screen.width || 0, window.innerWidth || 0);
+    while (track.getBoundingClientRect().width < reach && half < 12) { track.appendChild(copyOf()); half++; }
+    for (var d = 0; d < half; d++) track.appendChild(copyOf());
+  }
 
   /* ---- Floating star field in the hero, Ciridae-style ---- */
   var starField = document.getElementById('heroStars');
@@ -564,11 +575,12 @@
     var dialog = byId('pullDialog'), stage = byId('pullStage'), fly = byId('pullFly'), flt = byId('pullFloat');
     var card = byId('pullCard'), body = byId('pullBody'), numEl = byId('pullNum'), kindEl = byId('pullKind'), campEl = byId('pullCamp');
     var spinBtn = byId('pullSpin'), closeBtn = byId('pullClose');
-    var SRC = '.project, .prog-item, .ledger tbody tr, [data-pull]';
+    var SRC = '.project, .prog-item, .rows .row, .ledger tbody tr, [data-pull]';
     var KINDS = [
       { sel: '[data-pull]', type: 'data' }, /* the label comes from the attribute */
       { sel: '.project', kind: 'Project', type: 'clone' },
       { sel: '.prog-item', kind: 'Program', type: 'clone' },
+      { sel: '.rows .row', kind: 'Leadership', type: 'clone' },
       { sel: '.ledger tbody tr', kind: 'Strategy', type: 'strategy' }
     ];
     var kindOf = function (el) {
@@ -593,7 +605,7 @@
       el.tabIndex = 0;
       el.setAttribute('aria-haspopup', 'dialog');
       if (el.tagName !== 'TR' && el.tagName !== 'BUTTON') {
-        var t = el.querySelector('.project__name, .aside-card__title, .feature__role');
+        var t = el.querySelector('.project__name, .aside-card__title, .feature__role, .row__title');
         el.setAttribute('role', 'group');
         el.setAttribute('aria-label', (t ? textOf(t) : 'Card') + ', press Enter to pull the card out');
       }
@@ -680,9 +692,11 @@
         body.innerHTML = el.innerHTML;
         if (k.type === 'feature') body.classList.add('pull__body--feature');
         if (k.kind === 'Program') body.classList.add('pull__body--prog');
+        if (k.kind === 'Leadership') body.classList.add('pull__body--row');
         Array.prototype.forEach.call(body.querySelectorAll('[id], [tabindex]'), function (n) { n.removeAttribute('id'); n.removeAttribute('tabindex'); });
-        var h = body.querySelector('.project__name, .aside-card__title, .feature__role');
-        title = h ? textOf(h) : '';
+        var h = body.querySelector('.project__name, .aside-card__title, .feature__role, .row__title');
+        if (h && k.kind === 'Leadership' && h.firstChild) title = h.firstChild.textContent.trim(); /* the small line under the role stays out of the title */
+        else title = h ? textOf(h) : '';
       }
       var group = el.getAttribute('data-pull-group');
       var all = Array.prototype.slice.call(document.querySelectorAll(group ? '[data-pull-group="' + group + '"]' : k.sel))
