@@ -17,6 +17,7 @@
   <link rel="icon" type="image/png" href="globe favicon.png">
   <link rel="stylesheet" href="styles.css" />
   <script>
+    document.documentElement.classList.add('js');
     /* Apply saved theme before paint. Dark is the default. */
     try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
     /* Intro loader: plays on every load, never with reduced motion. The timeout is a failsafe. */
@@ -29,6 +30,7 @@
   </script>
 </head>
 <body>
+
 
   <!-- ===================== INTRO LOADER ===================== -->
   <div class="loader" id="loader" aria-hidden="true">
@@ -45,6 +47,7 @@
     </div>
   </div>
 
+
   <!-- ===================== NAV ===================== -->
   <header class="nav" id="nav">
     <a class="nav__mark" href="#top" aria-label="Joshua Ebinisi home">
@@ -57,6 +60,7 @@
         <a href="#trading">Trading</a>
         <a href="#studio">Studio</a>
         <a href="#leadership">Leadership</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">
@@ -76,7 +80,8 @@
     <a href="#trading"><span>02</span> Trading</a>
     <a href="#studio"><span>03</span> Studio</a>
     <a href="#leadership"><span>04</span> Leadership</a>
-    <a href="#contact"><span>05</span> Contact</a>
+    <a href="#about"><span>05</span> About</a>
+    <a href="#contact"><span>06</span> Contact</a>
     <div class="menu__foot">
       <a class="mono" href="https://github.com/joshuaebinisi" target="_blank" rel="noopener">GitHub &#8599;</a>
       <a class="mono" href="https://www.linkedin.com/in/joshua-ebinisi/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
@@ -86,30 +91,25 @@
 
   <main id="top">
 
-    <!-- ===================== HERO ===================== -->
+    <!-- ===================== HERO: THE MOUNTAIN ===================== -->
     <section class="hero" id="hero" aria-label="Introduction">
       <div class="hero__stars" id="heroStars" aria-hidden="true"></div>
-      <div class="hero__glow" aria-hidden="true"></div>
 
-      <div class="hero__corners wrap mono mono--xs" style="left:0;right:0;">
-        <span>Engineer the system</span>
-        <span>Model the market</span>
-      </div>
+      <div class="wrap hero__layout">
+        <div class="hero__intro">
+          <p class="kicker hero__eyebrow">Portfolio &middot; 2026-27</p>
 
-      <div class="wrap hero__main">
-        <p class="kicker hero__eyebrow">Portfolio &middot; 2026-27</p>
+          <h1 class="hero__title">
+            <span class="line-mask"><span>Joshua</span></span>
+            <span class="line-mask l2"><span><em>Ebinisi</em></span></span>
+          </h1>
 
-        <h1 class="hero__title">
-          <span class="line-mask"><span>Joshua</span></span>
-          <span class="line-mask l2"><span><em>Ebinisi</em></span></span>
-        </h1>
-
-        <div class="hero__aside">
           <p class="hero__lead">
             <b>Computer Engineering</b> student and <b>aspiring Quantitative Analyst</b>.
             I write the code, backtest the strategy, and model
             the risk behind decisions that have to be right.
           </p>
+
           <div class="hero__socials">
             <a class="btn" href="https://github.com/joshuaebinisi" target="_blank" rel="noopener">
               GitHub <span class="arw" aria-hidden="true">&#8599;</span>
@@ -121,37 +121,105 @@
               Resume <span class="arw" aria-hidden="true">&#8599;</span>
             </a>
           </div>
+
+          <dl class="hero__meta">
+            <div>
+              <dt>Base</dt>
+              <dd>Houston, TX</dd>
+            </div>
+            <div>
+              <dt>Study</dt>
+              <dd><span class="tooltip-trigger" data-tooltip="University of Houston">UH</span> <span class="tooltip-trigger" data-tooltip="Computer Engineering">CMP.ENG</span> Honors</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd class="accent">Quant Intern &middot; PNC 2026</dd>
+            </div>
+          </dl>
         </div>
-      </div>
 
-      <div class="wrap hero__foot">
-        <svg class="glyph" viewBox="0 0 150 92" fill="none" aria-hidden="true">
-          <line class="wick" x1="15" y1="20" x2="15" y2="74"/>
-          <rect class="body" x="9"  y="40" width="12" height="22"/>
-          <line class="wick" x1="47" y1="14" x2="47" y2="70"/>
-          <rect class="body" x="41" y="30" width="12" height="26"/>
-          <line class="wick" x1="79" y1="8"  x2="79" y2="60"/>
-          <rect class="body up" x="73" y="16" width="12" height="30"/>
-          <line class="wick" x1="111" y1="18" x2="111" y2="72"/>
-          <rect class="body" x="105" y="34" width="12" height="24"/>
-          <line class="wick" x1="141" y1="24" x2="141" y2="82"/>
-          <rect class="body" x="135" y="48" width="12" height="22"/>
-        </svg>
+        <!-- the mountain: every layer below the snow cap jumps to a section -->
+        <div class="peak" id="peak">
+          <p class="peak__hint mono mono--xs">Pick a layer to climb to it. The snow cap is just for the view.</p>
+          <div class="peak__stage">
+            <div class="peak__tip" id="peakTip" aria-hidden="true"></div>
+            <svg class="peak__svg" viewBox="0 0 640 600" role="group" aria-label="Interactive mountain. Each layer below the snow cap jumps to a section of the page.">
+              <defs>
+                <clipPath id="mtnClip"><path d="M320 40 L300 80 L284 86 L262 150 L240 162 L210 235 L186 244 L150 330 L122 338 L84 420 L56 430 L20 520 L-10 560 L-10 600 L650 600 L650 555 L610 500 L588 490 L552 420 L525 418 L490 340 L466 334 L440 260 L414 250 L388 170 L366 160 L346 100 L336 70 Z"/></clipPath>
+              </defs>
 
-        <dl class="hero__meta">
-          <div>
-            <dt>Base</dt>
-            <dd>Houston, TX</dd>
+              <circle class="peak__sun" cx="505" cy="150" r="30"/>
+
+              <g class="peak__far" aria-hidden="true">
+                <path d="M-10 600 L-10 330 L50 255 L96 300 L160 215 L232 330 L262 600 Z"/>
+                <path d="M380 600 L420 340 L490 250 L548 305 L610 225 L650 300 L650 600 Z"/>
+              </g>
+
+              <g class="peak__clouds" aria-hidden="true">
+                <g class="peak__cloud peak__cloud--1"><ellipse cx="90" cy="110" rx="46" ry="11"/><ellipse cx="116" cy="102" rx="26" ry="10"/></g>
+                <g class="peak__cloud peak__cloud--2"><ellipse cx="545" cy="70" rx="40" ry="10"/><ellipse cx="524" cy="63" rx="22" ry="9"/></g>
+              </g>
+
+              <g class="peak__main" clip-path="url(#mtnClip)">
+          <a class="peak__band peak__band--a" href="#pnc" data-i="0" aria-label="Camp 1: PNC Quant Analytics, 12,260 feet">
+            <rect x="-10" y="120" width="660" height="60"/>
+            <text x="320" y="156" text-anchor="middle">01</text>
+          </a>
+          <a class="peak__band peak__band--b" href="#hackathon" data-i="1" aria-label="Camp 2: Data for Good Hackathon, 10,520 feet">
+            <rect x="-10" y="180" width="660" height="60"/>
+            <text x="320" y="216" text-anchor="middle">02</text>
+          </a>
+          <a class="peak__band peak__band--a" href="#programs" data-i="2" aria-label="Camp 3: Programs, 8,780 feet">
+            <rect x="-10" y="240" width="660" height="60"/>
+            <text x="320" y="276" text-anchor="middle">03</text>
+          </a>
+          <a class="peak__band peak__band--b" href="#projects" data-i="3" aria-label="Camp 4: Projects, 7,040 feet">
+            <rect x="-10" y="300" width="660" height="60"/>
+            <text x="320" y="336" text-anchor="middle">04</text>
+          </a>
+          <a class="peak__band peak__band--a" href="#trading" data-i="4" aria-label="Camp 5: Trading Desk, 5,300 feet">
+            <rect x="-10" y="360" width="660" height="60"/>
+            <text x="320" y="396" text-anchor="middle">05</text>
+          </a>
+          <a class="peak__band peak__band--b" href="#studio" data-i="5" aria-label="Camp 6: Content, 3,560 feet">
+            <rect x="-10" y="420" width="660" height="60"/>
+            <text x="320" y="456" text-anchor="middle">06</text>
+          </a>
+          <a class="peak__band peak__band--a" href="#leadership" data-i="6" aria-label="Camp 7: Leadership, 1,820 feet">
+            <rect x="-10" y="480" width="660" height="60"/>
+            <text x="320" y="516" text-anchor="middle">07</text>
+          </a>
+          <a class="peak__band peak__band--b" href="#about" data-i="7" aria-label="Camp 8: Base Camp, 80 feet">
+            <rect x="-10" y="540" width="660" height="60"/>
+            <text x="320" y="576" text-anchor="middle">08</text>
+          </a>
+                <g class="peak__ridges" aria-hidden="true">
+                  <path d="M300 80 L270 200 L290 330 L240 450 L260 600"/>
+                  <path d="M346 100 L372 220 L352 330 L400 450 L380 600"/>
+                </g>
+                <!-- the tip: not a link -->
+                <path class="peak__snow" d="M-10 0 L650 0 L650 124 L420 124 L392 140 L372 124 L350 142 L330 124 L306 142 L286 126 L262 140 L240 124 L-10 124 Z"><title>The summit. Not a link, just the view.</title></path>
+              </g>
+              <path class="peak__edge" d="M320 40 L300 80 L284 86 L262 150 L240 162 L210 235 L186 244 L150 330 L122 338 L84 420 L56 430 L20 520 L-10 560 L-10 600 L650 600 L650 555 L610 500 L588 490 L552 420 L525 418 L490 340 L466 334 L440 260 L414 250 L388 170 L366 160 L346 100 L336 70 Z" fill="none" aria-hidden="true"/>
+
+              <g class="peak__flag" aria-hidden="true">
+                <line x1="320" y1="40" x2="320" y2="8"/>
+                <path d="M320 8 L352 18 L320 28 Z"/>
+              </g>
+            </svg>
           </div>
-          <div>
-            <dt>Study</dt>
-            <dd><span class="tooltip-trigger" data-tooltip="University of Houston">UH</span> <span class="tooltip-trigger" data-tooltip="Computer Engineering">CMP.ENG</span> Honors</dd>
-          </div>
-          <div>
-            <dt>Status</dt>
-            <dd class="accent">Quant Intern &middot; PNC 2026</dd>
-          </div>
-        </dl>
+
+          <ol class="peak__legend" id="peakLegend" aria-label="Camps on the mountain">
+        <li><a href="#pnc" data-i="0" data-label="PNC Quant Analytics" data-ft="12,260"><span class="n">01</span><span class="t">PNC Quant Analytics<small>Summer 2026 &middot; 12,260 ft</small></span></a></li>
+        <li><a href="#hackathon" data-i="1" data-label="Data for Good Hackathon" data-ft="10,520"><span class="n">02</span><span class="t">Data for Good Hackathon<small>JPMorganChase x NBPA &middot; 10,520 ft</small></span></a></li>
+        <li><a href="#programs" data-i="2" data-label="Programs" data-ft="8,780"><span class="n">03</span><span class="t">Programs<small>SEO and CodePath &middot; 8,780 ft</small></span></a></li>
+        <li><a href="#projects" data-i="3" data-label="Projects" data-ft="7,040"><span class="n">04</span><span class="t">Projects<small>Four builds &middot; 7,040 ft</small></span></a></li>
+        <li><a href="#trading" data-i="4" data-label="Trading Desk" data-ft="5,300"><span class="n">05</span><span class="t">Trading Desk<small>Backtests and order flow &middot; 5,300 ft</small></span></a></li>
+        <li><a href="#studio" data-i="5" data-label="Content" data-ft="3,560"><span class="n">06</span><span class="t">Content<small>Short-form &middot; 3,560 ft</small></span></a></li>
+        <li><a href="#leadership" data-i="6" data-label="Leadership" data-ft="1,820"><span class="n">07</span><span class="t">Leadership<small>NSBE and service &middot; 1,820 ft</small></span></a></li>
+        <li><a href="#about" data-i="7" data-label="Base Camp" data-ft="80"><span class="n">08</span><span class="t">Base Camp<small>About and resume &middot; 80 ft</small></span></a></li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -200,7 +268,7 @@
       </div>
     </section>
 
-    <!-- ===================== TECHNICAL PORTFOLIO ===================== -->
+    <!-- ===================== TECHNICAL PORTFOLIO (camps 1 to 4) ===================== -->
     <section class="section" id="work" aria-label="Technical work">
       <div class="wrap">
         <div class="sec-head">
@@ -212,9 +280,38 @@
           <p class="sec-head__note mono mono--xs">Python &middot; C++ &middot; MATLAB<br/>PySpark &middot; Pandas &middot; NumPy</p>
         </div>
 
-        <!-- two features side by side, programs below -->
-        <div class="grid">
-          <article class="feature" id="hackathon">
+        <!-- PNC leads, then the hackathon, then programs -->
+        <div class="camps">
+          <article class="feature feature--wide" id="pnc" data-camp="1" data-alt="12260" data-name="PNC Quant Analytics">
+            <div class="feature__camp"><span class="camp-tag">Camp 01 &middot; 12,260 ft</span></div>
+            <div class="feature__top">
+              <h3 class="feature__role">Quantitative Analytics Intern<br/><span class="org">PNC Financial Services</span></h3>
+              <span class="tag tag--hot">Summer 2026 &middot; Washington, D.C.</span>
+            </div>
+            <p class="body-copy">
+              I worked on PNC's Data Modeling and Analytics (DMA) team, where the group was responsible for the bank's
+              inventory of quantitative models. Work spans regulatory forecasting,
+              risk intelligence automation, and large-scale data engineering.
+            </p>
+            <ul class="feature__list">
+              <li data-k="CCAR"><span><b>1,000 Monte Carlo simulations</b> behind a CCAR/DFAST loss-forecasting model, testing a 90% prediction interval against actual quarterly results, deployed with Python's <code>pickle</code>.</span></li>
+              <li data-k="PIPE"><span>Productionized a <b>regulatory and risk intelligence pipeline</b> in Python that surfaces daily reporting for Model Risk, MRMG, Audit, and OP Risk, driving <b>+10%</b> development output.</span></li>
+              <li data-k="DATA"><span>Engineered an end-to-end <b>Hadoop pipeline</b> (PySpark &middot; Hive &middot; Impala) flagging client spending spikes to trigger banker outreach, scheduled via Slurm/PowerShell.</span></li>
+            </ul>
+            <div class="stat-row">
+              <div class="stat"><b class="pos">1,000</b><span>Monte Carlo runs</span></div>
+              <div class="stat"><b>90%</b><span>Prediction interval</span></div>
+              <div class="stat"><b>+10%</b><span>Dev output</span></div>
+              <div class="stat"><b>400+</b><span>Models touched</span></div>
+            </div>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">PySpark</span><span class="tag">Hive</span>
+              <span class="tag">Impala</span><span class="tag">Monte Carlo</span><span class="tag">Slurm</span>
+            </div>
+          </article>
+
+          <article class="feature feature--wide" id="hackathon" data-camp="2" data-alt="10520" data-name="Data for Good Hackathon">
+            <div class="feature__camp"><span class="camp-tag">Camp 02 &middot; 10,520 ft</span></div>
             <div class="feature__top">
               <h3 class="feature__role">Data for Good Hackathon<br/><span class="org">JPMorganChase &times; NBPA</span></h3>
               <span class="tag tag--hot">Oct 2026 &middot; Brooklyn, NY</span>
@@ -260,29 +357,8 @@
             </div>
           </article>
 
-          <article class="feature">
-            <div class="feature__top">
-              <h3 class="feature__role">Quantitative Analytics Intern<br/><span class="org">PNC Financial Services</span></h3>
-              <span class="tag tag--hot">Summer 2026 &middot; Washington, D.C.</span>
-            </div>
-            <p class="body-copy">
-              I worked on PNC's Data Modeling and Analytics (DMA) team, where the group was responsible for the bank's
-              inventory of quantitative models. Work spans regulatory forecasting,
-              risk intelligence automation, and large-scale data engineering.
-            </p>
-            <ul class="feature__list">
-              <li data-k="CCAR"><span><b>1,000 Monte Carlo simulations</b> behind a CCAR/DFAST loss-forecasting model, testing a 90% prediction interval against actual quarterly results, deployed with Python's <code>pickle</code>.</span></li>
-              <li data-k="PIPE"><span>Productionized a <b>regulatory and risk intelligence pipeline</b> in Python that surfaces daily reporting for Model Risk, MRMG, Audit, and OP Risk, driving <b>+10%</b> development output.</span></li>
-              <li data-k="DATA"><span>Engineered an end-to-end <b>Hadoop pipeline</b> (PySpark &middot; Hive &middot; Impala) flagging client spending spikes to trigger banker outreach, scheduled via Slurm/PowerShell.</span></li>
-            </ul>
-            <div class="tags">
-              <span class="tag">Python</span><span class="tag">PySpark</span><span class="tag">Hive</span>
-              <span class="tag">Impala</span><span class="tag">Monte Carlo</span><span class="tag">Slurm</span>
-            </div>
-          </article>
-
-          <aside class="aside-card aside-card--row">
-            <span class="kicker">Programs</span>
+          <aside class="aside-card aside-card--row" id="programs" data-camp="3" data-alt="8780" data-name="Programs">
+            <div class="camp-head"><span class="camp-tag">Camp 03 &middot; 8,780 ft</span><span class="kicker">Programs</span></div>
             <div class="prog-item interactive-card">
               <h3 class="aside-card__title">SEO Tech Developer LITE</h3>
               <p class="body-copy">
@@ -318,7 +394,10 @@
         </div>
 
         <!-- projects -->
+        <div class="projects-wrap" id="projects" data-camp="4" data-alt="7040" data-name="Projects">
+        <!-- projects -->
         <div class="projects__label">
+          <span class="camp-tag">Camp 04 &middot; 7,040 ft</span>
           <span class="kicker">Projects</span>
         </div>
         <div class="grid projects">
@@ -403,14 +482,17 @@
             </a>
           </article>
         </div>
+        </div>
       </div>
     </section>
 
+
     <!-- ===================== TRADING LOG ===================== -->
-    <section class="section" id="trading" aria-label="Trading log" style="background:var(--color--charcoal-2);border-block:1px solid var(--color--line);">
+    <section class="section" id="trading" data-camp="5" data-alt="5300" data-name="Trading Desk" aria-label="Trading log" style="background:var(--color--charcoal-2);border-block:1px solid var(--color--line);">
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-head__index">
+            <span class="camp-tag">Camp 05 &middot; 5,300 ft</span>
             <span class="kicker">The desk</span>
             <span class="mono mono--xs mono--dim">Log &middot; Backtested</span>
           </div>
@@ -488,10 +570,11 @@
     </section>
 
     <!-- ===================== STUDIO: content ===================== -->
-    <section class="section" id="studio" aria-label="Content">
+    <section class="section" id="studio" data-camp="6" data-alt="3560" data-name="Content" aria-label="Content">
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-head__index">
+            <span class="camp-tag">Camp 06 &middot; 3,560 ft</span>
             <span class="kicker">Documenting &middot; Content</span>
             <span class="mono mono--xs mono--dim">College life &middot; Beyond</span>
           </div>
@@ -531,10 +614,11 @@
     </section>
 
     <!-- ===================== LEADERSHIP ===================== -->
-    <section class="section" id="leadership" aria-label="Leadership">
+    <section class="section" id="leadership" data-camp="7" data-alt="1820" data-name="Leadership" aria-label="Leadership">
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-head__index">
+            <span class="camp-tag">Camp 07 &middot; 1,820 ft</span>
             <span class="kicker">Leadership &middot; Service</span>
             <span class="mono mono--xs mono--dim">Finance &middot; Community</span>
           </div>
@@ -567,6 +651,51 @@
       </div>
     </section>
 
+    <!-- ===================== BASE CAMP: ABOUT + RESUME (camp 8) ===================== -->
+    <section class="section about" id="about" data-camp="8" data-alt="80" data-name="Base Camp" aria-label="About and resume">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-head__index">
+            <span class="camp-tag">Camp 08 &middot; 80 ft</span>
+            <span class="mono mono--xs mono--dim">Base camp &middot; Houston, TX</span>
+          </div>
+          <h2 class="sec-head__title">Back at base camp</h2>
+          <p class="sec-head__note mono mono--xs">Fun facts<br/>Resume in your pocket</p>
+        </div>
+
+        <div class="about__grid">
+          <article class="fun-card">
+            <span class="kicker">Trail notes</span>
+            <h3 class="fun-card__title">Things the resume leaves out</h3>
+            <ul class="facts">
+              <li><b>80 ft</b><span>Houston sits about 80 feet above sea level. Every climb on this page starts from the bottom, and I am fine with that.</span></li>
+              <li><b>44%</b><span>The hackathon number I keep coming back to: teams win 44% on night two of a back-to-back, against 51% on night one.</span></li>
+              <li><b>-40%</b><span>Every backtest here shows its drawdown next to its return. A 742% gain with a 40% drawdown is the honest version of the story.</span></li>
+              <li><b>@josh.m4v</b><span>When I am not in a notebook I make short videos about college life at UH.</span></li>
+              <li><b>NSBE</b><span>I run the numbers for a student org too: budgets, fundraisers like Coog of the Court, and sponsor packages.</span></li>
+            </ul>
+          </article>
+
+          <article class="resume-card" id="resume">
+            <div class="resume-card__qr">
+              <img src="assets/resume-qr.svg" width="172" height="172" alt="QR code that opens Joshua Ebinisi's resume PDF" loading="lazy" />
+            </div>
+            <div class="resume-card__body">
+              <span class="kicker">Pocket version</span>
+              <h3 class="fun-card__title">Scan for the resume</h3>
+              <p class="body-copy">Point a phone camera at the code and the PDF opens. Same file as the button, handy at a career fair or on a laptop screen.</p>
+              <div class="hero__socials">
+                <a class="btn btn--solid" href="Joshua Ebinisi Resume.pdf" target="_blank" rel="noopener noreferrer">
+                  Open resume PDF <span class="arw" aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
     <!-- ===================== CONTACT ===================== -->
     <section class="section contact" id="contact" aria-label="Contact">
       <div class="wrap">
@@ -576,7 +705,7 @@
             <h2 class="contact__title">Let's<br/>build&nbsp;<a href="mailto:joshuaebinis@gmail.com">together.</a></h2>
           </div>
           <div class="contact__side">
-            <p class="body-copy">Open to quant, engineering, and build conversations, including internships, research, or collaboration.</p>
+            <p class="body-copy">Looking for Summer 2027 data, quant and analytics internships. Also open to research, build conversations, and collaboration.</p>
             <div class="hero__socials">
               <a class="btn btn--solid" href="mailto:joshuaebinis@gmail.com">Email me <span class="arw" aria-hidden="true">&#8599;</span></a>
             </div>
@@ -612,6 +741,16 @@
     </section>
 
   </main>
+
+  <!-- altitude tracker, achievement toasts, cursor follower -->
+  <aside class="hud" id="hud" aria-label="Altitude tracker">
+    <span class="hud__tent" aria-hidden="true"></span>
+    <span class="hud__alt"><b id="hudAlt">14,000</b> ft</span>
+    <span class="hud__bar" aria-hidden="true"><i id="hudFill"></i></span>
+    <span class="hud__camps"><b id="hudCamps">0</b>/8 camps</span>
+  </aside>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 
   <script src="main.js"></script>
 </body>

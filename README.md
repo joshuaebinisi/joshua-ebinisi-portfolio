@@ -4,19 +4,31 @@ A responsive, mobile-first portfolio website showcasing my work in quantitative 
 
 ## Overview
 
-This project serves as my digital resume and project showcase. It features a strict black and white minimalist design with no gradient colors or complex animations. 
+This project serves as my digital resume and project showcase. It is dark with a single orange accent, no gradients, soft rounded cards, and a space-themed intro loader. The page is built around a mountain: each layer of the mountain below the snow cap is a clickable "camp" that jumps to a section, and an altitude tracker counts down as you scroll toward base camp in Houston.
 
-Key sections include:
-* **Technical Portfolio:** Highlights my Summer 2026 Quantitative Analytics Internship at PNC Bank, SEO Tech Developer LITE program experience, and projects using Python, C++, and MATLAB.
-* **Algorithmic Trading:** Details my backtesting scripts, order flow analysis, and trading statistics.
-* **Creative Projects:** Previews the December 2026 relaunch of my clothing brand, Out of Bounds, alongside my UGC video content.
-* **Leadership:** Covers my role as the 2026 to 2027 NSBE Finance Chair at the University of Houston, my volunteer work at Streetwise Georgia, and my past presidency at Earth Savers.
+The camps, top to bottom:
+1. **PNC Quant Analytics:** My Summer 2026 Quantitative Analytics Internship at PNC Bank.
+2. **Data for Good Hackathon:** The JPMorganChase x NBPA project.
+3. **Programs:** SEO Tech Developer LITE and CodePath.
+4. **Projects:** ThesisLedger, the Governance AI News Bot, and the two backtesters.
+5. **Trading Desk:** Backtesting scripts, order flow analysis, and the strategy ledger.
+6. **Content:** My UGC and lifestyle short-form content.
+7. **Leadership:** NSBE Co-Finance Chair, Streetwise Georgia, and Earth Savers.
+8. **Base Camp:** Fun facts and a QR code that opens the resume PDF.
+
+Small touches: achievement toasts as you reach each camp, scroll reveals, tilt and magnetic hover effects on fine pointers, and a light and dark toggle. Everything respects `prefers-reduced-motion`.
 
 ## Tech Stack
 
-* HTML5
-* CSS3 (Fluid typography, strict black and white color palette)
-* Typography: Pragmatica Cond, Pragmatica, and Roboto Mono
+* HTML5, hand-authored (no frameworks, no build step)
+* CSS3 (fluid typography, one orange accent, flat colors only)
+* Vanilla JavaScript in `main.js`
+* Typography: Archivo Narrow and Archivo (free stand-ins for Pragmatica) and Roboto Mono
+
+## Notes
+
+* `assets/resume-qr.svg` is a QR code for `https://joshuaebinisi.com/Joshua%20Ebinisi%20Resume.pdf`. If the resume file is ever renamed, regenerate the code.
+* The mountain art is a flat SVG in the hero of `index.html`. The camp list (names and altitudes) lives in the `data-camp`, `data-alt`, and `data-name` attributes on each section.
 
 ## How to Run Locally
 
