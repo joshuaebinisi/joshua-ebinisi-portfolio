@@ -208,7 +208,7 @@
   if (!reduceMotion && 'IntersectionObserver' in window) {
     var sel = '.sec-head__index, .sec-head__note, .feature, .aside-card, .projects__label, .project, ' +
               '.desk__lead, .desk__table, .panel, .row, .contact__side, .foot, .fun-card, .resume-card, ' +
-              '.thesis__meta, .peak__legend li';
+              '.thesis__meta, .peak__legend li, .ugc';
     Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
       var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.matches(sel); });
       var i = Math.min(sibs.indexOf(el), 8);
@@ -453,4 +453,328 @@
       document.documentElement.addEventListener('mouseenter', function () { cursor.style.opacity = ''; });
     }
   }
+
+  /* ---- UGC switch: Talking head / Faceless, routed by #talking-head and #faceless ---- */
+  (function () {
+    var KEYS = ['talking-head', 'faceless'];
+    var card = document.getElementById('ugc');
+    var tabs = KEYS.map(function (k) { return document.getElementById('tab-' + k); });
+    var panes = KEYS.map(function (k) { return document.getElementById('panel-' + k); });
+    if (!card || tabs.indexOf(null) > -1 || panes.indexOf(null) > -1) return;
+
+    var show = function (key, focus, writeHash) {
+      if (KEYS.indexOf(key) < 0) key = KEYS[0];
+      KEYS.forEach(function (k, i) {
+        var on = k === key;
+        tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+        tabs[i].tabIndex = on ? 0 : -1;
+        panes[i].hidden = !on;
+      });
+      /* only a person's own click or arrow key writes the hash, so a plain visit keeps a clean URL */
+      if (writeHash) {
+        try { if (location.hash.slice(1) !== key) history.replaceState(null, '', '#' + key); } catch (err) {}
+      }
+      if (focus) tabs[KEYS.indexOf(key)].focus();
+    };
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(KEYS[i], false, true); });
+      t.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+        ev.preventDefault();
+        var dir = ev.key === 'ArrowRight' ? 1 : -1;
+        show(KEYS[(i + dir + KEYS.length) % KEYS.length], true, true);
+      });
+    });
+
+    var fromHash = function () {
+      var k = location.hash.slice(1);
+      return KEYS.indexOf(k) > -1 ? k : null;
+    };
+
+    /* arriving on /#faceless or /#talking-head opens that side and lands on the card */
+    var start = fromHash();
+    show(start || KEYS[0], false, false);
+    if (start) {
+      var land = function () {
+        if (root.classList.contains('has-loader')) { setTimeout(land, 200); return; }
+        var prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        card.scrollIntoView();
+        root.style.scrollBehavior = prev;
+      };
+      if (document.readyState === 'complete') land();
+      else window.addEventListener('load', land);
+    }
+
+    /* following a #faceless or #talking-head link on the page itself */
+    window.addEventListener('hashchange', function () {
+      var k = fromHash();
+      if (!k) return;
+      show(k, false, false);
+      jumping = true;
+      clearTimeout(jumpTimer);
+      jumpTimer = setTimeout(function () { jumping = false; checkNow(); }, 1300);
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
+
+  /* ---- Pull cards: the hover pushout is CSS, a click pulls a collector card out that spins 360 ---- */
+  (function () {
+    var pull = document.getElementById('pull');
+    if (!pull) return;
+    var byId = function (id) { return document.getElementById(id); };
+    var dialog = byId('pullDialog'), stage = byId('pullStage'), fly = byId('pullFly'), flt = byId('pullFloat');
+    var card = byId('pullCard'), body = byId('pullBody'), numEl = byId('pullNum'), kindEl = byId('pullKind'), campEl = byId('pullCamp');
+    var spinBtn = byId('pullSpin'), closeBtn = byId('pullClose');
+    var SRC = '.project, .prog-item, .ledger tbody tr';
+    var KINDS = [
+      { sel: '.project', kind: 'Project' },
+      { sel: '.prog-item', kind: 'Program' },
+      { sel: '.ledger tbody tr', kind: 'Strategy' }
+    ];
+    var kindOf = function (el) {
+      for (var i = 0; i < KINDS.length; i++) if (el.matches(KINDS[i].sel)) return KINDS[i];
+      return null;
+    };
+    var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+    var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+    var S = { open: false, closing: false, src: null, last: null, ry: 0, rx: 0, vy: 0, tiltX: 0, tiltY: 0,
+              dragging: false, tween: null, raf: 0 };
+
+    Array.prototype.forEach.call(document.querySelectorAll(SRC), function (el) {
+      el.classList.add('pullable');
+      el.tabIndex = 0;
+      el.setAttribute('aria-haspopup', 'dialog');
+      if (el.tagName !== 'TR') {
+        var t = el.querySelector('.project__name, .aside-card__title');
+        el.setAttribute('role', 'group');
+        el.setAttribute('aria-label', (t ? t.textContent.replace(/\s+/g, ' ').trim() : 'Card') + ', press Enter to pull the card out');
+      }
+    });
+
+    /* fill the card from the element that was clicked */
+    var build = function (el, k) {
+      var title = '';
+      body.className = 'pull__body';
+      if (k.kind === 'Strategy') {
+        var cells = el.children;
+        var heads = el.closest('table').querySelectorAll('thead th');
+        var facts = '';
+        for (var i = 1; i < cells.length; i++) {
+          facts += '<div><dt>' + esc(heads[i].textContent) + '</dt><dd' + (cells[i].classList.contains('pos') ? ' class="pos"' : '') + '>' +
+                   esc(cells[i].textContent.trim()) + '</dd></div>';
+        }
+        title = cells[0].textContent.trim();
+        body.innerHTML = '<h3 class="aside-card__title">' + esc(title) + '</h3>' +
+          '<dl class="pull__facts">' + facts + '</dl>' +
+          '<p class="body-copy">' + esc(el.getAttribute('data-desc') || '') + '</p>' +
+          '<p class="pull__note">Historical backtest on demo capital, rules held fixed. Past performance is not indicative of future results.</p>';
+      } else {
+        body.innerHTML = el.innerHTML;
+        if (k.kind === 'Program') body.classList.add('pull__body--prog');
+        Array.prototype.forEach.call(body.querySelectorAll('[id], [tabindex]'), function (n) { n.removeAttribute('id'); n.removeAttribute('tabindex'); });
+        var h = body.querySelector('.project__name, .aside-card__title');
+        title = h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+      }
+      var all = Array.prototype.slice.call(document.querySelectorAll(k.sel));
+      numEl.textContent = 'No. ' + pad(all.indexOf(el) + 1) + ' / ' + pad(all.length);
+      kindEl.textContent = k.kind;
+      var camp = el.closest('[data-camp]');
+      campEl.textContent = camp ? 'Camp ' + pad(+camp.getAttribute('data-camp')) + ' · ' + fmt(camp.getAttribute('data-alt')) + ' ft' : '';
+      dialog.setAttribute('aria-label', (k.kind + ': ' + title).replace(/\s+/g, ' '));
+    };
+
+    /* size the card to the screen: width first, then scale down if it is taller than the view */
+    var layout = function () {
+      var w = Math.min(window.innerWidth * 0.92, 440);
+      flt.style.width = w + 'px';
+      var h = card.offsetHeight;
+      var fit = Math.max(0.55, Math.min(1, (window.innerHeight - 175) / h));
+      stage.style.width = (w * fit) + 'px';
+      stage.style.height = (h * fit) + 'px';
+      flt.style.marginLeft = (-w / 2) + 'px';
+      flt.style.marginTop = (-h / 2) + 'px';
+      flt.style.scale = fit;
+    };
+
+    var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    var tweenTo = function (to, ms, done) {
+      S.vy = 0;
+      if (reduceMotion) { S.tween = null; S.ry = to; if (done) done(); return; }
+      S.tween = { from: S.ry, to: to, t0: performance.now(), ms: ms, done: done };
+    };
+    var snap180 = function () { return Math.round(S.ry / 180) * 180; };
+    var flip = function (dir) { tweenTo(snap180() + 180 * dir, 650); };
+
+    var frame = function (now) {
+      if (!S.open && !S.closing) return;
+      if (S.tween) {
+        var p = Math.min((now - S.tween.t0) / S.tween.ms, 1);
+        S.ry = S.tween.from + (S.tween.to - S.tween.from) * ease(p);
+        if (p >= 1) { var cb = S.tween.done; S.tween = null; if (cb) cb(); }
+      } else if (S.dragging) {
+        S.vy *= 0.85; /* only recent motion counts as the throw */
+      } else if (!reduceMotion) {
+        if (Math.abs(S.vy) > 0.05) { S.ry += S.vy; S.vy *= 0.94; }
+        else { S.vy = 0; S.ry += (snap180() - S.ry) * 0.12; } /* settle face-on */
+      }
+      if (!S.dragging) S.rx += ((reduceMotion ? 0 : S.tiltX) - S.rx) * 0.12;
+      var ry = S.ry + (S.tween || S.dragging || reduceMotion ? 0 : S.tiltY);
+      card.style.transform = 'rotateX(' + S.rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      var m = ((ry % 360) + 360) % 360;
+      /* the shine sweeps across while the card turns and rests off the card, so it never washes out the text */
+      card.style.setProperty('--shine', (((m % 180) / 180) * 260 - 80).toFixed(1));
+      S.raf = requestAnimationFrame(frame);
+    };
+
+    /* where the card flies from and back to */
+    var flight = function (el) {
+      var sr = el.getBoundingClientRect(), cr = fly.getBoundingClientRect();
+      var sc = Math.max(0.3, Math.min(1.1, Math.min(sr.width / cr.width, (sr.height / cr.height) * 1.2)));
+      return 'translate(' + ((sr.left + sr.width / 2) - (cr.left + cr.width / 2)) + 'px,' +
+             ((sr.top + sr.height / 2) - (cr.top + cr.height / 2)) + 'px) scale(' + sc + ')';
+    };
+
+    var open = function (el) {
+      var k = kindOf(el);
+      if (!k || S.open || S.closing) return;
+      S.src = el;
+      S.last = document.activeElement;
+      build(el, k);
+      pull.hidden = false;
+      root.classList.add('is-pulling');
+      S.ry = 0; S.rx = 0; S.vy = 0; S.tiltX = 0; S.tiltY = 0; S.tween = null;
+      card.style.transform = '';
+      layout();
+      el.classList.add('is-pulled');
+      if (!reduceMotion) {
+        fly.style.transition = 'none';
+        fly.style.transform = flight(el);
+        fly.style.opacity = '0';
+        void fly.offsetWidth;
+        fly.style.transition = 'transform .75s cubic-bezier(.2,.85,.25,1.08), opacity .2s ease';
+        fly.style.transform = 'translate(0,0) scale(1)';
+        fly.style.opacity = '1';
+        tweenTo(360, 1100, function () { S.ry = 0; });
+      }
+      S.open = true;
+      cancelAnimationFrame(S.raf);
+      S.raf = requestAnimationFrame(frame);
+      requestAnimationFrame(function () { pull.classList.add('is-on'); });
+      dialog.focus({ preventScroll: true });
+    };
+
+    var close = function () {
+      if (!S.open) return;
+      S.open = false;
+      S.closing = true;
+      S.dragging = false;
+      drag = null;
+      card.classList.remove('is-dragging');
+      pull.classList.remove('is-on');
+      var finish = function () {
+        S.closing = false;
+        cancelAnimationFrame(S.raf);
+        pull.hidden = true;
+        root.classList.remove('is-pulling');
+        fly.style.transition = 'none';
+        fly.style.transform = '';
+        fly.style.opacity = '';
+        if (S.src) S.src.classList.remove('is-pulled');
+        if (S.last && S.last.focus) S.last.focus({ preventScroll: true });
+        S.src = null;
+      };
+      if (reduceMotion || !S.src) { finish(); return; }
+      fly.style.transition = 'transform .5s cubic-bezier(.5,0,.75,.2), opacity .4s ease .1s';
+      fly.style.transform = flight(S.src);
+      fly.style.opacity = '0';
+      tweenTo(Math.round(S.ry / 360) * 360, 500);
+      setTimeout(finish, 540);
+    };
+
+    /* click a card to pull it out */
+    document.addEventListener('click', function (e) {
+      if (S.open || S.closing) return;
+      var el = e.target.closest && e.target.closest(SRC);
+      if (!el || !el.classList.contains('pullable')) return;
+      if (e.target.closest('a, button')) return;
+      if (window.getSelection && String(window.getSelection())) return; /* selecting text is not a click */
+      open(el);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (S.open || S.closing) return;
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var t = e.target;
+      if (!t.classList || !t.classList.contains('pullable')) return;
+      e.preventDefault();
+      open(t);
+    });
+
+    /* drag to spin, tap to flip */
+    var drag = null;
+    card.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      if (e.target.closest('a, button')) return;
+      drag = { id: e.pointerId, lx: e.clientX, ly: e.clientY, moved: 0, t0: performance.now() };
+      S.dragging = true;
+      S.tween = null;
+      S.vy = 0;
+      card.classList.add('is-dragging');
+      try { card.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    card.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.lx, dy = e.clientY - drag.ly;
+      drag.lx = e.clientX; drag.ly = e.clientY;
+      drag.moved += Math.abs(dx) + Math.abs(dy);
+      S.ry += dx * 0.7;
+      S.vy = dx * 0.7;
+      S.rx = Math.max(-28, Math.min(28, S.rx - dy * 0.25));
+    });
+    var endDrag = function (e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      var wasTap = drag.moved < 6 && performance.now() - drag.t0 < 450;
+      drag = null;
+      S.dragging = false;
+      card.classList.remove('is-dragging');
+      if (wasTap) flip(1);
+      else if (reduceMotion) { S.vy = 0; S.ry = snap180(); }
+    };
+    card.addEventListener('pointerup', endDrag);
+    card.addEventListener('pointercancel', endDrag);
+
+    /* the card leans toward the pointer while it floats (fine pointers only) */
+    if (finePointer) {
+      pull.addEventListener('pointermove', function (e) {
+        if (!S.open || S.dragging) return;
+        var r = card.getBoundingClientRect();
+        var nx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)));
+        var ny = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2)));
+        S.tiltY = nx * 14;
+        S.tiltX = -ny * 10;
+      });
+    }
+
+    spinBtn.addEventListener('click', function () { reduceMotion ? flip(1) : tweenTo(snap180() + 360, 1100); });
+    closeBtn.addEventListener('click', close);
+    pull.addEventListener('click', function (e) {
+      if (e.target.hasAttribute('data-pull-close') || e.target === dialog || e.target === stage) close();
+    });
+    pull.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener('keydown', function (e) {
+      if (!S.open) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); flip(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); flip(1); }
+      else if (e.key === 'Tab') {
+        var f = Array.prototype.filter.call(dialog.querySelectorAll('a[href], button'), function (n) { return n.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }, true);
+    window.addEventListener('resize', function () { if (S.open) layout(); });
+  })();
 })();

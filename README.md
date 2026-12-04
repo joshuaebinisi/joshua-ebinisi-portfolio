@@ -12,11 +12,11 @@ The camps, top to bottom:
 3. **Programs:** SEO Tech Developer LITE and CodePath.
 4. **Projects:** ThesisLedger, the Governance AI News Bot, and the two backtesters.
 5. **Trading Desk:** Backtesting scripts, order flow analysis, and the strategy ledger.
-6. **Content:** My UGC and lifestyle short-form content.
+6. **Content:** A UGC portfolio with a Talking head and Faceless switch (`#talking-head` and `#faceless` open each side), plus my lifestyle short-form content.
 7. **Leadership:** NSBE Co-Finance Chair, Streetwise Georgia, and Earth Savers.
 8. **Base Camp:** Fun facts and a QR code that opens the resume PDF.
 
-Small touches: achievement toasts as you reach each camp, scroll reveals, tilt and magnetic hover effects on fine pointers, and a light and dark toggle. Everything respects `prefers-reduced-motion`.
+Small touches: achievement toasts as you reach each camp, scroll reveals, tilt and magnetic hover effects on fine pointers, and a light and dark toggle. Projects, programs, and the strategy logbook rows get an orange pushout on hover, and a click pulls the card out so you can drag it to spin it 360 or tap it to flip it. Everything respects `prefers-reduced-motion`.
 
 ## Tech Stack
 
@@ -28,6 +28,8 @@ Small touches: achievement toasts as you reach each camp, scroll reveals, tilt a
 ## Notes
 
 * `assets/resume-qr.svg` is a QR code for `https://joshuaebinisi.com/Joshua%20Ebinisi%20Resume.pdf`. If the resume file is ever renamed, regenerate the code.
+* The UGC section only shows numbers that were read from dashboards and are dated. Earnings, program terms, and the faceless account handles stay off the page.
+* Each logbook row carries its description in a `data-desc` attribute, which the pulled card shows.
 * The mountain art is a flat SVG in the hero of `index.html`. The camp list (names and altitudes) lives in the `data-camp`, `data-alt`, and `data-name` attributes on each section.
 
 ## How to Run Locally

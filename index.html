@@ -531,28 +531,28 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
+                <tr data-desc="An automated backtester over Nasdaq-100 futures. It layers RSI, volatility, and MA-200 filters onto a dollar-cost-average base, with the rules held fixed at $100 every 30 days across five start years from 2010 to 2018. It returned 832%, and the -75% in the last column is the capital used versus plain DCA.">
                   <th scope="row">Signal-Mod DCA</th>
                   <td>NQ-100 Futures</td>
                   <td>2010 to 2018</td>
                   <td class="num pos">+832%</td>
                   <td class="num">-75% cap</td>
                 </tr>
-                <tr>
+                <tr data-desc="A systematic breakout algorithm that demo-trades BTC/USD. I optimized the lookback windows across six years, 2020 to 2026, to generate long and short signals. I backtested it on $10k of starting capital through the 2022 downturn, and it returned 742% with a max drawdown of -40%.">
                   <th scope="row">Donchian Breakout</th>
                   <td>BTC / USD</td>
                   <td>2020 to 2026</td>
                   <td class="num pos">+742%</td>
                   <td class="num">-40%</td>
                 </tr>
-                <tr>
+                <tr data-desc="The plain dollar-cost-average base without the RSI, volatility, and MA-200 filters, run on Nasdaq-100 futures from 2010 to 2025. The Signal-Mod DCA gets measured against it. The return column lists buy and hold, and the drawdown reads -12.4% relative.">
                   <th scope="row">DCA Baseline</th>
                   <td>NQ-100 Futures</td>
                   <td>2010 to 2025</td>
                   <td class="num">Buy and hold</td>
                   <td class="num">-12.4% rel.</td>
                 </tr>
-                <tr>
+                <tr data-desc="A weekly study of order flow across multiple assets. It is research and still ongoing, so there is no return or drawdown to report yet. I use it to separate edge from noise before any strategy sees a live dollar.">
                   <th scope="row">Order-Flow Study</th>
                   <td>Multi-asset</td>
                   <td>Weekly</td>
@@ -575,18 +575,76 @@
         <div class="sec-head">
           <div class="sec-head__index">
             <span class="camp-tag">Camp 06 &middot; 3,560 ft</span>
-            <span class="kicker">Documenting &middot; Content</span>
-            <span class="mono mono--xs mono--dim">College life &middot; Beyond</span>
+            <span class="kicker">Creating &middot; Content</span>
+            <span class="mono mono--xs mono--dim">UGC &middot; Lifestyle</span>
           </div>
           <h2 class="sec-head__title">Content</h2>
-          <p class="sec-head__note mono mono--xs">Instagram &middot; TikTok &middot; LinkTree<br/>Short-form &middot; Lifestyle</p>
+          <p class="sec-head__note mono mono--xs">Talking head &middot; Faceless<br/>Instagram &middot; TikTok &middot; LinkTree</p>
         </div>
 
         <div class="panels">
+          <article class="ugc" id="ugc" aria-labelledby="ugcTitle">
+            <div class="ugc__head">
+              <span class="kicker">Content 01 &middot; UGC portfolio</span>
+              <h3 class="ugc__title" id="ugcTitle">Short-form UGC for apps and online products.</h3>
+              <p class="ugc__intro">I make talking-head and faceless videos for apps and online products. Pick a side to see the work.</p>
+              <div class="ugc-tabs" role="tablist" aria-label="Choose a side">
+                <button class="ugc-tab" role="tab" id="tab-talking-head" aria-controls="panel-talking-head" aria-selected="true" data-tab="talking-head" type="button"><span class="tl">Talking head</span><span class="ts">AI clipping tool <i class="ugc-badge">Current</i></span></button>
+                <button class="ugc-tab" role="tab" id="tab-faceless" aria-controls="panel-faceless" aria-selected="false" tabindex="-1" data-tab="faceless" type="button"><span class="tl">Faceless</span><span class="ts">FakeChat</span></button>
+              </div>
+            </div>
+
+          <div class="ugc-pane" role="tabpanel" id="panel-talking-head" aria-labelledby="tab-talking-head">
+            <div class="ugc-now">
+              <span class="ugc-now__kicker">Current campaign</span>
+              <h4 class="ugc-now__brand">AI clipping tool</h4>
+              <p class="ugc-now__what">UGC campaign.</p>
+              <dl><div><dt>Format</dt><dd>Talking head, 20 to 30 seconds</dd></div><div><dt>Platforms</dt><dd>TikTok and Instagram</dd></div><div><dt>Started</dt><dd>December 2026</dd></div><div><dt>Status</dt><dd>Getting started</dd></div></dl>
+              <p class="ugc-note">Every video goes through the campaign&#x27;s approval before it posts.</p>
+            </div>
+            
+            
+            <div class="ugc-block"><h5 class="ugc-h">My edit standard</h5><ol class="ugc-std"><li><span class="num">01</span><div><b>A hook in the first second</b><p>The title is on screen from the first frame, and the picture changes within half a second.</p></div></li><li><span class="num">02</span><div><b>No dead air</b><p>Every pause longer than about a third of a second is cut.</p></div></li><li><span class="num">03</span><div><b>A new picture every 1 to 3 seconds</b><p>Cuts, punch-ins, screen shots and cards, so a still face never runs long.</p></div></li><li><span class="num">04</span><div><b>Proof on screen</b><p>Whatever I say, I show: the app, the screen, the result.</p></div></li><li><span class="num">05</span><div><b>Captions that are proofread</b><p>Small word-timed captions with the key word highlighted, kept off the face.</p></div></li><li><span class="num">06</span><div><b>One clear ask</b><p>A single call to action, on screen and in the caption.</p></div></li></ol>
+            <p class="ugc-promise">I only say what I can show. No invented numbers, no made-up earnings.</p></div>
+            <div class="ugc-block"><h5 class="ugc-h">How a campaign runs</h5><ol class="ugc-steps"><li>Read the brief and its rules</li><li>Write the script from a template</li><li>Film one take in a real room</li><li>Edit with a repeatable system</li><li>Submit for approval</li><li>Post, then read the numbers</li></ol></div>
+            <div class="ugc-block"><h5 class="ugc-h">Samples</h5><div class="ugc-empty">The first campaign videos are added here once they are approved and live.</div></div>
+            <div class="ugc-contact">
+              <div>
+                <h4 class="ugc-contact__title">Work with me</h4>
+                <p>Brand inquiries and UGC deals</p>
+              </div>
+              <div class="hero__socials"><a class="btn btn--solid" href="https://www.instagram.com/shua.talks" target="_blank" rel="noopener">Instagram <span class="arw" aria-hidden="true">&#8599;</span></a><a class="btn btn--solid" href="https://www.tiktok.com/@shua.talks" target="_blank" rel="noopener">TikTok <span class="arw" aria-hidden="true">&#8599;</span></a></div>
+            </div>
+          </div>
+
+          <div class="ugc-pane" role="tabpanel" id="panel-faceless" aria-labelledby="tab-faceless" hidden>
+            <div class="ugc-now">
+              <span class="ugc-now__kicker">Faceless work</span>
+              <h4 class="ugc-now__brand">Cantina</h4>
+              <p class="ugc-now__what">Creator program. Text-message videos with AI-made pictures, labeled as AI.</p>
+              <dl><div><dt>Format</dt><dd>Text-chat video, vertical, about 1:40 with sound</dd></div><div><dt>Platforms</dt><dd>Instagram, Facebook, YouTube Shorts, Snapchat, TikTok</dd></div><div><dt>Making these since</dt><dd>October 2026</dd></div><div><dt>Status</dt><dd>Ongoing</dd></div></dl>
+              <p class="ugc-note">Numbers on this side are public platform analytics, read December 4, 2026.</p>
+            </div>
+            <div class="ugc-stats"><div class="ugc-stat"><b>737K</b><span>views, last 30 days</span><small>Nov 4 to Dec 4, 2026. Summed from analytics; each platform&#x27;s own dashboard usually shows more.</small></div><div class="ugc-stat"><b>250+</b><span>videos built</span><small>Since October 2026.</small></div></div>
+            <div class="ugc-block"><h5 class="ugc-h">Views by platform, last 30 days</h5><ul class="ugc-bars"><li><span class="bl">Facebook</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="bv">449K</span></li><li><span class="bl">Snapchat</span><span class="track"><span class="fill" style="width:34.7%"></span></span><span class="bv">156K</span></li><li><span class="bl">YouTube Shorts</span><span class="track"><span class="fill" style="width:23.0%"></span></span><span class="bv">104K</span></li><li><span class="bl">Instagram</span><span class="track"><span class="fill" style="width:6.0%"></span></span><span class="bv">27K</span></li><li><span class="bl">TikTok</span><span class="track"><span class="fill" style="width:1.5%"></span></span><span class="bv">2.0K</span></li></ul></div>
+            <div class="ugc-block"><h5 class="ugc-h">How every video is built</h5><ol class="ugc-std"><li><span class="num">01</span><div><b>A real moment first</b><p>It opens on an ordinary family moment so the chat feels real, then one small thing goes wrong. The hook lands in the first 3 seconds.</p></div></li><li><span class="num">02</span><div><b>One beat at a time</b><p>Each new picture escalates the same problem one step, with the same people and the same place.</p></div></li><li><span class="num">03</span><div><b>Everyday dialogue</b><p>The parent reacts in short, funny lines. The kid answers deadpan.</p></div></li><li><span class="num">04</span><div><b>A big last beat</b><p>The last picture is the biggest. The parent switches to caps and the kid stays calm.</p></div></li><li><span class="num">05</span><div><b>It stops on the blow-up</b><p>People argue in the comments about who got pranked.</p></div></li></ol>
+            <p class="ugc-promise">The characters are AI-made fictional families, labeled as AI. No real people and no lookalikes.</p></div>
+            <div class="ugc-block"><h5 class="ugc-h">What I do myself</h5><ol class="ugc-steps"><li>Write the script</li><li>Prompt the pictures</li><li>Build the video</li><li>Caption it</li><li>Schedule and post</li></ol></div>
+            <div class="ugc-block"><h5 class="ugc-h">Samples</h5><div class="ugc-empty">Top videos get linked here after I read them from each platform&#x27;s own insights.</div></div>
+            <div class="ugc-contact">
+              <div>
+                <h4 class="ugc-contact__title">Work with me</h4>
+                <p>Brand inquiries and UGC deals</p>
+              </div>
+              <div class="hero__socials"><a class="btn btn--solid" href="#contact">Contact <span class="arw" aria-hidden="true">&#8595;</span></a></div>
+            </div>
+          </div>
+          </article>
+
           <article class="panel panel--solo">
             <div>
-              <span class="panel__num">Content 01</span>
-              <h3 class="panel__title">UGC and <span class="accent">Lifestyle Content</span></h3>
+              <span class="panel__num">Content 02</span>
+              <h3 class="panel__title">Lifestyle <span class="accent">Content</span></h3>
             </div>
             <p class="panel__body">
               Short-form content documenting college life at the University of
@@ -683,7 +741,6 @@
             <div class="resume-card__body">
               <span class="kicker">Pocket version</span>
               <h3 class="fun-card__title">Scan for the resume</h3>
-              <p class="body-copy">Point a phone camera at the code and the PDF opens. Same file as the button, handy at a career fair or on a laptop screen.</p>
               <div class="hero__socials">
                 <a class="btn btn--solid" href="Joshua Ebinisi Resume.pdf" target="_blank" rel="noopener noreferrer">
                   Open resume PDF <span class="arw" aria-hidden="true">&#8599;</span>
@@ -750,6 +807,43 @@
     <span class="hud__camps"><b id="hudCamps">0</b>/8 camps</span>
   </aside>
   <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <!-- a project, program or strategy pulled out as a spinning collector card (built by main.js) -->
+  <div class="pull" id="pull" hidden>
+    <div class="pull__scrim" data-pull-close></div>
+    <div class="pull__dialog" id="pullDialog" role="dialog" aria-modal="true" aria-label="Card" tabindex="-1">
+      <div class="pull__stage" id="pullStage">
+        <span class="pull__ground" aria-hidden="true"></span>
+        <div class="pull__fly" id="pullFly">
+          <div class="pull__float" id="pullFloat">
+            <div class="pull__card" id="pullCard">
+              <div class="pull__face pull__face--front">
+                <div class="pull__top"><span id="pullNum"></span><span id="pullKind"></span></div>
+                <div class="pull__body" id="pullBody"></div>
+                <div class="pull__bottom"><span>Joshua Ebinisi</span><span id="pullCamp"></span></div>
+                <span class="pull__shine" aria-hidden="true"></span>
+              </div>
+              <div class="pull__face pull__face--back" aria-hidden="true">
+                <div class="pull__backframe">
+                  <span class="pull__mono">JE</span>
+                  <span class="pull__backline">Joshua Ebinisi</span>
+                  <span class="pull__backsub">Engineering &times; Quant</span>
+                  <span class="pull__backsub">Houston, TX &middot; 2026</span>
+                </div>
+                <span class="pull__shine" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="pull__hint">Drag to spin &middot; tap the card to flip &middot; Esc to close</p>
+      <div class="pull__actions">
+        <button class="btn" type="button" id="pullSpin">Spin 360</button>
+        <button class="btn btn--solid" type="button" id="pullClose">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 
   <script src="main.js"></script>
