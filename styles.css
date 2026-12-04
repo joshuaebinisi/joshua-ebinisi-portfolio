@@ -1364,6 +1364,12 @@ html.has-loader:not(.is-loaded) .peak { opacity: 0; transform: translateY(14px);
   border: 1px solid var(--color--line);
 }
 .travel__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* the clip that plays on hover sits over the poster and shows once it is really playing */
+.travel__clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s ease; }
+.travel__card.is-playing .travel__clip { opacity: 1; }
+.travel__card.is-playing .travel__art--video::after { opacity: 0; }
+/* a clip as the cover gets a small play mark */
+.travel__art--video::after { content: "\25B6"; position: absolute; right: .55rem; bottom: .55rem; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: rgba(11, 11, 11, .72); border: 1px solid var(--color--orange); color: #fff; font-size: .7rem; padding-left: .1rem; }
 .travel__mono { font-style: normal; font-family: var(--font--main); font-weight: 700; font-size: clamp(3.2rem, 7vw, 4.8rem); line-height: 1; letter-spacing: -.02em; color: var(--color--white); }
 .travel__name { font-family: var(--font--main); font-weight: 700; text-transform: uppercase; font-size: 1.2rem; line-height: 1.02; }
 .travel__st { font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .16em; text-transform: uppercase; color: var(--color--orange); }

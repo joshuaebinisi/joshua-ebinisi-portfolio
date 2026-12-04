@@ -561,11 +561,40 @@
     var out = names.map(function (n, i) { return { src: base + n + '.jpg', thumb: base + n + '-t.jpg', alt: alts[i] || '' }; });
     var vids = (el.getAttribute('data-video') || '').split('|').filter(Boolean);
     var valts = (el.getAttribute('data-video-alt') || '').split('|');
-    vids.forEach(function (v, i) {
-      out.push({ video: true, src: base + v + '.mp4', thumb: base + v + '-t.jpg', poster: base + v + '-poster.jpg', alt: valts[i] || 'Video' });
+    var clips = vids.map(function (v, i) {
+      return { video: true, src: base + v + '.mp4', thumb: base + v + '-t.jpg', poster: base + v + '-poster.jpg', alt: valts[i] || 'Video' };
     });
-    return out;
+    /* data-video-first lets a clip lead the card instead of the photos */
+    return el.hasAttribute('data-video-first') ? clips.concat(out) : out.concat(clips);
   };
+  /* a travel card whose cover is a clip plays it, muted and looping, while the pointer is over the card */
+  Array.prototype.forEach.call(document.querySelectorAll('.travel__card[data-video-first]'), function (card) {
+    var art = card.querySelector('.travel__art');
+    var lead = travelMedia(card)[0];
+    if (!art || !lead || !lead.video) return;
+    var v = document.createElement('video');
+    v.className = 'travel__clip';
+    v.muted = true;
+    v.loop = true;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('aria-hidden', 'true');
+    v.tabIndex = -1;
+    v.preload = 'none'; /* nothing downloads until the card is hovered */
+    v.poster = lead.poster;
+    v.src = lead.src;
+    art.appendChild(v);
+    v.addEventListener('playing', function () { card.classList.add('is-playing'); });
+    var on = function () {
+      if (reduceMotion) return;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+    var off = function () { v.pause(); v.currentTime = 0; card.classList.remove('is-playing'); };
+    card.addEventListener('mouseenter', on);
+    card.addEventListener('mouseleave', off);
+    card.addEventListener('focus', on);
+    card.addEventListener('blur', off);
+  });
   var thumbButton = function (m, label) {
     var b = document.createElement('button');
     b.type = 'button';
@@ -664,6 +693,8 @@
               node = document.createElement('video');
               node.controls = true;
               node.loop = true;
+              node.muted = true; /* starts silent, the controls turn the sound on */
+              if (!reduceMotion) node.autoplay = true;
               node.setAttribute('playsinline', '');
               node.preload = 'metadata';
               node.poster = m.poster;
