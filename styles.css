@@ -1360,9 +1360,12 @@ html.has-loader:not(.is-loaded) .peak { opacity: 0; transform: translateY(14px);
 .travel__arrow:hover { border-color: var(--color--orange); color: var(--color--white); }
 
 /* the photos from the place in the middle, shown right under the dots */
-.travel__shots { display: flex; flex-direction: column; align-items: center; gap: .7rem; min-height: 6.4rem; padding-top: .3rem; }
+.travel__shots { display: flex; flex-direction: column; align-items: center; gap: .7rem; min-height: 8rem; padding-top: .3rem; }
 .travel__shotcap { font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--color--dim); text-align: center; }
 .travel__thumbs, .pull__thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
+/* the strip stays one row so the page does not jump between places, long sets scroll sideways */
+.travel__thumbs { flex-wrap: nowrap; justify-content: safe center; max-width: 100%; overflow-x: auto; padding: 4px 4px 6px; scrollbar-width: thin; }
+.travel__thumbs .thumb { flex: none; }
 .thumb {
   position: relative;
   width: 54px;

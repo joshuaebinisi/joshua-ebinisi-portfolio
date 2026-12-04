@@ -526,8 +526,11 @@
     var names = (el.getAttribute('data-photos') || '').split('|').filter(Boolean);
     var alts = (el.getAttribute('data-alts') || '').split('|');
     var out = names.map(function (n, i) { return { src: base + n + '.jpg', thumb: base + n + '-t.jpg', alt: alts[i] || '' }; });
-    var v = el.getAttribute('data-video');
-    if (v) out.push({ video: true, src: base + v + '.mp4', thumb: base + v + '-t.jpg', poster: base + v + '-poster.jpg', alt: el.getAttribute('data-video-alt') || 'Video' });
+    var vids = (el.getAttribute('data-video') || '').split('|').filter(Boolean);
+    var valts = (el.getAttribute('data-video-alt') || '').split('|');
+    vids.forEach(function (v, i) {
+      out.push({ video: true, src: base + v + '.mp4', thumb: base + v + '-t.jpg', poster: base + v + '-poster.jpg', alt: valts[i] || 'Video' });
+    });
     return out;
   };
   var thumbButton = function (m, label) {
@@ -929,7 +932,7 @@
       }
       var n = items.filter(function (m) { return !m.video; }).length;
       var clip = items.length - n;
-      shotCap.textContent = place + ' · ' + n + (n === 1 ? ' photo' : ' photos') + (clip ? ' and a clip' : '');
+      shotCap.textContent = place + ' · ' + n + (n === 1 ? ' photo' : ' photos') + (clip ? (clip === 1 ? ' and a clip' : ' and ' + clip + ' clips') : '');
       items.forEach(function (m, idx) {
         var b = thumbButton(m, m.video ? 'Play the clip, ' : 'Open photo, ');
         b.addEventListener('click', function () {
