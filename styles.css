@@ -746,6 +746,19 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .marquee__track span::after { content: "\2726"; color: var(--color--orange); font-size: .7em; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
+/* favorite quote: plain line, marker highlight on hover, the source shows with it */
+.quote { margin: 0; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.6rem; }
+.quote__text { margin: 0; font-family: var(--font--main); text-transform: uppercase; font-weight: 600; font-size: clamp(1.1rem, 1.8vw, 1.6rem); letter-spacing: .01em; line-height: 1.25; }
+.quote__text span { padding: .08em .35em; margin-inline: -.35em; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-color .2s ease, color .2s ease; }
+.quote:hover .quote__text span, .quote:focus-within .quote__text span { background: var(--color--orange); color: var(--color--on-accent); }
+.quote__src { margin: 0; font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .12em; text-transform: uppercase; }
+.quote__src a { color: inherit; border-bottom: 1px solid var(--color--orange); }
+.quote__src a:hover, .quote__src a:focus-visible { border-bottom-width: 2px; }
+@media (hover: hover) {
+  .quote__src { opacity: 0; transition: opacity .2s ease; }
+  .quote:hover .quote__src, .quote:focus-within .quote__src { opacity: 1; }
+}
+
 /* =============================================================
    THESIS
    ============================================================= */
