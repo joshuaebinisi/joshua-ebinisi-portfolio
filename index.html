@@ -282,7 +282,7 @@
 
         <!-- PNC leads, then the hackathon, then programs -->
         <div class="camps">
-          <article class="feature feature--wide" id="pnc" data-camp="1" data-alt="12260" data-name="PNC Quant Analytics">
+          <article class="feature feature--wide" id="pnc" data-camp="1" data-alt="12260" data-name="PNC Quant Analytics" data-pull="Internship" data-pull-group="camps">
             <div class="feature__camp"><span class="camp-tag">Camp 01 &middot; 12,260 ft</span></div>
             <div class="feature__top">
               <h3 class="feature__role">Quantitative Analytics Intern<br/><span class="org">PNC Financial Services</span></h3>
@@ -310,7 +310,7 @@
             </div>
           </article>
 
-          <article class="feature feature--wide" id="hackathon" data-camp="2" data-alt="10520" data-name="Data for Good Hackathon">
+          <article class="feature feature--wide" id="hackathon" data-camp="2" data-alt="10520" data-name="Data for Good Hackathon" data-pull="Hackathon" data-pull-group="camps">
             <div class="feature__camp"><span class="camp-tag">Camp 02 &middot; 10,520 ft</span></div>
             <div class="feature__top">
               <h3 class="feature__role">Data for Good Hackathon<br/><span class="org">JPMorganChase &times; NBPA</span></h3>
@@ -718,35 +718,161 @@
             <span class="mono mono--xs mono--dim">Base camp &middot; Houston, TX</span>
           </div>
           <h2 class="sec-head__title">Back at base camp</h2>
-          <p class="sec-head__note mono mono--xs">Fun facts<br/>Resume in your pocket</p>
+          <p class="sec-head__note mono mono--xs">Off the clock<br/>Resume in your pocket</p>
         </div>
 
         <div class="about__grid">
           <article class="fun-card">
-            <span class="kicker">Trail notes</span>
-            <h3 class="fun-card__title">Things the resume leaves out</h3>
-            <ul class="facts">
-              <li><b>80 ft</b><span>Houston sits about 80 feet above sea level. Every climb on this page starts from the bottom, and I am fine with that.</span></li>
-              <li><b>44%</b><span>The hackathon number I keep coming back to: teams win 44% on night two of a back-to-back, against 51% on night one.</span></li>
-              <li><b>-40%</b><span>Every backtest here shows its drawdown next to its return. A 742% gain with a 40% drawdown is the honest version of the story.</span></li>
-              <li><b>@josh.m4v</b><span>When I am not in a notebook I make short videos about college life at UH.</span></li>
-              <li><b>NSBE</b><span>I run the numbers for a student org too: budgets, fundraisers like Coog of the Court, and sponsor packages.</span></li>
-            </ul>
+            <div class="fun-card__head">
+              <span class="kicker">Trail notes</span>
+              <h3 class="fun-card__title">Things the resume leaves out</h3>
+            </div>
+
+            <div class="lo-grid">
+              <section class="lo-tile lo-tile--travel" aria-label="Travel">
+                <div class="lo-tile__head">
+                  <span class="lo-tile__label">Travel</span>
+                  <h4 class="lo-tile__title">Places I have been</h4>
+                  <p class="lo-tile__text">I like to travel. Click a card to pull it out, then drag it to spin it or move your mouse to tilt it. The next stop is Guatemala.</p>
+                </div>
+                <div class="travel" id="travel">
+                  <div class="travel__track" id="travelTrack">
+                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" aria-label="Washington, DC, pull the card out">
+                    <span class="travel__no">01</span>
+                    <span class="travel__art"><i class="travel__mono">DC</i></span>
+                    <span class="travel__name">Washington</span>
+                    <span class="travel__st">Visited</span>
+                  </button>
+                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" aria-label="Baltimore, MD, pull the card out">
+                    <span class="travel__no">02</span>
+                    <span class="travel__art"><i class="travel__mono">MD</i></span>
+                    <span class="travel__name">Baltimore</span>
+                    <span class="travel__st">Visited</span>
+                  </button>
+                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" aria-label="Philadelphia, PA, pull the card out">
+                    <span class="travel__no">03</span>
+                    <span class="travel__art"><i class="travel__mono">PA</i></span>
+                    <span class="travel__name">Philadelphia</span>
+                    <span class="travel__st">Visited</span>
+                  </button>
+                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" aria-label="Pittsburgh, PA, pull the card out">
+                    <span class="travel__no">04</span>
+                    <span class="travel__art"><i class="travel__mono">PA</i></span>
+                    <span class="travel__name">Pittsburgh</span>
+                    <span class="travel__st">Visited</span>
+                  </button>
+                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" aria-label="New York City, pull the card out">
+                    <span class="travel__no">05</span>
+                    <span class="travel__art"><i class="travel__mono">NYC</i></span>
+                    <span class="travel__name">New York City</span>
+                    <span class="travel__st">Visited</span>
+                  </button>
+                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" aria-label="Dallas, TX, pull the card out">
+                    <span class="travel__no">06</span>
+                    <span class="travel__art"><i class="travel__mono">TX</i></span>
+                    <span class="travel__name">Dallas</span>
+                    <span class="travel__st">Visited</span>
+                  </button>
+                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" aria-label="Austin, TX, pull the card out">
+                    <span class="travel__no">07</span>
+                    <span class="travel__art"><i class="travel__mono">TX</i></span>
+                    <span class="travel__name">Austin</span>
+                    <span class="travel__st">Visited</span>
+                  </button>
+                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" aria-label="Fairfax County, VA, pull the card out">
+                    <span class="travel__no">08</span>
+                    <span class="travel__art"><i class="travel__mono">VA</i></span>
+                    <span class="travel__name">Fairfax County</span>
+                    <span class="travel__st">Visited</span>
+                  </button>
+                  <button class="travel__card travel__card--next" type="button" data-pull="Next stop" data-pull-group="travel" aria-label="Guatemala, pull the card out">
+                    <span class="travel__no">Next</span>
+                    <span class="travel__art"><i class="travel__mono">GT</i></span>
+                    <span class="travel__name">Guatemala</span>
+                    <span class="travel__st">Next destination</span>
+                  </button>
+                  </div>
+                  <div class="travel__nav">
+                    <button class="travel__arrow" type="button" id="travelPrev" aria-label="Previous place">&larr;</button>
+                    <div class="travel__dots" id="travelDots" role="group" aria-label="Choose a place"></div>
+                    <button class="travel__arrow" type="button" id="travelNext" aria-label="Next place">&rarr;</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="lo-tile lo-tile--air" aria-label="Flying">
+                <div class="lo-air__stat"><b>30</b><span>minutes flying</span></div>
+                <div class="lo-air__copy">
+                  <span class="lo-tile__label">Flying</span>
+                  <h4 class="lo-tile__title">Watch me in the sky</h4>
+                  <p class="lo-tile__text">I have flown a plane before, and I have 30 minutes under my belt. The next adventurous thing on my list is paragliding.</p>
+                  <div class="lo-links"><span class="tag tag--hot">Next adventure</span><span class="tag">Paragliding</span></div>
+                </div>
+              </section>
+
+              <section class="lo-tile" aria-label="Markets">
+                <span class="lo-tile__label">Markets</span>
+                <h4 class="lo-tile__title">Market talk</h4>
+                <p class="lo-tile__text">I love talking about the market and hearing how other people read it. This is what I read.</p>
+                <div class="lo-links">
+                <a class="tag tag--link" href="https://www.cnbc.com" target="_blank" rel="noopener noreferrer">CNBC <span class="arw" aria-hidden="true">&#8599;</span></a>
+                <a class="tag tag--link" href="https://tradingeconomics.com" target="_blank" rel="noopener noreferrer">Trading Economics <span class="arw" aria-hidden="true">&#8599;</span></a>
+                <a class="tag tag--link" href="https://www.cmegroup.com" target="_blank" rel="noopener noreferrer">CME <span class="arw" aria-hidden="true">&#8599;</span></a>
+                <a class="tag tag--link" href="https://www.forexlive.com" target="_blank" rel="noopener noreferrer">ForexLive <span class="arw" aria-hidden="true">&#8599;</span></a>
+                <a class="tag tag--link" href="https://www.forexfactory.com" target="_blank" rel="noopener noreferrer">Forex Factory <span class="arw" aria-hidden="true">&#8599;</span></a>
+                <a class="tag tag--link" href="https://www.financialjuice.com" target="_blank" rel="noopener noreferrer">Financial Juice <span class="arw" aria-hidden="true">&#8599;</span></a>
+                </div>
+              </section>
+
+              <section class="lo-tile" aria-label="Music">
+                <span class="lo-tile__label">Music</span>
+                <h4 class="lo-tile__title">Jazz, mostly</h4>
+                <p class="lo-tile__text">My favorite jazz artists are Robert Glasper, Thelonious Monk, and Wun Two. I like jazz, rap, indie jazz, and vintage jazz.</p>
+                <div class="lo-links">
+                  <span class="tag">Jazz</span><span class="tag">Rap</span><span class="tag">Indie jazz</span><span class="tag">Vintage jazz</span>
+                </div>
+              </section>
+
+              <section class="lo-tile" aria-label="Comedy">
+                <span class="lo-tile__label">Comedy</span>
+                <h4 class="lo-tile__title">Comedy shows</h4>
+                <p class="lo-tile__text">I often go to comedy shows. They help me see the world through a different lens, especially after an interesting day.</p>
+              </section>
+
+              <section class="lo-tile" aria-label="Soccer">
+                <span class="lo-tile__label">Soccer</span>
+                <h4 class="lo-tile__title">On the pitch</h4>
+                <p class="lo-tile__text">I have played soccer since I was 8, mostly as a <span class="tooltip-trigger" data-tooltip="Central Back" tabindex="0">CB</span> and a <span class="tooltip-trigger" data-tooltip="Central Defensive Midfield" tabindex="0">CDM</span>. I am a <a class="lo-link" href="https://www.mancity.com" target="_blank" rel="noopener noreferrer">Man City</a> fan.</p>
+              </section>
+
+              <section class="lo-tile lo-tile--ask" aria-label="A question for you">
+                <span class="lo-tile__label">Your turn</span>
+                <h4 class="lo-tile__title">What surprised you about me the most?</h4>
+                <form class="ask" id="askForm" novalidate>
+                  <label class="ask__label" for="askAnswer">Your answer</label>
+                  <textarea class="ask__field" id="askAnswer" name="answer" rows="3" maxlength="600" required placeholder="Type it here"></textarea>
+                  <label class="ask__label" for="askName">Your name (optional)</label>
+                  <input class="ask__field" id="askName" name="name" type="text" maxlength="60" autocomplete="name" />
+                  <div class="ask__row">
+                    <button class="btn btn--solid" type="submit">Send to Josh <span class="arw" aria-hidden="true">&#8599;</span></button>
+                    <p class="ask__note" id="askNote" role="status">This opens your email app with your answer ready to send. Nothing is stored on this site.</p>
+                  </div>
+                </form>
+              </section>
+            </div>
           </article>
 
-          <article class="resume-card" id="resume">
-            <div class="resume-card__qr">
-              <img src="assets/resume-qr.svg" width="172" height="172" alt="QR code that opens Joshua Ebinisi's resume PDF" loading="lazy" />
+          <article class="resume-strip" id="resume">
+            <div class="resume-strip__qr">
+              <img src="assets/resume-qr.svg" width="96" height="96" alt="QR code that opens Joshua Ebinisi's resume PDF" loading="lazy" />
             </div>
-            <div class="resume-card__body">
+            <div class="resume-strip__body">
               <span class="kicker">Pocket version</span>
-              <h3 class="fun-card__title">Scan for the resume</h3>
-              <div class="hero__socials">
-                <a class="btn btn--solid" href="Joshua Ebinisi Resume.pdf" target="_blank" rel="noopener noreferrer">
-                  Open resume PDF <span class="arw" aria-hidden="true">&#8599;</span>
-                </a>
-              </div>
+              <p class="resume-strip__title">Scan for the resume</p>
             </div>
+            <a class="btn btn--solid" href="Joshua Ebinisi Resume.pdf" target="_blank" rel="noopener noreferrer">
+              Open resume PDF <span class="arw" aria-hidden="true">&#8599;</span>
+            </a>
           </article>
         </div>
       </div>
@@ -816,6 +942,9 @@
         <span class="pull__ground" aria-hidden="true"></span>
         <div class="pull__fly" id="pullFly">
           <div class="pull__float" id="pullFloat">
+            <span class="pull__glow" aria-hidden="true"></span>
+            <span class="pull__ring" aria-hidden="true"></span>
+            <span class="pull__ring pull__ring--2" aria-hidden="true"></span>
             <div class="pull__card" id="pullCard">
               <div class="pull__face pull__face--front">
                 <div class="pull__top"><span id="pullNum"></span><span id="pullKind"></span></div>

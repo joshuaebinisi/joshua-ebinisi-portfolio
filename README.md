@@ -14,9 +14,9 @@ The camps, top to bottom:
 5. **Trading Desk:** Backtesting scripts, order flow analysis, and the strategy ledger.
 6. **Content:** A UGC portfolio with a Talking head and Faceless switch (`#talking-head` and `#faceless` open each side), plus my lifestyle short-form content.
 7. **Leadership:** NSBE Co-Finance Chair, Streetwise Georgia, and Earth Savers.
-8. **Base Camp:** Fun facts and a QR code that opens the resume PDF.
+8. **Base Camp:** The big "Things the resume leaves out" card (travel carousel, flying, markets, jazz, comedy, soccer, and a question form), with a small resume strip and QR code underneath.
 
-Small touches: achievement toasts as you reach each camp, scroll reveals, tilt and magnetic hover effects on fine pointers, and a light and dark toggle. Projects, programs, and the strategy logbook rows get an orange pushout on hover, and a click pulls the card out so you can drag it to spin it 360 or tap it to flip it. Everything respects `prefers-reduced-motion`.
+Small touches: achievement toasts as you reach each camp, scroll reveals, tilt and magnetic hover effects on fine pointers, and a light and dark toggle. Projects, programs, the strategy logbook rows, the two camp cards at the top, and every travel card get an orange pushout on hover, and a click pulls the card out so you can drag it to spin it 360, tap it to flip it, or move the mouse to tilt it under a glow. Everything respects `prefers-reduced-motion`.
 
 ## Tech Stack
 
@@ -30,6 +30,10 @@ Small touches: achievement toasts as you reach each camp, scroll reveals, tilt a
 * `assets/resume-qr.svg` is a QR code for `https://joshuaebinisi.com/Joshua%20Ebinisi%20Resume.pdf`. If the resume file is ever renamed, regenerate the code.
 * The UGC section only shows numbers that were read from dashboards and are dated. Earnings, program terms, and the faceless account handles stay off the page.
 * Each logbook row carries its description in a `data-desc` attribute, which the pulled card shows.
+* Anything with a `data-pull` attribute (plus `data-pull-group` to set which cards the arrows step through) becomes a pull card. The travel cards use it.
+* Travel photos go in `assets/travel/`. In each `.travel__card`, swap the `<i class="travel__mono">` placeholder inside `.travel__art` for an `<img>`. The CSS crops it to fit, and the pulled card clones that same box, so the photo carries over on its own.
+* The "What surprised you about me the most?" form builds a `mailto:` link from the email address already on the page, so nothing is stored and no third party is involved. If a hosted form service is wanted later, swap the handler in the question block near the end of `main.js`.
+* The playlist link for the jazz tile is not added yet. Put it in the `lo-links` row of the Music tile.
 * The mountain art is a flat SVG in the hero of `index.html`. The camp list (names and altitudes) lives in the `data-camp`, `data-alt`, and `data-name` attributes on each section.
 
 ## How to Run Locally

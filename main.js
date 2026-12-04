@@ -207,7 +207,7 @@
   var revealTargets = [];
   if (!reduceMotion && 'IntersectionObserver' in window) {
     var sel = '.sec-head__index, .sec-head__note, .feature, .aside-card, .projects__label, .project, ' +
-              '.desk__lead, .desk__table, .panel, .row, .contact__side, .foot, .fun-card, .resume-card, ' +
+              '.desk__lead, .desk__table, .panel, .row, .contact__side, .foot, .fun-card, .resume-strip, ' +
               '.thesis__meta, .peak__legend li, .ugc';
     Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
       var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.matches(sel); });
@@ -401,7 +401,7 @@
     }
 
     /* cards tilt toward the pointer */
-    Array.prototype.forEach.call(document.querySelectorAll('.feature, .project, .panel, .fun-card, .resume-card'), function (el) {
+    Array.prototype.forEach.call(document.querySelectorAll('.feature, .project, .panel'), function (el) {
       el.classList.add('tilt');
     });
     Array.prototype.forEach.call(document.querySelectorAll('.tilt, .interactive-card'), function (el) {
@@ -527,29 +527,37 @@
     var dialog = byId('pullDialog'), stage = byId('pullStage'), fly = byId('pullFly'), flt = byId('pullFloat');
     var card = byId('pullCard'), body = byId('pullBody'), numEl = byId('pullNum'), kindEl = byId('pullKind'), campEl = byId('pullCamp');
     var spinBtn = byId('pullSpin'), closeBtn = byId('pullClose');
-    var SRC = '.project, .prog-item, .ledger tbody tr';
+    var SRC = '.project, .prog-item, .ledger tbody tr, [data-pull]';
     var KINDS = [
-      { sel: '.project', kind: 'Project' },
-      { sel: '.prog-item', kind: 'Program' },
-      { sel: '.ledger tbody tr', kind: 'Strategy' }
+      { sel: '[data-pull]', type: 'data' }, /* the label comes from the attribute */
+      { sel: '.project', kind: 'Project', type: 'clone' },
+      { sel: '.prog-item', kind: 'Program', type: 'clone' },
+      { sel: '.ledger tbody tr', kind: 'Strategy', type: 'strategy' }
     ];
     var kindOf = function (el) {
-      for (var i = 0; i < KINDS.length; i++) if (el.matches(KINDS[i].sel)) return KINDS[i];
+      for (var i = 0; i < KINDS.length; i++) {
+        var k = KINDS[i];
+        if (!el.matches(k.sel)) continue;
+        if (k.type !== 'data') return { kind: k.kind, type: k.type, sel: k.sel };
+        return { kind: el.getAttribute('data-pull'), type: el.classList.contains('travel__card') ? 'photo' : 'feature', sel: k.sel };
+      }
       return null;
     };
     var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
     var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+    /* a heading's text with line breaks read as spaces, so Governance<br>AI News Bot is not squashed together */
+    var textOf = function (n) { return n.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(); };
     var S = { open: false, closing: false, src: null, last: null, ry: 0, rx: 0, vy: 0, tiltX: 0, tiltY: 0,
-              dragging: false, tween: null, raf: 0 };
+              shine: -80, shineT: -80, wide: false, dragging: false, tween: null, raf: 0 };
 
     Array.prototype.forEach.call(document.querySelectorAll(SRC), function (el) {
       el.classList.add('pullable');
       el.tabIndex = 0;
       el.setAttribute('aria-haspopup', 'dialog');
-      if (el.tagName !== 'TR') {
-        var t = el.querySelector('.project__name, .aside-card__title');
+      if (el.tagName !== 'TR' && el.tagName !== 'BUTTON') {
+        var t = el.querySelector('.project__name, .aside-card__title, .feature__role');
         el.setAttribute('role', 'group');
-        el.setAttribute('aria-label', (t ? t.textContent.replace(/\s+/g, ' ').trim() : 'Card') + ', press Enter to pull the card out');
+        el.setAttribute('aria-label', (t ? textOf(t) : 'Card') + ', press Enter to pull the card out');
       }
     });
 
@@ -557,7 +565,7 @@
     var build = function (el, k) {
       var title = '';
       body.className = 'pull__body';
-      if (k.kind === 'Strategy') {
+      if (k.type === 'strategy') {
         var cells = el.children;
         var heads = el.closest('table').querySelectorAll('thead th');
         var facts = '';
@@ -570,15 +578,28 @@
           '<dl class="pull__facts">' + facts + '</dl>' +
           '<p class="body-copy">' + esc(el.getAttribute('data-desc') || '') + '</p>' +
           '<p class="pull__note">Historical backtest on demo capital, rules held fixed. Past performance is not indicative of future results.</p>';
+      } else if (k.type === 'photo') {
+        /* a travel card: the picture (or the state mark) fills the card */
+        var art = el.querySelector('.travel__art').cloneNode(true);
+        art.className = 'pull__photo';
+        title = (el.getAttribute('aria-label') || '').split(', pull')[0];
+        body.classList.add('pull__body--photo');
+        body.textContent = '';
+        body.appendChild(art);
+        body.insertAdjacentHTML('beforeend', '<h3 class="aside-card__title">' + esc(title) + '</h3><p class="pull__note">' +
+          esc(el.querySelector('.travel__st').textContent) + '</p>');
       } else {
         body.innerHTML = el.innerHTML;
+        if (k.type === 'feature') body.classList.add('pull__body--feature');
         if (k.kind === 'Program') body.classList.add('pull__body--prog');
         Array.prototype.forEach.call(body.querySelectorAll('[id], [tabindex]'), function (n) { n.removeAttribute('id'); n.removeAttribute('tabindex'); });
-        var h = body.querySelector('.project__name, .aside-card__title');
-        title = h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+        var h = body.querySelector('.project__name, .aside-card__title, .feature__role');
+        title = h ? textOf(h) : '';
       }
-      var all = Array.prototype.slice.call(document.querySelectorAll(k.sel));
-      numEl.textContent = 'No. ' + pad(all.indexOf(el) + 1) + ' / ' + pad(all.length);
+      var group = el.getAttribute('data-pull-group');
+      var all = Array.prototype.slice.call(document.querySelectorAll(group ? '[data-pull-group="' + group + '"]' : k.sel))
+        .filter(function (n) { return n.getAttribute('data-pull') !== 'Next stop'; });
+      numEl.textContent = k.kind === 'Next stop' ? 'Up next' : 'No. ' + pad(all.indexOf(el) + 1) + ' / ' + pad(all.length);
       kindEl.textContent = k.kind;
       var camp = el.closest('[data-camp]');
       campEl.textContent = camp ? 'Camp ' + pad(+camp.getAttribute('data-camp')) + ' · ' + fmt(camp.getAttribute('data-alt')) + ' ft' : '';
@@ -587,8 +608,9 @@
 
     /* size the card to the screen: width first, then scale down if it is taller than the view */
     var layout = function () {
-      var w = Math.min(window.innerWidth * 0.92, 440);
+      var w = Math.min(window.innerWidth * 0.92, S.wide ? 540 : 440);
       flt.style.width = w + 'px';
+      flt.style.setProperty('--pw', w + 'px');
       var h = card.offsetHeight;
       var fit = Math.max(0.55, Math.min(1, (window.innerHeight - 175) / h));
       stage.style.width = (w * fit) + 'px';
@@ -623,8 +645,10 @@
       var ry = S.ry + (S.tween || S.dragging || reduceMotion ? 0 : S.tiltY);
       card.style.transform = 'rotateX(' + S.rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
       var m = ((ry % 360) + 360) % 360;
-      /* the shine sweeps across while the card turns and rests off the card, so it never washes out the text */
-      card.style.setProperty('--shine', (((m % 180) / 180) * 260 - 80).toFixed(1));
+      /* the glare follows the mouse while the card floats, sweeps across while it turns, and rests off the card */
+      if (!S.tween && !S.dragging && finePointer) S.shine += (S.shineT - S.shine) * 0.15;
+      else S.shine = ((m % 180) / 180) * 260 - 80;
+      card.style.setProperty('--shine', S.shine.toFixed(1));
       S.raf = requestAnimationFrame(frame);
     };
 
@@ -645,8 +669,12 @@
       pull.hidden = false;
       root.classList.add('is-pulling');
       S.ry = 0; S.rx = 0; S.vy = 0; S.tiltX = 0; S.tiltY = 0; S.tween = null;
+      S.shine = -80; S.shineT = -80; S.wide = k.type === 'feature';
       card.style.transform = '';
       layout();
+      pull.classList.remove('is-bagged');
+      void pull.offsetWidth;
+      pull.classList.add('is-bagged');
       el.classList.add('is-pulled');
       if (!reduceMotion) {
         fly.style.transition = 'none';
@@ -675,6 +703,7 @@
       pull.classList.remove('is-on');
       var finish = function () {
         S.closing = false;
+        pull.classList.remove('is-bagged');
         cancelAnimationFrame(S.raf);
         pull.hidden = true;
         root.classList.remove('is-pulling');
@@ -698,7 +727,8 @@
       if (S.open || S.closing) return;
       var el = e.target.closest && e.target.closest(SRC);
       if (!el || !el.classList.contains('pullable')) return;
-      if (e.target.closest('a, button')) return;
+      var inner = e.target.closest('a, button');
+      if (inner && inner !== el) return; /* links and buttons inside a card keep doing their own job */
       if (window.getSelection && String(window.getSelection())) return; /* selecting text is not a click */
       open(el);
     });
@@ -749,11 +779,13 @@
       pull.addEventListener('pointermove', function (e) {
         if (!S.open || S.dragging) return;
         var r = card.getBoundingClientRect();
-        var nx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)));
-        var ny = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2)));
-        S.tiltY = nx * 14;
-        S.tiltX = -ny * 10;
+        var nx = Math.max(-1.2, Math.min(1.2, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+        var ny = Math.max(-1.2, Math.min(1.2, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+        S.tiltY = nx * 16;
+        S.tiltX = -ny * 13;
+        S.shineT = Math.max(-30, Math.min(110, ((e.clientX - r.left) / r.width) * 100 - 16));
       });
+      pull.addEventListener('pointerleave', function () { S.tiltX = 0; S.tiltY = 0; S.shineT = -80; });
     }
 
     spinBtn.addEventListener('click', function () { reduceMotion ? flip(1) : tweenTo(snap180() + 360, 1100); });
@@ -776,5 +808,92 @@
       }
     }, true);
     window.addEventListener('resize', function () { if (S.open) layout(); });
+  })();
+
+  /* ---- Travel carousel: the card in the middle is the active one, dots and arrows move the track ---- */
+  (function () {
+    var track = document.getElementById('travelTrack');
+    var dotsBox = document.getElementById('travelDots');
+    if (!track || !dotsBox) return;
+    var cards = Array.prototype.slice.call(track.querySelectorAll('.travel__card'));
+    var prevBtn = document.getElementById('travelPrev');
+    var nextBtn = document.getElementById('travelNext');
+    var current = 0;
+    var go = function (i) {
+      i = Math.max(0, Math.min(cards.length - 1, i));
+      var c = cards[i];
+      track.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+    };
+    var dots = cards.map(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'travel__dot';
+      b.setAttribute('aria-label', 'Go to ' + (c.getAttribute('aria-label') || '').split(', pull')[0]);
+      b.addEventListener('click', function () { go(i); });
+      dotsBox.appendChild(b);
+      return b;
+    });
+    var update = function () {
+      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bestD = Infinity;
+      cards.forEach(function (c, i) {
+        var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      current = best;
+      cards.forEach(function (c, i) { c.classList.toggle('is-active', i === best); });
+      dots.forEach(function (d, i) {
+        if (i === best) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    };
+    var queued = false;
+    track.addEventListener('scroll', function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { update(); queued = false; });
+    }, { passive: true });
+    if (prevBtn) prevBtn.addEventListener('click', function () { go(current - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { go(current + 1); });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  /* ---- The question: a mailto that opens the visitor's email app with their answer ready to send ---- */
+  (function () {
+    var form = document.getElementById('askForm');
+    var link = document.querySelector('a[href^="mailto:"]');
+    if (!form || !link) return;
+    var ans = document.getElementById('askAnswer');
+    var who = document.getElementById('askName');
+    var note = document.getElementById('askNote');
+    var to = link.getAttribute('href').replace('mailto:', '').split('?')[0];
+    ans.addEventListener('input', function () { ans.classList.remove('is-invalid'); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var answer = ans.value.trim();
+      if (!answer) {
+        ans.classList.add('is-invalid');
+        note.textContent = 'Write your answer first, then send it.';
+        ans.focus();
+        return;
+      }
+      var name = who.value.trim();
+      var text = answer + (name ? '\n\nFrom ' + name : '');
+      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('What surprised me about Josh the most') +
+        '&body=' + encodeURIComponent(text);
+      note.textContent = 'Opening your email app with your answer ready to send.';
+      setTimeout(function () {
+        note.textContent = 'If nothing opened, copy your answer and email it to ' + to + '. ';
+        var copy = document.createElement('button');
+        copy.type = 'button';
+        copy.className = 'lo-link';
+        copy.textContent = 'Copy answer';
+        copy.addEventListener('click', function () {
+          var done = function () { copy.textContent = 'Copied'; };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { ans.select(); });
+          else ans.select();
+        });
+        note.appendChild(copy);
+      }, 1800);
+    });
   })();
 })();
