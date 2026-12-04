@@ -904,14 +904,14 @@
     window.addEventListener('resize', function () { if (S.open) layout(); });
   })();
 
-  /* ---- Travel carousel: the card in the middle is the active one, dots and arrows move the track ---- */
-  (function () {
-    var track = document.getElementById('travelTrack');
-    var dotsBox = document.getElementById('travelDots');
+  /* ---- Carousels: the card in the middle is the active one, dots and arrows move the track ---- */
+  var carousel = function (o) {
+    var track = document.getElementById(o.track);
+    var dotsBox = document.getElementById(o.dots);
     if (!track || !dotsBox) return;
-    var cards = Array.prototype.slice.call(track.querySelectorAll('.travel__card'));
-    var prevBtn = document.getElementById('travelPrev');
-    var nextBtn = document.getElementById('travelNext');
+    var cards = Array.prototype.slice.call(track.querySelectorAll(o.cards));
+    var prevBtn = document.getElementById(o.prev);
+    var nextBtn = document.getElementById(o.next);
     var current = 0;
     var go = function (i) {
       i = Math.max(0, Math.min(cards.length - 1, i));
@@ -927,31 +927,6 @@
       dotsBox.appendChild(b);
       return b;
     });
-    /* the strip under the dots shows the pictures from whichever place is in the middle */
-    var shotCap = document.getElementById('travelShotCap');
-    var shotBox = document.getElementById('travelThumbs');
-    var shownFor = -1;
-    var renderShots = function (i) {
-      if (!shotCap || !shotBox || i === shownFor) return;
-      shownFor = i;
-      var c = cards[i], items = travelMedia(c);
-      var place = (c.getAttribute('aria-label') || '').split(', pull')[0];
-      shotBox.textContent = '';
-      if (!items.length) {
-        shotCap.textContent = c.classList.contains('travel__card--next') ? 'No photos yet. Those come after the trip.' : 'Photos from here are on the way.';
-        return;
-      }
-      var n = items.filter(function (m) { return !m.video; }).length;
-      var clip = items.length - n;
-      shotCap.textContent = place + ' · ' + n + (n === 1 ? ' photo' : ' photos') + (clip ? (clip === 1 ? ' and a clip' : ' and ' + clip + ' clips') : '');
-      items.forEach(function (m, idx) {
-        var b = thumbButton(m, m.video ? 'Play the clip, ' : 'Open photo, ');
-        b.addEventListener('click', function () {
-          document.dispatchEvent(new CustomEvent('pull:open', { detail: { el: c, index: idx } }));
-        });
-        shotBox.appendChild(b);
-      });
-    };
     var update = function () {
       var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bestD = Infinity;
       cards.forEach(function (c, i) {
@@ -963,7 +938,7 @@
       dots.forEach(function (d, i) {
         if (i === best) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
       });
-      renderShots(best);
+      if (o.onActive) o.onActive(best, cards);
     };
     var queued = false;
     track.addEventListener('scroll', function () {
@@ -975,7 +950,39 @@
     if (nextBtn) nextBtn.addEventListener('click', function () { go(current + 1); });
     window.addEventListener('resize', update);
     update();
+  };
+
+  /* travel: the strip under the dots shows the pictures from whichever place is in the middle */
+  (function () {
+    var shotCap = document.getElementById('travelShotCap');
+    var shotBox = document.getElementById('travelThumbs');
+    var shownFor = -1;
+    var renderShots = function (i, cards) {
+      if (!shotCap || !shotBox || i === shownFor) return;
+      shownFor = i;
+      var c = cards[i], items = travelMedia(c);
+      var place = (c.getAttribute('aria-label') || '').split(', pull')[0];
+      shotBox.textContent = '';
+      if (!items.length) {
+        shotCap.textContent = c.classList.contains('travel__card--next') ? 'No photos yet. Those come after the trip.' : 'Photos from here are on the way.';
+        return;
+      }
+      var n = items.filter(function (m) { return !m.video; }).length;
+      var clip = items.length - n;
+      shotCap.textContent = place + ' \u00b7 ' + n + (n === 1 ? ' photo' : ' photos') + (clip ? (clip === 1 ? ' and a clip' : ' and ' + clip + ' clips') : '');
+      items.forEach(function (m, idx) {
+        var b = thumbButton(m, m.video ? 'Play the clip, ' : 'Open photo, ');
+        b.addEventListener('click', function () {
+          document.dispatchEvent(new CustomEvent('pull:open', { detail: { el: c, index: idx } }));
+        });
+        shotBox.appendChild(b);
+      });
+    };
+    carousel({ track: 'travelTrack', dots: 'travelDots', prev: 'travelPrev', next: 'travelNext', cards: '.travel__card', onActive: renderShots });
   })();
+
+  /* history slides the same way */
+  carousel({ track: 'histTrack', dots: 'histDots', prev: 'histPrev', next: 'histNext', cards: '.hist__stop' });
 
   /* ---- The question: a mailto that opens the visitor's email app with their answer ready to send ---- */
   (function () {
