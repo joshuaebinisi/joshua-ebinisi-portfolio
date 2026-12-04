@@ -1721,6 +1721,27 @@ html.has-cursor .cursor { opacity: .9; }
 
 /* the UGC contact is one plain button, apart from the tabs and the social links */
 .ugc-reach { grid-column: 1 / -1; display: flex; }
+.brand-cta {
+  display: inline-flex; align-items: center; gap: 1.1rem;
+  padding: .85rem 1.6rem .85rem .85rem;
+  background: var(--color--charcoal-2); border: 1px solid var(--color--line-strong); border-radius: 14px;
+  transition: border-color .2s ease, background-color .2s ease, translate .2s ease;
+}
+.brand-cta__slot {
+  display: grid; place-items: center; flex: none;
+  width: 3.4rem; height: 3.4rem;
+  border: 1px dashed var(--color--orange); border-radius: 6px;
+  font-family: var(--font--main); font-weight: 700; font-size: 1.7rem; line-height: 1; color: var(--color--orange);
+  transition: background-color .2s ease, color .2s ease;
+}
+.brand-cta__copy { display: flex; flex-direction: column; gap: .15rem; }
+.brand-cta__copy b { font-family: var(--font--main); font-weight: 700; font-size: 1.25rem; line-height: 1.1; color: var(--color--white); }
+.brand-cta__copy span { color: var(--color--off-white-darker); font-size: var(--fs-small); }
+.brand-cta__copy i { font-style: normal; display: inline-block; transition: translate .2s ease; }
+.brand-cta:hover, .brand-cta:focus-visible { border-color: var(--color--orange); background: var(--color--charcoal); translate: 0 -2px; }
+.brand-cta:hover .brand-cta__slot, .brand-cta:focus-visible .brand-cta__slot { background: var(--color--orange); color: var(--color--on-accent); }
+.brand-cta:hover .brand-cta__copy i, .brand-cta:focus-visible .brand-cta__copy i { translate: .25rem 0; }
+.brand-cta:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 3px; }
 
 /* =============================================================
    PULL CARDS: orange pushout on hover, click to pull the card out
