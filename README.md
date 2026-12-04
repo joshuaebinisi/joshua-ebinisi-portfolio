@@ -31,7 +31,10 @@ Small touches: achievement toasts as you reach each camp, scroll reveals, tilt a
 * The UGC section only shows numbers that were read from dashboards and are dated. Earnings, program terms, and the faceless account handles stay off the page.
 * Each logbook row carries its description in a `data-desc` attribute, which the pulled card shows.
 * Anything with a `data-pull` attribute (plus `data-pull-group` to set which cards the arrows step through) becomes a pull card. The travel cards use it.
-* Travel photos go in `assets/travel/`. In each `.travel__card`, swap the `<i class="travel__mono">` placeholder inside `.travel__art` for an `<img>`. The CSS crops it to fit, and the pulled card clones that same box, so the photo carries over on its own.
+* Travel pictures live in `assets/travel/`. A card lists its pictures in `data-photos` (file names without the extension, separated by `|`) and their captions in `data-alts`, and `data-video` adds one clip at the end. Each photo needs `name.jpg` (about 900px wide) and `name-t.jpg` (a 240px thumbnail), and a clip needs `name.mp4`, `name-poster.jpg` and `name-t.jpg`. The first photo is the card cover, the strip under the carousel dots shows the thumbnails for whichever place is in the middle, and the pulled card lets you switch between them. A card without `data-photos` keeps its state mark.
+* Photos were resized and their metadata (including location) was stripped with ffmpeg before they went in. Do the same for new ones, for example `ffmpeg -i in.jpg -map_metadata -1 -vf "scale=900:-2" -q:v 4 out.jpg`.
+* The carousel starts on the next stop (Guatemala) and then follows the order of the cards in `index.html`.
+* The flight clip sits in the Flying tile (`assets/travel/flight.mp4`).
 * The "What surprised you about me the most?" form builds a `mailto:` link from the email address already on the page, so nothing is stored and no third party is involved. If a hosted form service is wanted later, swap the handler in the question block near the end of `main.js`.
 * The Music tile links to the Spotify playlist, with the tracking parameters (`si`, `utm_source`, `pi`) trimmed off the copied share link.
 * The mountain art is a flat SVG in the hero of `index.html`. The camp list (names and altitudes) lives in the `data-camp`, `data-alt`, and `data-name` attributes on each section.

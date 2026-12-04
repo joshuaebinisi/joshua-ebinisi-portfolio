@@ -1230,7 +1230,17 @@ html.has-loader:not(.is-loaded) .peak { opacity: 0; transform: translateY(14px);
 .lo-air__stat { display: flex; flex-direction: column; align-items: flex-start; flex: none; }
 .lo-air__stat b { font-family: var(--font--main); font-weight: 700; font-size: clamp(4.5rem, 11vw, 8rem); line-height: .85; color: var(--color--orange); }
 .lo-air__stat span { font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .18em; text-transform: uppercase; color: var(--color--off-white-darker); margin-top: .5rem; }
-.lo-air__copy { display: flex; flex-direction: column; gap: .8rem; min-width: 0; }
+.lo-air__copy { display: flex; flex-direction: column; gap: .8rem; min-width: 0; flex: 1; }
+.lo-air__clip {
+  flex: none;
+  width: clamp(150px, 17vw, 190px);
+  margin: 0;
+  border: 1px solid var(--color--orange);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0b0b;
+}
+.lo-air__clip video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0b0b0b; }
 .lo-tile__head { display: flex; flex-direction: column; gap: .7rem; max-width: 62ch; }
 .lo-tile__label { font-family: var(--font--mono); font-size: var(--fs-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--color--orange); }
 .lo-tile__title { font-family: var(--font--main); font-weight: 700; text-transform: uppercase; font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: .98; }
@@ -1314,6 +1324,34 @@ html.has-loader:not(.is-loaded) .peak { opacity: 0; transform: translateY(14px);
 }
 .travel__arrow:hover { border-color: var(--color--orange); color: var(--color--white); }
 
+/* the photos from the place in the middle, shown right under the dots */
+.travel__shots { display: flex; flex-direction: column; align-items: center; gap: .7rem; min-height: 6.4rem; padding-top: .3rem; }
+.travel__shotcap { font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--color--dim); text-align: center; }
+.travel__thumbs, .pull__thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
+.thumb {
+  position: relative;
+  width: 54px;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color--line-strong);
+  border-radius: 8px;
+  background: var(--color--charcoal-2);
+  cursor: pointer;
+  transition: border-color .2s ease, translate .2s ease;
+}
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumb:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 2px; }
+.thumb[aria-current="true"] { border-color: var(--color--orange); }
+.thumb--video::after {
+  content: "\25B6";
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: #fff; font-size: .8rem; background: rgba(11, 11, 11, .4);
+}
+@media (hover: hover) {
+  .thumb:hover { border-color: var(--color--orange); translate: 0 -3px; }
+}
+
 /* the question that lands in my inbox */
 .ask { display: flex; flex-direction: column; gap: .6rem; max-width: 640px; }
 .ask__label { font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .16em; text-transform: uppercase; color: var(--color--dim); margin-top: .3rem; }
@@ -1351,6 +1389,7 @@ html.has-loader:not(.is-loaded) .peak { opacity: 0; transform: translateY(14px);
 @media (max-width: 760px) {
   .lo-grid { grid-template-columns: minmax(0, 1fr); }
   .lo-tile--air { flex-direction: column; align-items: flex-start; }
+  .lo-air__clip { width: min(58vw, 220px); }
   .travel { --cw: min(62vw, 230px); }
 }
 
@@ -1708,7 +1747,9 @@ html.is-pulling { overflow: hidden; }
   position: relative; flex: 1; min-height: 12rem; display: grid; place-items: center; overflow: hidden;
   border-radius: 12px; background: var(--color--charcoal-2); border: 1px solid var(--color--line-strong);
 }
-.pull__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pull__photo img, .pull__photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0b0b0b; }
+.pull__thumbs { gap: .45rem; }
+.pull__thumbs .thumb { width: 42px; border-radius: 6px; }
 .pull__photo .travel__mono { font-size: clamp(5rem, 22vw, 8.5rem); }
 
 /* camp 01 and 02 cards keep the headline, the stats and the links, the long bullets stay on the page */

@@ -737,27 +737,33 @@
                 </div>
                 <div class="travel" id="travel">
                   <div class="travel__track" id="travelTrack">
-                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" aria-label="Washington, DC, pull the card out">
+                  <button class="travel__card travel__card--next" type="button" data-pull="Next stop" data-pull-group="travel" aria-label="Guatemala, pull the card out">
+                    <span class="travel__no">Next</span>
+                    <span class="travel__art"><i class="travel__mono">GT</i></span>
+                    <span class="travel__name">Guatemala</span>
+                    <span class="travel__st">Next destination</span>
+                  </button>
+                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" data-photos="lincoln-memorial|washington-monument|old-stone-house|georgetown-university|jazz-set|painted-ceiling" data-alts="Lincoln Memorial|Washington Monument|Old Stone House, Georgetown|Georgetown University|Live jazz at Blues Alley|A music room with a painted ceiling" aria-label="Washington, DC, pull the card out">
                     <span class="travel__no">01</span>
-                    <span class="travel__art"><i class="travel__mono">DC</i></span>
+                    <span class="travel__art"><img src="assets/travel/lincoln-memorial.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async" /></span>
                     <span class="travel__name">Washington</span>
                     <span class="travel__st">Visited</span>
                   </button>
-                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" aria-label="Baltimore, MD, pull the card out">
+                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" data-photos="rocky-steps" data-alts="Rocky statue at the Art Museum" data-video="philly-parkway" data-video-alt="The view down the Parkway from the Art Museum steps" aria-label="Philadelphia, PA, pull the card out">
                     <span class="travel__no">02</span>
-                    <span class="travel__art"><i class="travel__mono">MD</i></span>
-                    <span class="travel__name">Baltimore</span>
-                    <span class="travel__st">Visited</span>
-                  </button>
-                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" aria-label="Philadelphia, PA, pull the card out">
-                    <span class="travel__no">03</span>
-                    <span class="travel__art"><i class="travel__mono">PA</i></span>
+                    <span class="travel__art"><img src="assets/travel/rocky-steps.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async" /></span>
                     <span class="travel__name">Philadelphia</span>
                     <span class="travel__st">Visited</span>
                   </button>
-                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" aria-label="Pittsburgh, PA, pull the card out">
+                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" data-photos="jellyfish" data-alts="Jellyfish sculpture at the National Aquarium" aria-label="Baltimore, MD, pull the card out">
+                    <span class="travel__no">03</span>
+                    <span class="travel__art"><img src="assets/travel/jellyfish.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async" /></span>
+                    <span class="travel__name">Baltimore</span>
+                    <span class="travel__st">Visited</span>
+                  </button>
+                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" data-photos="pittsburgh-night" data-alts="Pittsburgh skyline at night" aria-label="Pittsburgh, PA, pull the card out">
                     <span class="travel__no">04</span>
-                    <span class="travel__art"><i class="travel__mono">PA</i></span>
+                    <span class="travel__art"><img src="assets/travel/pittsburgh-night.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async" /></span>
                     <span class="travel__name">Pittsburgh</span>
                     <span class="travel__st">Visited</span>
                   </button>
@@ -767,9 +773,9 @@
                     <span class="travel__name">New York City</span>
                     <span class="travel__st">Visited</span>
                   </button>
-                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" aria-label="Dallas, TX, pull the card out">
+                  <button class="travel__card" type="button" data-pull="Travel" data-pull-group="travel" data-photos="dallas-skyline" data-alts="Dallas skyline" aria-label="Dallas, TX, pull the card out">
                     <span class="travel__no">06</span>
-                    <span class="travel__art"><i class="travel__mono">TX</i></span>
+                    <span class="travel__art"><img src="assets/travel/dallas-skyline.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async" /></span>
                     <span class="travel__name">Dallas</span>
                     <span class="travel__st">Visited</span>
                   </button>
@@ -785,17 +791,15 @@
                     <span class="travel__name">Fairfax County</span>
                     <span class="travel__st">Visited</span>
                   </button>
-                  <button class="travel__card travel__card--next" type="button" data-pull="Next stop" data-pull-group="travel" aria-label="Guatemala, pull the card out">
-                    <span class="travel__no">Next</span>
-                    <span class="travel__art"><i class="travel__mono">GT</i></span>
-                    <span class="travel__name">Guatemala</span>
-                    <span class="travel__st">Next destination</span>
-                  </button>
                   </div>
                   <div class="travel__nav">
                     <button class="travel__arrow" type="button" id="travelPrev" aria-label="Previous place">&larr;</button>
                     <div class="travel__dots" id="travelDots" role="group" aria-label="Choose a place"></div>
                     <button class="travel__arrow" type="button" id="travelNext" aria-label="Next place">&rarr;</button>
+                  </div>
+                  <div class="travel__shots" id="travelShots">
+                    <p class="travel__shotcap" id="travelShotCap" aria-live="polite"></p>
+                    <div class="travel__thumbs" id="travelThumbs" role="group" aria-label="Photos from this place"></div>
                   </div>
                 </div>
               </section>
@@ -808,6 +812,11 @@
                   <p class="lo-tile__text">I have flown a plane before, and I have 30 minutes under my belt. The next adventurous thing on my list is paragliding.</p>
                   <div class="lo-links"><span class="tag tag--hot">Next adventure</span><span class="tag">Paragliding</span></div>
                 </div>
+                <figure class="lo-air__clip">
+                  <video controls playsinline loop preload="none" poster="assets/travel/flight-poster.jpg" aria-label="A short clip from the cockpit during my flight">
+                    <source src="assets/travel/flight.mp4" type="video/mp4" />
+                  </video>
+                </figure>
               </section>
 
               <section class="lo-tile" aria-label="Markets">

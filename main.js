@@ -519,6 +519,30 @@
     });
   })();
 
+  /* a travel card lists its pictures in data-photos (file names, no extension), with data-alts as the captions.
+     data-video adds one clip at the end. Files live in assets/travel, thumbnails end in -t.jpg */
+  var travelMedia = function (el) {
+    var base = 'assets/travel/';
+    var names = (el.getAttribute('data-photos') || '').split('|').filter(Boolean);
+    var alts = (el.getAttribute('data-alts') || '').split('|');
+    var out = names.map(function (n, i) { return { src: base + n + '.jpg', thumb: base + n + '-t.jpg', alt: alts[i] || '' }; });
+    var v = el.getAttribute('data-video');
+    if (v) out.push({ video: true, src: base + v + '.mp4', thumb: base + v + '-t.jpg', poster: base + v + '-poster.jpg', alt: el.getAttribute('data-video-alt') || 'Video' });
+    return out;
+  };
+  var thumbButton = function (m, label) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'thumb' + (m.video ? ' thumb--video' : '');
+    b.setAttribute('aria-label', label + m.alt);
+    var im = new Image();
+    im.src = m.thumb;
+    im.alt = '';
+    im.loading = 'lazy';
+    b.appendChild(im);
+    return b;
+  };
+
   /* ---- Pull cards: the hover pushout is CSS, a click pulls a collector card out that spins 360 ---- */
   (function () {
     var pull = document.getElementById('pull');
@@ -579,15 +603,63 @@
           '<p class="body-copy">' + esc(el.getAttribute('data-desc') || '') + '</p>' +
           '<p class="pull__note">Historical backtest on demo capital, rules held fixed. Past performance is not indicative of future results.</p>';
       } else if (k.type === 'photo') {
-        /* a travel card: the picture (or the state mark) fills the card */
-        var art = el.querySelector('.travel__art').cloneNode(true);
-        art.className = 'pull__photo';
+        /* a travel card: the picture (or the state mark) fills the card, with a row of thumbnails when there is more than one */
         title = (el.getAttribute('aria-label') || '').split(', pull')[0];
+        var status = el.querySelector('.travel__st').textContent;
+        var items = travelMedia(el);
+        var frame = document.createElement('div');
+        frame.className = 'pull__photo';
+        var note = document.createElement('p');
+        note.className = 'pull__note';
         body.classList.add('pull__body--photo');
         body.textContent = '';
-        body.appendChild(art);
-        body.insertAdjacentHTML('beforeend', '<h3 class="aside-card__title">' + esc(title) + '</h3><p class="pull__note">' +
-          esc(el.querySelector('.travel__st').textContent) + '</p>');
+        body.appendChild(frame);
+        var thumbs = null, show = null;
+        if (items.length) {
+          var buttons = [];
+          show = function (i) {
+            var m = items[i], node;
+            frame.textContent = '';
+            if (m.video) {
+              node = document.createElement('video');
+              node.controls = true;
+              node.loop = true;
+              node.setAttribute('playsinline', '');
+              node.preload = 'metadata';
+              node.poster = m.poster;
+              node.src = m.src;
+              node.setAttribute('aria-label', m.alt);
+            } else {
+              node = new Image();
+              node.src = m.src;
+              node.alt = m.alt;
+            }
+            frame.appendChild(node);
+            note.textContent = status + ' · ' + m.alt;
+            buttons.forEach(function (b, j) { if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+          };
+          if (items.length > 1) {
+            thumbs = document.createElement('div');
+            thumbs.className = 'pull__thumbs';
+            thumbs.setAttribute('role', 'group');
+            thumbs.setAttribute('aria-label', 'Photos from ' + title);
+            items.forEach(function (m, i) {
+              var b = thumbButton(m, m.video ? 'Play the clip, ' : 'Show ');
+              b.addEventListener('click', function () { show(i); });
+              buttons.push(b);
+              thumbs.appendChild(b);
+            });
+          }
+          show(Math.min(S.start || 0, items.length - 1));
+        } else {
+          var art = el.querySelector('.travel__art').cloneNode(true);
+          art.className = 'pull__photo';
+          body.replaceChild(art, frame);
+          note.textContent = status;
+        }
+        if (thumbs) body.appendChild(thumbs);
+        body.insertAdjacentHTML('beforeend', '<h3 class="aside-card__title">' + esc(title) + '</h3>');
+        body.appendChild(note);
       } else {
         body.innerHTML = el.innerHTML;
         if (k.type === 'feature') body.classList.add('pull__body--feature');
@@ -660,9 +732,10 @@
              ((sr.top + sr.height / 2) - (cr.top + cr.height / 2)) + 'px) scale(' + sc + ')';
     };
 
-    var open = function (el) {
+    var open = function (el, start) {
       var k = kindOf(el);
       if (!k || S.open || S.closing) return;
+      S.start = start || 0; /* which picture a travel card opens on */
       S.src = el;
       S.last = document.activeElement;
       build(el, k);
@@ -701,6 +774,7 @@
       drag = null;
       card.classList.remove('is-dragging');
       pull.classList.remove('is-on');
+      Array.prototype.forEach.call(body.querySelectorAll('video'), function (v) { v.pause(); });
       var finish = function () {
         S.closing = false;
         pull.classList.remove('is-bagged');
@@ -732,6 +806,10 @@
       if (window.getSelection && String(window.getSelection())) return; /* selecting text is not a click */
       open(el);
     });
+    /* the thumbnails under the travel dots open that place's card on the picture that was tapped */
+    document.addEventListener('pull:open', function (e) {
+      if (e.detail && e.detail.el) open(e.detail.el, e.detail.index);
+    });
     document.addEventListener('keydown', function (e) {
       if (S.open || S.closing) return;
       if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -745,7 +823,7 @@
     var drag = null;
     card.addEventListener('pointerdown', function (e) {
       if (e.button) return;
-      if (e.target.closest('a, button')) return;
+      if (e.target.closest('a, button, video')) return;
       drag = { id: e.pointerId, lx: e.clientX, ly: e.clientY, moved: 0, t0: performance.now() };
       S.dragging = true;
       S.tween = null;
@@ -833,6 +911,31 @@
       dotsBox.appendChild(b);
       return b;
     });
+    /* the strip under the dots shows the pictures from whichever place is in the middle */
+    var shotCap = document.getElementById('travelShotCap');
+    var shotBox = document.getElementById('travelThumbs');
+    var shownFor = -1;
+    var renderShots = function (i) {
+      if (!shotCap || !shotBox || i === shownFor) return;
+      shownFor = i;
+      var c = cards[i], items = travelMedia(c);
+      var place = (c.getAttribute('aria-label') || '').split(', pull')[0];
+      shotBox.textContent = '';
+      if (!items.length) {
+        shotCap.textContent = c.classList.contains('travel__card--next') ? 'No photos yet. Those come after the trip.' : 'Photos from here are on the way.';
+        return;
+      }
+      var n = items.filter(function (m) { return !m.video; }).length;
+      var clip = items.length - n;
+      shotCap.textContent = place + ' · ' + n + (n === 1 ? ' photo' : ' photos') + (clip ? ' and a clip' : '');
+      items.forEach(function (m, idx) {
+        var b = thumbButton(m, m.video ? 'Play the clip, ' : 'Open photo, ');
+        b.addEventListener('click', function () {
+          document.dispatchEvent(new CustomEvent('pull:open', { detail: { el: c, index: idx } }));
+        });
+        shotBox.appendChild(b);
+      });
+    };
     var update = function () {
       var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bestD = Infinity;
       cards.forEach(function (c, i) {
@@ -844,6 +947,7 @@
       dots.forEach(function (d, i) {
         if (i === best) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
       });
+      renderShots(best);
     };
     var queued = false;
     track.addEventListener('scroll', function () {
