@@ -1779,8 +1779,8 @@ html.has-cursor .cursor { opacity: .9; }
 /* the two analytics screenshots on the faceless side */
 .ugc-shots { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
 .ugc-shot { margin: 0; display: flex; flex-direction: column; gap: .55rem; }
-.ugc-shot a { display: block; border: 1px solid var(--color--line-strong); border-radius: 12px; overflow: hidden; background: #0b0b0b; transition: border-color .2s ease; }
-.ugc-shot a:hover, .ugc-shot a:focus-visible { border-color: var(--color--orange); }
+.ugc-shot a, .ugc-shot__card { display: block; width: 100%; padding: 0; font: inherit; color: inherit; text-align: left; border: 1px solid var(--color--line-strong); border-radius: 12px; overflow: hidden; background: #0b0b0b; transition: border-color .2s ease; }
+.ugc-shot a:hover, .ugc-shot a:focus-visible, .ugc-shot__card:focus-visible { border-color: var(--color--orange); }
 .ugc-shot img { display: block; width: 100%; height: auto; }
 .ugc-shot figcaption { font-family: var(--font--mono); font-size: .6875rem; line-height: 1.45; letter-spacing: .08em; color: var(--color--dim); }
 @media (max-width: 760px) { .ugc-shots { grid-template-columns: minmax(0, 1fr); } }
@@ -1825,7 +1825,7 @@ html.has-cursor .cursor { opacity: .9; }
 .pullable:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 4px; }
 .pullable.is-pulled { opacity: .2; }
 @media (hover: hover) {
-  .project.pullable:hover, .feature.pullable:hover, .panel.pullable:hover, .travel__card.pullable:hover, .hist__stop.pullable:hover, .lo-snap.pullable:hover { border-color: var(--color--orange); box-shadow: 6px 6px 0 var(--color--orange); translate: -2px -3px; }
+  .project.pullable:hover, .feature.pullable:hover, .panel.pullable:hover, .travel__card.pullable:hover, .hist__stop.pullable:hover, .lo-snap.pullable:hover, .ugc-shot__card.pullable:hover { border-color: var(--color--orange); box-shadow: 6px 6px 0 var(--color--orange); translate: -2px -3px; }
   .prog-item.pullable:hover { box-shadow: 0 0 0 1px var(--color--orange), 5px 5px 0 var(--color--orange); translate: -2px -3px; }
   .rows .row.pullable:hover { background: var(--color--orange-dim); box-shadow: -4px 0 0 var(--color--orange); }
   .ledger tbody tr.pullable:hover > * { background: var(--color--orange-dim); }
@@ -1933,6 +1933,8 @@ html.is-pulling { overflow: hidden; }
   border-radius: 12px; background: var(--color--charcoal-2); border: 1px solid var(--color--line-strong);
 }
 .pull__photo img, .pull__photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0b0b0b; }
+/* an analytics screenshot keeps all of its numbers in view */
+.pull__body--shot .pull__photo img { object-fit: contain; }
 .pull__thumbs { gap: .45rem; }
 .pull__thumbs .thumb { width: 42px; border-radius: 6px; }
 .pull__photo .travel__mono { font-size: clamp(5rem, 22vw, 8.5rem); }

@@ -591,7 +591,7 @@
   /* a travel card lists its pictures in data-photos (file names, no extension), with data-alts as the captions.
      data-video adds one clip at the end. Files live in assets/travel, thumbnails end in -t.jpg */
   var travelMedia = function (el) {
-    var base = 'assets/travel/';
+    var base = el.getAttribute('data-base') || 'assets/travel/'; /* a card can point at another folder, the analytics shots use assets/ugc/ */
     var names = (el.getAttribute('data-photos') || '').split('|').filter(Boolean);
     var alts = (el.getAttribute('data-alts') || '').split('|');
     var out = names.map(function (n, i) { return { src: base + n + '.jpg', thumb: base + n + '-t.jpg', alt: alts[i] || '' }; });
@@ -665,7 +665,7 @@
         var k = KINDS[i];
         if (!el.matches(k.sel)) continue;
         if (k.type !== 'data') return { kind: k.kind, type: k.type, sel: k.sel };
-        var isPhoto = el.classList.contains('travel__card') || el.classList.contains('hist__stop') || el.classList.contains('lo-snap');
+        var isPhoto = el.classList.contains('travel__card') || el.classList.contains('hist__stop') || el.classList.contains('lo-snap') || el.classList.contains('ugc-shot__card');
         return { kind: el.getAttribute('data-pull'), type: isPhoto ? 'photo' : 'feature', sel: k.sel };
       }
       return null;
@@ -717,6 +717,7 @@
         var note = document.createElement('p');
         note.className = 'pull__note';
         body.classList.add('pull__body--photo');
+        if (el.classList.contains('ugc-shot__card')) body.classList.add('pull__body--shot'); /* a screenshot is shown whole, never cropped */
         body.textContent = '';
         body.appendChild(frame);
         var thumbs = null, show = null;
