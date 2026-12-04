@@ -1219,7 +1219,7 @@ html.has-loader:not(.is-loaded) .peak { opacity: 0; transform: translateY(14px);
   gap: .8rem;
   min-width: 0;
 }
-.lo-tile--travel, .lo-tile--ask, .lo-tile--air { grid-column: 1 / -1; }
+.lo-tile--travel, .lo-tile--ask, .lo-tile--air, .lo-tile--hist { grid-column: 1 / -1; }
 .lo-tile--air {
   flex-direction: row;
   align-items: center;
@@ -1252,6 +1252,31 @@ html.has-loader:not(.is-loaded) .peak { opacity: 0; transform: translateY(14px);
 .tag--link:hover, .tag--link:focus-visible { border-color: var(--color--orange); color: var(--color--white); }
 .tooltip-trigger { font-weight: 600; color: var(--color--white); }
 .lo-tile .tooltip-trigger::after { z-index: 20; }
+
+/* history: four places I have stood in, each one a link */
+.hist { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; margin-top: .4rem; }
+.hist__stop {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  padding: 1rem 1.1rem 1.1rem;
+  background: var(--color--charcoal);
+  border: 1px solid var(--color--line-strong);
+  border-radius: 12px;
+  transition: border-color .2s ease, translate .2s ease;
+}
+.hist__yr { font-family: var(--font--mono); font-size: var(--fs-mono); letter-spacing: .2em; color: var(--color--orange); }
+.hist__name {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem;
+  font-family: var(--font--main); font-weight: 700; text-transform: uppercase; font-size: 1.3rem; line-height: 1;
+}
+.hist__text { color: var(--color--off-white-darker); font-size: var(--fs-small); }
+.hist__stop:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 3px; }
+@media (hover: hover) {
+  .hist__stop:hover { border-color: var(--color--orange); translate: 0 -3px; }
+}
+@media (max-width: 1000px) { .hist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .hist { grid-template-columns: minmax(0, 1fr); } }
 
 /* travel: a coverflow track with dots, every card pulls out */
 .travel { --cw: clamp(190px, 26vw, 250px); display: flex; flex-direction: column; gap: .8rem; min-width: 0; }
@@ -1730,7 +1755,7 @@ html.is-pulling { overflow: hidden; }
 /* the "you bagged one" glow: a soft orange aura and two rings that burst out when the card lands */
 .pull__glow {
   position: absolute; inset: 0; border-radius: 24px; pointer-events: none; opacity: 0;
-  box-shadow: 0 0 48px 10px rgba(204, 100, 55, .55);
+  box-shadow: 0 0 44px 6px rgba(204, 100, 55, .4);
 }
 .pull__ring {
   position: absolute; inset: -6%; border: 2px solid var(--color--orange); border-radius: 36px; pointer-events: none; opacity: 0;
@@ -1738,8 +1763,8 @@ html.is-pulling { overflow: hidden; }
 .pull.is-bagged .pull__glow { animation: pullGlow 2.8s ease-in-out .35s infinite; }
 .pull.is-bagged .pull__ring { animation: pullRing 1.2s cubic-bezier(.2, .7, .3, 1) .15s both; }
 .pull.is-bagged .pull__ring--2 { animation-delay: .4s; }
-@keyframes pullGlow { 0%, 100% { opacity: .3; } 50% { opacity: .85; } }
-@keyframes pullRing { from { opacity: .9; scale: .85; } to { opacity: 0; scale: 1.45; } }
+@keyframes pullGlow { 0%, 100% { opacity: .15; } 50% { opacity: .55; } }
+@keyframes pullRing { from { opacity: .5; scale: .85; } to { opacity: 0; scale: 1.45; } }
 
 /* travel cards pulled out: the picture (or the state mark) fills the card */
 .pull__body--photo { gap: .8rem; }
@@ -1771,6 +1796,7 @@ html.is-pulling { overflow: hidden; }
 :root[data-theme="light"] .row__idx,
 :root[data-theme="light"] .camp-tag,
 :root[data-theme="light"] .lo-tile__label,
+:root[data-theme="light"] .hist__yr,
 :root[data-theme="light"] .travel__st,
 :root[data-theme="light"] .toast__t,
 :root[data-theme="light"] .ugc-now__kicker,
