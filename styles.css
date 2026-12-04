@@ -1752,7 +1752,7 @@ html.has-cursor .cursor { opacity: .9; }
 .pullable:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 4px; }
 .pullable.is-pulled { opacity: .2; }
 @media (hover: hover) {
-  .project.pullable:hover, .feature.pullable:hover, .travel__card.pullable:hover, .hist__stop.pullable:hover, .lo-snap.pullable:hover { border-color: var(--color--orange); box-shadow: 6px 6px 0 var(--color--orange); translate: -2px -3px; }
+  .project.pullable:hover, .feature.pullable:hover, .panel.pullable:hover, .travel__card.pullable:hover, .hist__stop.pullable:hover, .lo-snap.pullable:hover { border-color: var(--color--orange); box-shadow: 6px 6px 0 var(--color--orange); translate: -2px -3px; }
   .prog-item.pullable:hover { box-shadow: 0 0 0 1px var(--color--orange), 5px 5px 0 var(--color--orange); translate: -2px -3px; }
   .rows .row.pullable:hover { background: var(--color--orange-dim); box-shadow: -4px 0 0 var(--color--orange); }
   .ledger tbody tr.pullable:hover > * { background: var(--color--orange-dim); }
@@ -1804,6 +1804,13 @@ html.is-pulling { overflow: hidden; }
 .pull__body--prog ul { display: flex; flex-direction: column; gap: .75rem; }
 .pull__body--prog li { display: flex; gap: .7rem; font-size: var(--fs-small); color: var(--color--off-white-darker); }
 .pull__body--prog li::before { content: "\2192"; color: var(--color--orange); }
+/* the lifestyle panel on the pulled card */
+.pull__body--panel { gap: 1rem; }
+.pull__body--panel .panel__num { display: none; } /* the card's own header already says Content 02 */
+.pull__body--panel > div { display: flex; flex-direction: column; gap: .7rem; }
+.pull__body--panel .panel__title { font-size: clamp(1.8rem, 5vw, 2.4rem); }
+.pull__body--panel .panel__body { max-width: none; font-size: var(--fs-small); }
+.pull__body--panel .panel__foot { flex-direction: column; align-items: flex-start; }
 /* a leadership row on the pulled card, stacked instead of in columns */
 .pull__body--row { gap: .7rem; }
 .pull__body--row .row__title { font-size: clamp(1.5rem, 4.4vw, 2rem); }

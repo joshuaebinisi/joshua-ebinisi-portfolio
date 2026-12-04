@@ -605,7 +605,7 @@
       el.tabIndex = 0;
       el.setAttribute('aria-haspopup', 'dialog');
       if (el.tagName !== 'TR' && el.tagName !== 'BUTTON') {
-        var t = el.querySelector('.project__name, .aside-card__title, .feature__role, .row__title');
+        var t = el.querySelector('.project__name, .aside-card__title, .feature__role, .row__title, .panel__title');
         el.setAttribute('role', 'group');
         el.setAttribute('aria-label', (t ? textOf(t) : 'Card') + ', press Enter to pull the card out');
       }
@@ -693,15 +693,16 @@
         if (k.type === 'feature') body.classList.add('pull__body--feature');
         if (k.kind === 'Program') body.classList.add('pull__body--prog');
         if (k.kind === 'Leadership') body.classList.add('pull__body--row');
+        if (el.classList.contains('panel')) body.classList.add('pull__body--panel');
         Array.prototype.forEach.call(body.querySelectorAll('[id], [tabindex]'), function (n) { n.removeAttribute('id'); n.removeAttribute('tabindex'); });
-        var h = body.querySelector('.project__name, .aside-card__title, .feature__role, .row__title');
+        var h = body.querySelector('.project__name, .aside-card__title, .feature__role, .row__title, .panel__title');
         if (h && k.kind === 'Leadership' && h.firstChild) title = h.firstChild.textContent.trim(); /* the small line under the role stays out of the title */
         else title = h ? textOf(h) : '';
       }
       var group = el.getAttribute('data-pull-group');
       var all = Array.prototype.slice.call(document.querySelectorAll(group ? '[data-pull-group="' + group + '"]' : k.sel))
         .filter(function (n) { return n.getAttribute('data-pull') !== 'Next stop'; });
-      numEl.textContent = k.kind === 'Next stop' ? 'Up next' : all.length < 2 ? 'Snapshot' : 'No. ' + pad(all.indexOf(el) + 1) + ' / ' + pad(all.length);
+      numEl.textContent = el.getAttribute('data-pull-no') ? el.getAttribute('data-pull-no') : k.kind === 'Next stop' ? 'Up next' : all.length < 2 ? 'Snapshot' : 'No. ' + pad(all.indexOf(el) + 1) + ' / ' + pad(all.length);
       kindEl.textContent = k.kind;
       var camp = el.closest('[data-camp]');
       campEl.textContent = camp ? 'Camp ' + pad(+camp.getAttribute('data-camp')) + ' · ' + fmt(camp.getAttribute('data-alt')) + ' ft' : '';
