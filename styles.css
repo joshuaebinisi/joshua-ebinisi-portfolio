@@ -1278,6 +1278,24 @@ html.has-loader:not(.is-loaded) .peak { opacity: 0; transform: translateY(14px);
 }
 .hist__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .hist__yr, .hist__name, .hist__text { padding: 0 .4rem; }
+
+/* a single snapshot inside a tile, pulls out like the other cards */
+.lo-snap {
+  display: block;
+  width: min(100%, 240px);
+  margin-top: .4rem;
+  padding: .5rem .5rem .7rem;
+  text-align: left;
+  font: inherit;
+  color: var(--color--off-white);
+  background: var(--color--charcoal);
+  border: 1px solid var(--color--line-strong);
+  border-radius: 12px;
+}
+.lo-snap__photo { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; border: 1px solid var(--color--line); background: var(--color--charcoal-2); }
+.lo-snap__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.lo-snap__cap { display: block; margin: .6rem .3rem 0; font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--color--dim); }
+.lo-snap:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 3px; }
 .hist__yr { font-family: var(--font--mono); font-size: var(--fs-mono); letter-spacing: .2em; color: var(--color--orange); }
 .hist__name {
   display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem;
@@ -1693,7 +1711,7 @@ html.has-cursor .cursor { opacity: .9; }
 .pullable:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 4px; }
 .pullable.is-pulled { opacity: .2; }
 @media (hover: hover) {
-  .project.pullable:hover, .feature.pullable:hover, .travel__card.pullable:hover, .hist__stop.pullable:hover { border-color: var(--color--orange); box-shadow: 6px 6px 0 var(--color--orange); translate: -2px -3px; }
+  .project.pullable:hover, .feature.pullable:hover, .travel__card.pullable:hover, .hist__stop.pullable:hover, .lo-snap.pullable:hover { border-color: var(--color--orange); box-shadow: 6px 6px 0 var(--color--orange); translate: -2px -3px; }
   .prog-item.pullable:hover { box-shadow: 0 0 0 1px var(--color--orange), 5px 5px 0 var(--color--orange); translate: -2px -3px; }
   .ledger tbody tr.pullable:hover > * { background: var(--color--orange-dim); }
   .ledger tbody tr.pullable:hover > th { box-shadow: inset 4px 0 0 var(--color--orange); }

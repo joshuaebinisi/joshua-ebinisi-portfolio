@@ -566,7 +566,7 @@
         var k = KINDS[i];
         if (!el.matches(k.sel)) continue;
         if (k.type !== 'data') return { kind: k.kind, type: k.type, sel: k.sel };
-        var isPhoto = el.classList.contains('travel__card') || el.classList.contains('hist__stop');
+        var isPhoto = el.classList.contains('travel__card') || el.classList.contains('hist__stop') || el.classList.contains('lo-snap');
         return { kind: el.getAttribute('data-pull'), type: isPhoto ? 'photo' : 'feature', sel: k.sel };
       }
       return null;
@@ -610,7 +610,8 @@
         /* a travel card: the picture (or the state mark) fills the card, with a row of thumbnails when there is more than one */
         title = (el.getAttribute('aria-label') || '').split(', pull')[0];
         var isHist = el.classList.contains('hist__stop'); /* a history stop captions the card with its own line */
-        var status = isHist ? '' : el.querySelector('.travel__st').textContent;
+        var stEl = el.querySelector('.travel__st');
+        var status = isHist || !stEl ? '' : stEl.textContent;
         var items = travelMedia(el);
         var frame = document.createElement('div');
         frame.className = 'pull__photo';
@@ -640,7 +641,7 @@
               node.alt = m.alt;
             }
             frame.appendChild(node);
-            note.textContent = isHist ? el.querySelector('.hist__text').textContent : status + ' · ' + m.alt;
+            note.textContent = isHist ? el.querySelector('.hist__text').textContent : (status ? status + ' · ' + m.alt : m.alt);
             buttons.forEach(function (b, j) { if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
           };
           if (items.length > 1) {
@@ -676,7 +677,7 @@
       var group = el.getAttribute('data-pull-group');
       var all = Array.prototype.slice.call(document.querySelectorAll(group ? '[data-pull-group="' + group + '"]' : k.sel))
         .filter(function (n) { return n.getAttribute('data-pull') !== 'Next stop'; });
-      numEl.textContent = k.kind === 'Next stop' ? 'Up next' : 'No. ' + pad(all.indexOf(el) + 1) + ' / ' + pad(all.length);
+      numEl.textContent = k.kind === 'Next stop' ? 'Up next' : all.length < 2 ? 'Snapshot' : 'No. ' + pad(all.indexOf(el) + 1) + ' / ' + pad(all.length);
       kindEl.textContent = k.kind;
       var camp = el.closest('[data-camp]');
       campEl.textContent = camp ? 'Camp ' + pad(+camp.getAttribute('data-camp')) + ' · ' + fmt(camp.getAttribute('data-alt')) + ' ft' : '';
