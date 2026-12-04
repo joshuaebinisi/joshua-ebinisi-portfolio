@@ -140,17 +140,27 @@
 
   /* ---- Tooltip tap support (touch devices don't fire :hover) ---- */
   var tooltips = Array.prototype.slice.call(document.querySelectorAll('.tooltip-trigger'));
+  /* a click shows the tip for two seconds and then puts it away, even if the pointer or focus is still on it */
+  var tipReset = function (t) {
+    clearTimeout(t._tipTimer);
+    t.classList.remove('is-open', 'tip-off');
+  };
   tooltips.forEach(function (el) {
     el.addEventListener('click', function (e) {
       e.stopPropagation();
-      var wasOpen = el.classList.contains('is-open');
-      tooltips.forEach(function (t) { t.classList.remove('is-open'); });
-      el.classList.toggle('is-open', !wasOpen);
+      tooltips.forEach(function (t) { if (t !== el) tipReset(t); });
+      tipReset(el);
+      el.classList.add('is-open');
+      el._tipTimer = setTimeout(function () {
+        el.classList.remove('is-open');
+        el.classList.add('tip-off');
+        el.blur();
+      }, 2000);
     });
+    el.addEventListener('mouseleave', function () { tipReset(el); });
+    el.addEventListener('focus', function () { el.classList.remove('tip-off'); });
   });
-  document.addEventListener('click', function () {
-    tooltips.forEach(function (t) { t.classList.remove('is-open'); });
-  });
+  document.addEventListener('click', function () { tooltips.forEach(tipReset); });
 
   /* ---- Active section in nav ---- */
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a'));

@@ -646,6 +646,12 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   transform: translateX(-50%) translateY(0);
 }
 .tooltip-trigger:focus { outline: none; }
+/* after a click the tip is put away on a timer (see main.js), this has to come after the hover and focus rules */
+.tooltip-trigger.tip-off::after {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(10px);
+}
 
 /* signature glyph: candlestick mark, subject tied */
 .glyph { width: clamp(66px, 8vw, 104px); height: auto; }
