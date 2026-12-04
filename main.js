@@ -1050,8 +1050,9 @@
       queued = true;
       requestAnimationFrame(function () { update(); queued = false; });
     }, { passive: true });
-    if (prevBtn) prevBtn.addEventListener('click', function () { go(current - 1); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { go(current + 1); });
+    /* the arrows never run out, past the last card the next arrow starts over at the first and the previous arrow on the first goes to the last */
+    if (prevBtn) prevBtn.addEventListener('click', function () { go((current - 1 + cards.length) % cards.length); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { go((current + 1) % cards.length); });
     window.addEventListener('resize', update);
     update();
   };
