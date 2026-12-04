@@ -1015,19 +1015,24 @@
   /* ---- The question: a mailto that opens the visitor's email app with their answer ready to send ---- */
   (function () {
     var form = document.getElementById('askForm');
-    var link = document.querySelector('a[href^="mailto:"]');
+    var link = document.querySelector('#contact a[href^="mailto:"]'); /* the address that is on the contact section, not the UGC one */
     if (!form || !link) return;
     var ans = document.getElementById('askAnswer');
     var who = document.getElementById('askName');
     var note = document.getElementById('askNote');
     var to = link.getAttribute('href').replace('mailto:', '').split('?')[0];
-    ans.addEventListener('input', function () { ans.classList.remove('is-invalid'); });
+    var sendBtn = form.querySelector('button[type="submit"]');
+    /* an answer needs at least 3 letters or numbers before it can be sent */
+    var enough = function () { return (ans.value.match(/[\p{L}\p{N}]/gu) || []).length >= 3; };
+    var sync = function () { if (sendBtn) sendBtn.setAttribute('aria-disabled', enough() ? 'false' : 'true'); };
+    ans.addEventListener('input', function () { ans.classList.remove('is-invalid'); sync(); });
+    sync();
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var answer = ans.value.trim();
-      if (!answer) {
+      if (!enough()) {
         ans.classList.add('is-invalid');
-        note.textContent = 'Write your answer first, then send it.';
+        note.textContent = answer ? 'Your answer needs at least 3 letters or numbers before it can be sent.' : 'Write your answer first, then send it.';
         ans.focus();
         return;
       }

@@ -1447,6 +1447,7 @@ html.has-loader:not(.is-loaded) .peak { opacity: 0; transform: translateY(14px);
 }
 .ask__field:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 2px; }
 .ask__field.is-invalid { border-color: var(--color--orange); }
+.ask .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 .ask__row { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.2rem; margin-top: .6rem; }
 .ask__note { color: var(--color--off-white-darker); font-family: var(--font--mono); font-size: .75rem; line-height: 1.5; max-width: 40ch; }
 
@@ -1735,7 +1736,7 @@ html.has-cursor .cursor { opacity: .9; }
 .ugc-contact p { color: var(--color--off-white-darker); }
 
 /* the UGC contact is one plain button, apart from the tabs and the social links */
-.ugc-reach { grid-column: 1 / -1; display: flex; }
+.ugc-reach { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.2rem; }
 .brand-cta {
   display: inline-flex; align-items: center; gap: 1.1rem;
   padding: .85rem 1.6rem .85rem .85rem;
