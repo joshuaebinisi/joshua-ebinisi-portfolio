@@ -475,9 +475,9 @@
     }
   }
 
-  /* ---- UGC switch: Talking head / Faceless, routed by #talking-head and #faceless ---- */
+  /* ---- UGC switch: Faceless / Talking head, Faceless first, routed by #faceless and #talking-head ---- */
   (function () {
-    var KEYS = ['talking-head', 'faceless'];
+    var KEYS = ['faceless', 'talking-head'];
     var card = document.getElementById('ugc');
     var tabs = KEYS.map(function (k) { return document.getElementById('tab-' + k); });
     var panes = KEYS.map(function (k) { return document.getElementById('panel-' + k); });
