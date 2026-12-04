@@ -24,7 +24,7 @@
   --color--off-white: #edebe7;
   --color--off-white-darker: #dfddd9;
   --color--charcoal: #272a2a;
-  --color--orange: #FF6B4A;
+  --color--orange: #FF8A6B;
 
   --font--main: "Pragmatica Cond", "Archivo Narrow", Arial, sans-serif;
   --font--body: "Pragmatica", "Archivo", Arial, sans-serif;
@@ -35,10 +35,10 @@
   --color--line: rgba(223, 221, 217, .14);
   --color--line-strong: rgba(223, 221, 217, .28);
   --color--dim: #8f918e;
-  --color--orange-dim: rgba(255, 107, 74, .16);
-  --color--orange-ink: #FF6B4A; /* orange used for small text; light mode swaps in a darker one */
+  --color--orange-dim: rgba(255, 138, 107, .16);
+  --color--orange-ink: #FF8A6B; /* orange used for small text; light mode swaps in a darker one */
   --color--nav-bg: rgba(11, 11, 11, .9);
-  --color--on-accent: #0b0b0b; /* dark text on the orange fills, white only reaches 2.8:1 on this coral */
+  --color--on-accent: #0b0b0b; /* dark text on the orange fills, white only reaches 2.4:1 on this coral */
 
   /* --- mountain (flat tones, no gradients) --- */
   --mtn-far: #1c1e1e;
@@ -85,7 +85,7 @@
   --color--line: rgba(11, 11, 11, .12);
   --color--line-strong: rgba(11, 11, 11, .26);
   --color--dim: #4d504d;
-  --color--orange-ink: #b8381b; /* a deeper shade of #FF6B4A so small text keeps 5:1 on the pale page */
+  --color--orange-ink: #b8381b; /* a deeper shade of the coral so small text keeps 5:1 on the pale page */
   --color--on-accent: #0b0b0b; /* dark text on the orange fills reads better than white on pale pages */
   --color--nav-bg: rgba(244, 242, 238, .9);
   --mtn-far: #e3dfd8;
@@ -1915,7 +1915,7 @@ html.is-pulling { overflow: hidden; }
 /* the "you bagged one" glow: a soft orange aura and two rings that burst out when the card lands */
 .pull__glow {
   position: absolute; inset: 0; border-radius: 24px; pointer-events: none; opacity: 0;
-  box-shadow: 0 0 32px 2px rgba(255, 107, 74, .2);
+  box-shadow: 0 0 32px 2px rgba(255, 138, 107, .2);
 }
 .pull__ring {
   position: absolute; inset: -6%; border: 2px solid var(--color--orange); border-radius: 36px; pointer-events: none; opacity: 0;

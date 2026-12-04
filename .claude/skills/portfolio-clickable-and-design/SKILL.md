@@ -61,7 +61,7 @@ Videos are scaled to 720 wide, libx264 crf 29, with a poster and a thumbnail.
 
 ## 3. Design rules
 
-- Dark theme first, light theme through the `data-theme="light"` variables in `:root`. One accent colour, `--color--orange` (currently `#FF6B4A`), used through the variable only, never as a hex in a rule. Text on an orange fill is `--color--on-accent` (dark). Small orange text uses `--color--orange-ink`, which light mode swaps for a deeper shade so it stays readable.
+- Dark theme first, light theme through the `data-theme="light"` variables in `:root`. One accent colour, `--color--orange` (currently `#FF8A6B`), used through the variable only, never as a hex in a rule. Text on an orange fill is `--color--on-accent` (dark). Small orange text uses `--color--orange-ink`, which light mode swaps for a deeper shade so it stays readable.
 - Flat colours only, no gradients. Cards are `--color--charcoal` with a 1px line and 12 to 14px radius. Labels are mono, uppercase, wide letter spacing. Fonts are Archivo Narrow, Archivo and Roboto Mono.
 - Hover pushout is `box-shadow: 6px 6px 0 var(--color--orange); translate: -2px -3px`. Keep a visible `:focus-visible` outline in orange. Respect `prefers-reduced-motion`.
 - Mouse-only effects must not rely on `(hover: hover)` alone, because the in-app browser reports no hover. Use pointer events for the mouse case.

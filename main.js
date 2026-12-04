@@ -310,6 +310,7 @@
   var hud = document.getElementById('hud');
   var seen = {};
   var seenCount = 0;
+  var manRest = null; /* set by the mountain block, moves the stick man to the layer that has been completed */
   var jumping = false;
   var jumpTimer = null;
   var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
@@ -358,6 +359,7 @@
     seen[n] = true;
     seenCount++;
     mark(n);
+    if (manRest) manRest();
     toast('Camp ' + (n < 10 ? '0' + n : n) + ' reached', el.getAttribute('data-name') + ' \u00B7 ' + fmt(el.getAttribute('data-alt')) + ' ft', '\u25B2');
     if (seenCount === TOTAL_CAMPS) {
       setTimeout(function () { toast('Mountain cleared', 'All 8 camps visited', '\u2726'); }, 3900);
@@ -403,11 +405,12 @@
   var peak = document.getElementById('peak');
   var tip = document.getElementById('peakTip');
   var stage = peak ? peak.querySelector('.peak__stage') : null;
-  /* the stick man slides down to the layer that is pointed at, climbs back up for a higher one, and goes home to the flag when nothing is pointed at */
+  /* the stick man slides down to the layer that is pointed at and climbs back up for a higher one.
+     When nothing is pointed at he waits on the layer of the furthest camp that has been reached, and once all eight are done he goes back up to the flag */
   var man = document.getElementById('peakMan');
   var MAN_HOME = [335, 68];
   var MAN_TRAIL = [[363, 150], [401, 210], [443, 270], [465, 330], [512, 390], [567, 450], [617, 510], [638, 541]]; /* feet on the right slope at each layer, and on the top edge of the last one so he never sinks into the mountain */
-  var manAt = -1, manSettle = null, manHomeTimer = null;
+  var manAt = -1, manSettle = null, manHomeTimer = null, manPointed = false;
   var manTo = function (i) {
     if (!man || i === manAt) return;
     var down = i > manAt; /* the flag counts as above layer 01 */
@@ -422,11 +425,19 @@
       man.classList.add(i < 0 ? 'is-top' : 'is-hold');
     }, 820);
   };
+  /* where he waits, the layer of the furthest camp reached, or the flag at the start and again when every camp is done */
+  var manRestIndex = function () {
+    if (seenCount >= TOTAL_CAMPS) return -1;
+    var top = -1;
+    for (var n = 1; n <= TOTAL_CAMPS; n++) if (seen[n]) top = n - 1;
+    return top;
+  };
+  manRest = function () { if (!manPointed) manTo(manRestIndex()); };
   var setHot = function (i, on) {
     [bands[i], legendLinks[i]].forEach(function (el) { if (el) el.classList.toggle('is-hot', on); });
     clearTimeout(manHomeTimer);
-    if (on) manTo(i);
-    else manHomeTimer = setTimeout(function () { manTo(-1); }, 180);
+    if (on) { manPointed = true; manTo(i); }
+    else manHomeTimer = setTimeout(function () { manPointed = false; manTo(manRestIndex()); }, 180);
   };
   var labelFor = function (i) {
     var a = legendLinks[i];
