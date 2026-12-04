@@ -33,7 +33,7 @@ Small touches: achievement toasts as you reach each camp, scroll reveals, tilt a
 * Anything with a `data-pull` attribute (plus `data-pull-group` to set which cards the arrows step through) becomes a pull card. The travel cards use it.
 * Travel photos go in `assets/travel/`. In each `.travel__card`, swap the `<i class="travel__mono">` placeholder inside `.travel__art` for an `<img>`. The CSS crops it to fit, and the pulled card clones that same box, so the photo carries over on its own.
 * The "What surprised you about me the most?" form builds a `mailto:` link from the email address already on the page, so nothing is stored and no third party is involved. If a hosted form service is wanted later, swap the handler in the question block near the end of `main.js`.
-* The playlist link for the jazz tile is not added yet. Put it in the `lo-links` row of the Music tile.
+* The Music tile links to the Spotify playlist, with the tracking parameters (`si`, `utm_source`, `pi`) trimmed off the copied share link.
 * The mountain art is a flat SVG in the hero of `index.html`. The camp list (names and altitudes) lives in the `data-camp`, `data-alt`, and `data-name` attributes on each section.
 
 ## How to Run Locally
