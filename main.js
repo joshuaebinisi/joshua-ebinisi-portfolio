@@ -1087,6 +1087,26 @@
     carousel({ track: 'travelTrack', dots: 'travelDots', prev: 'travelPrev', next: 'travelNext', cards: '.travel__card', onActive: renderShots });
   })();
 
+  /* jazz styles: a tap or click opens the artists under that style and closes the others (hover and keyboard focus are handled in the stylesheet) */
+  (function () {
+    var rows = Array.prototype.slice.call(document.querySelectorAll('.lo-genres > div'));
+    rows.forEach(function (row) {
+      var btn = row.querySelector('button');
+      if (!btn) return;
+      row.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') row.classList.add('is-hover'); });
+      row.addEventListener('pointerleave', function () { row.classList.remove('is-hover'); });
+      btn.addEventListener('click', function () {
+        var open = !row.classList.contains('is-open');
+        rows.forEach(function (r) {
+          r.classList.remove('is-open');
+          var b = r.querySelector('button');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+        if (open) { row.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
+      });
+    });
+  })();
+
   /* history slides the same way */
   carousel({ track: 'histTrack', dots: 'histDots', prev: 'histPrev', next: 'histNext', cards: '.hist__stop' });
 

@@ -1291,10 +1291,32 @@ html.has-loader:not(.is-loaded) .peak { opacity: 0; transform: translateY(14px);
 .lo-tile__text { color: var(--color--off-white-darker); max-width: 62ch; }
 .lo-link { color: var(--color--white); border-bottom: 1px solid var(--color--orange); transition: color .2s ease; }
 .lo-link:hover, .lo-link:focus-visible { color: var(--color--orange); }
-.lo-genres { margin: .2rem 0 0; display: flex; flex-direction: column; gap: .6rem; }
-.lo-genres > div { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: .8rem; align-items: baseline; }
-.lo-genres dt { font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--color--orange); }
-.lo-genres dd { margin: 0; color: var(--color--off-white); }
+/* each style of jazz is a row, the artists slide open under it on hover, on keyboard focus, or on a tap */
+.lo-genres { margin: .2rem 0 0; display: flex; flex-direction: column; gap: .5rem; }
+.lo-genres > div { border: 1px solid var(--color--line); border-radius: 14px; transition: border-color .2s ease; }
+.lo-genres dt { margin: 0; font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--color--orange); }
+.lo-genres dt button {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  width: 100%; padding: .75rem 1rem;
+  background: none; border: 0; border-radius: 14px;
+  font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-align: left;
+  cursor: pointer;
+}
+.lo-genres dt button::after { content: "+"; font-size: 1.1rem; line-height: 1; transition: transform .25s ease; }
+.lo-genres dt button:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 2px; }
+.lo-genres dd { margin: 0; padding: 0 1rem; max-height: 0; overflow: hidden; opacity: 0; color: var(--color--off-white); transition: max-height .3s ease, opacity .25s ease, padding .3s ease; }
+.lo-genres > div.is-open { border-color: var(--color--orange); }
+.lo-genres > div.is-open dd { max-height: 8rem; opacity: 1; padding: 0 1rem .85rem; }
+.lo-genres > div.is-open dt button::after { transform: rotate(45deg); }
+.lo-genres > div:has(button:focus-visible) { border-color: var(--color--orange); }
+.lo-genres > div:has(button:focus-visible) dd { max-height: 8rem; opacity: 1; padding: 0 1rem .85rem; }
+/* is-hover is set from a mouse pointer only, so a tap on a phone does not leave a row stuck open */
+.lo-genres > div.is-hover { border-color: var(--color--orange); }
+.lo-genres > div.is-hover dd { max-height: 8rem; opacity: 1; padding: 0 1rem .85rem; }
+.lo-genres > div.is-hover dt button::after { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) {
+  .lo-genres dd, .lo-genres dt button::after { transition: none; }
+}
 .lo-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .3rem; }
 .tag--link { display: inline-flex; align-items: center; gap: .4rem; transition: border-color .2s ease, color .2s ease; }
 .tag--link:hover, .tag--link:focus-visible { border-color: var(--color--orange); color: var(--color--white); }
