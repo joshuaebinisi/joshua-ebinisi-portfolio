@@ -35,7 +35,8 @@ Small touches: achievement toasts as you reach each camp, scroll reveals, tilt a
 * Photos were resized and their metadata (including location) was stripped with ffmpeg before they went in. Do the same for new ones, for example `ffmpeg -i in.jpg -map_metadata -1 -vf "scale=900:-2" -q:v 4 out.jpg`.
 * The carousel starts on the next stop (Guatemala) and then follows the order of the cards in `index.html`.
 * The flight clip sits in the Flying tile (`assets/travel/flight.mp4`).
-* The tiles in the left-out card run Travel, Flying, History, Markets, Music, Comedy, Soccer, then the question form. Move a whole `<section class="lo-tile">` to reorder them.
+* The tiles in the left-out card run Travel, Flying, History, Markets, Soccer, Jazz, Comedy, then the question form. Pairs sit side by side and stretch to the same height, so move a whole `<section class="lo-tile">` to reorder them. The Jazz clip is `assets/travel/jazz-club.mp4`.
+* The two analytics screenshots on the faceless side live in `assets/ugc/` (metadata stripped).
 * History is a second carousel built from the same `carousel()` function in `main.js` as Travel. Each stop is a `.hist__stop` button with its own `data-photos`, so a new one only needs a photo and a short line of text.
 * The "What surprised you about me the most?" form builds a `mailto:` link from the email address already on the page, so nothing is stored and no third party is involved. If a hosted form service is wanted later, swap the handler in the question block near the end of `main.js`.
 * The Music tile links to the Spotify playlist, with the tracking parameters (`si`, `utm_source`, `pi`) trimmed off the copied share link.
