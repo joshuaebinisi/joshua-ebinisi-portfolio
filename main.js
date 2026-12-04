@@ -963,8 +963,9 @@
       var c = cards[i], items = travelMedia(c);
       var place = (c.getAttribute('aria-label') || '').split(', pull')[0];
       shotBox.textContent = '';
-      if (!items.length) {
-        shotCap.textContent = c.classList.contains('travel__card--next') ? 'No photos yet. Those come after the trip.' : 'Photos from here are on the way.';
+      var upNext = c.classList.contains('travel__card--next'); /* the globe on the next stop is a stand-in, so it stays out of the strip */
+      if (upNext || !items.length) {
+        shotCap.textContent = upNext ? 'No photos yet. Those come after the trip.' : 'Photos from here are on the way.';
         return;
       }
       var n = items.filter(function (m) { return !m.video; }).length;

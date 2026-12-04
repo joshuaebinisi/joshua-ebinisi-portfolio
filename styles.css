@@ -1721,6 +1721,9 @@ html.has-cursor .cursor { opacity: .9; }
 .ugc-contact__title { font-family: var(--font--main); font-weight: 700; text-transform: uppercase; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1; margin-bottom: .4rem; }
 .ugc-contact p { color: var(--color--off-white-darker); }
 
+/* the UGC contact is one plain button, apart from the tabs and the social links */
+.ugc-reach { grid-column: 1 / -1; display: flex; }
+
 /* =============================================================
    PULL CARDS: orange pushout on hover, click to pull the card out
    and spin it like a collector card (projects, programs, logbook rows)
