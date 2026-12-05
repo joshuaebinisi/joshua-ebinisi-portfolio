@@ -24,7 +24,7 @@
   --color--off-white: #edebe7;
   --color--off-white-darker: #dfddd9;
   --color--charcoal: #272a2a;
-  --color--orange: #FFAA80;
+  --color--orange: #FBB494;
 
   --font--main: "Pragmatica Cond", "Archivo Narrow", Arial, sans-serif;
   --font--body: "Pragmatica", "Archivo", Arial, sans-serif;
@@ -35,10 +35,10 @@
   --color--line: rgba(223, 221, 217, .14);
   --color--line-strong: rgba(223, 221, 217, .28);
   --color--dim: #8f918e;
-  --color--orange-dim: rgba(255, 170, 128, .16);
-  --color--orange-ink: #FFAA80; /* orange used for small text; light mode swaps in a darker one */
+  --color--orange-dim: rgba(251, 180, 148, .16);
+  --color--orange-ink: #FBB494; /* orange used for small text; light mode swaps in a darker one */
   --color--nav-bg: rgba(11, 11, 11, .9);
-  --color--on-accent: #0b0b0b; /* dark text on the orange fills, white only reaches 1.9:1 on this apricot */
+  --color--on-accent: #0b0b0b; /* dark text on the orange fills, white only reaches 1.7:1 on this apricot */
 
   /* --- mountain (flat tones, no gradients) --- */
   --mtn-far: #1c1e1e;
@@ -1915,7 +1915,7 @@ html.is-pulling { overflow: hidden; }
 /* the "you bagged one" glow: a soft orange aura and two rings that burst out when the card lands */
 .pull__glow {
   position: absolute; inset: 0; border-radius: 24px; pointer-events: none; opacity: 0;
-  box-shadow: 0 0 32px 2px rgba(255, 170, 128, .2);
+  box-shadow: 0 0 32px 2px rgba(251, 180, 148, .2);
 }
 .pull__ring {
   position: absolute; inset: -6%; border: 2px solid var(--color--orange); border-radius: 36px; pointer-events: none; opacity: 0;
