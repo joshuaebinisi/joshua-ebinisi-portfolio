@@ -45,6 +45,7 @@
   --mtn-a: #2b2f2f;
   --mtn-b: #363b3b;
   --mtn-snow: #edebe7;
+  --mtn-moon: #edebe7;
   --mtn-cloud: #3a3f3f;
   --mtn-ridge: rgba(223, 221, 217, .1);
   --mtn-edge: rgba(223, 221, 217, .3);
@@ -92,6 +93,7 @@
   --mtn-a: #d3cec5;
   --mtn-b: #c8c2b8;
   --mtn-snow: #ffffff;
+  --mtn-moon: #3a3c3b;
   --mtn-cloud: #ffffff;
   --mtn-ridge: rgba(11, 11, 11, .1);
   --mtn-edge: rgba(11, 11, 11, .28);
@@ -426,6 +428,13 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   animation-delay: var(--delay, 0s);
 }
 .hero__stars .star--accent { background: var(--color--orange); }
+/* on the pale page the stars turn into deeper, slightly larger dots so they still read */
+[data-theme="light"] .hero__stars .star {
+  background: var(--color--dim);
+  width: calc(var(--s, 3px) * 1.3);
+  height: calc(var(--s, 3px) * 1.3);
+}
+[data-theme="light"] .hero__stars .star--accent { background: var(--color--orange-ink); }
 @keyframes starFloat {
   0%, 100% { transform: translate(0, 0); opacity: var(--o, .55); }
   50% { transform: translate(var(--dx, 6px), calc(-1 * var(--dy, 12px))); opacity: 1; }
@@ -505,11 +514,23 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .peak__stage { position: relative; }
 .peak__svg { width: 100%; height: auto; overflow: visible; }
 
-.peak__sun {
-  fill: var(--color--orange);
+/* the sun by day, the moon by night, and a flat ring that swells and fades around either one so it shines in and out */
+.peak__sky {
   transform: translate(calc(var(--px) * -6px), calc(var(--py) * -4px));
   transition: transform .5s var(--ease);
 }
+.peak__daystar, .peak__night { transition: opacity 1.6s ease; }
+.peak__night { opacity: 0; }
+.peak__sky[data-sky="night"] .peak__daystar { opacity: 0; }
+.peak__sky[data-sky="night"] .peak__night { opacity: 1; }
+.peak__sun { fill: var(--color--orange); transform-box: fill-box; transform-origin: center; animation: sunBreathe 4.8s ease-in-out infinite; }
+.peak__moon { fill: var(--mtn-moon); transform-box: fill-box; transform-origin: center; animation: sunBreathe 7s ease-in-out infinite; }
+.peak__shine { fill: var(--color--orange); opacity: 0; transform-box: fill-box; transform-origin: center; animation: sunShine 4.8s ease-out infinite; }
+.peak__shine--b { animation-delay: -2.4s; }
+.peak__shine--moon { fill: var(--mtn-moon); animation: moonShine 7s ease-in-out infinite; }
+@keyframes sunBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes sunShine { 0% { transform: scale(1); opacity: .34; } 100% { transform: scale(2); opacity: 0; } }
+@keyframes moonShine { 0%, 100% { transform: scale(1.1); opacity: .08; } 50% { transform: scale(1.5); opacity: .22; } }
 .peak__far {
   transform: translate(calc(var(--px) * -10px), calc(var(--py) * -5px));
   transition: transform .5s var(--ease);

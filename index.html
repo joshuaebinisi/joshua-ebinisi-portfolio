@@ -151,7 +151,22 @@
                 <clipPath id="mtnClip"><path d="M320 40 L300 80 L284 86 L262 150 L240 162 L210 235 L186 244 L150 330 L122 338 L84 420 L56 430 L20 520 L-10 560 L-10 600 L650 600 L650 555 L610 500 L588 490 L552 420 L525 418 L490 340 L466 334 L440 260 L414 250 L388 170 L366 160 L346 100 L336 70 Z"/></clipPath>
               </defs>
 
-              <circle class="peak__sun" cx="505" cy="150" r="30"/>
+              <!-- the sun by day and the moon by night, chosen from the visitor's own clock in main.js (add ?sky=night to the address to preview the moon) -->
+              <g class="peak__sky" id="peakSky" data-sky="day" aria-hidden="true">
+                <g class="peak__daystar">
+                  <circle class="peak__shine" cx="505" cy="150" r="30"/>
+                  <circle class="peak__shine peak__shine--b" cx="505" cy="150" r="30"/>
+                  <circle class="peak__sun" cx="505" cy="150" r="30"/>
+                </g>
+                <g class="peak__night" transform="translate(505 150)">
+                  <mask id="moonMask" maskUnits="userSpaceOnUse" x="-44" y="-44" width="88" height="88">
+                    <rect x="-44" y="-44" width="88" height="88" fill="#fff"/>
+                    <circle id="moonCut" cx="-16" cy="0" r="28" fill="#000"/>
+                  </mask>
+                  <circle class="peak__shine peak__shine--moon" cx="0" cy="0" r="28"/>
+                  <circle class="peak__moon" cx="0" cy="0" r="28" mask="url(#moonMask)"/>
+                </g>
+              </g>
 
               <g class="peak__far" aria-hidden="true">
                 <path d="M-10 600 L-10 330 L50 255 L96 300 L160 215 L232 330 L262 600 Z"/>
@@ -857,7 +872,7 @@
                   <p class="lo-tile__text">I have flown a plane before, and I have 30 minutes under my belt.</p>
                 </div>
                 <figure class="lo-air__clip">
-                  <video controls playsinline loop preload="none" poster="assets/travel/flight-poster.jpg" aria-label="A short clip from the cockpit during my flight">
+                  <video controls playsinline loop preload="none" data-autoplay poster="assets/travel/flight-poster.jpg" aria-label="A short clip from the cockpit during my flight">
                     <source src="assets/travel/flight.mp4" type="video/mp4" />
                   </video>
                 </figure>
@@ -951,7 +966,7 @@
                 </div>
                 <figure class="lo-snap lo-snap--clip">
                   <div class="lo-snap__photo">
-                    <video controls playsinline loop preload="none" poster="assets/travel/jazz-club-poster.jpg" aria-label="A trio and a trumpet playing live in a small jazz club">
+                    <video controls playsinline loop preload="none" data-autoplay poster="assets/travel/jazz-club-poster.jpg" aria-label="A trio and a trumpet playing live in a small jazz club">
                       <source src="assets/travel/jazz-club.mp4" type="video/mp4" />
                     </video>
                   </div>

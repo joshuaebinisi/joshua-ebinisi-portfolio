@@ -148,14 +148,16 @@
   /* ---- Floating star field in the hero, Ciridae-style ---- */
   var starField = document.getElementById('heroStars');
   if (starField) {
-    var STAR_COUNT = 26;
+    /* the sky fills with about one star per 8,000 square pixels of the hero, never fewer than 60 and never more than 160 */
+    var STAR_COUNT = Math.max(60, Math.min(160, Math.round((starField.offsetWidth * starField.offsetHeight) / 8000)));
     for (var i = 0; i < STAR_COUNT; i++) {
       var star = document.createElement('span');
-      star.className = 'star' + (Math.random() < 0.15 ? ' star--accent' : '');
+      star.className = 'star' + (Math.random() < 0.18 ? ' star--accent' : '');
       star.style.setProperty('--x', (Math.random() * 100).toFixed(1) + '%');
       star.style.setProperty('--y', (Math.random() * 100).toFixed(1) + '%');
-      star.style.setProperty('--s', (Math.random() * 2.5 + 1.5).toFixed(1) + 'px');
-      star.style.setProperty('--o', (Math.random() * 0.4 + 0.35).toFixed(2));
+      /* most stars are small dots, a few are bigger so the sky has depth */
+      star.style.setProperty('--s', (Math.random() < 0.1 ? Math.random() * 2 + 4 : Math.random() * 2.5 + 1.8).toFixed(1) + 'px');
+      star.style.setProperty('--o', (Math.random() * 0.45 + 0.5).toFixed(2));
       star.style.setProperty('--dur', (Math.random() * 5 + 5).toFixed(1) + 's');
       star.style.setProperty('--delay', (Math.random() * -8).toFixed(1) + 's');
       star.style.setProperty('--dx', (Math.random() * 14 - 7).toFixed(1) + 'px');
@@ -163,6 +165,71 @@
       starField.appendChild(star);
     }
   }
+
+  /* ---- The sun by day and the moon by night, from the visitor's own clock ---- */
+  var sky = document.getElementById('peakSky');
+  var moonCut = document.getElementById('moonCut');
+  if (sky && moonCut) {
+    /* the moon follows the real phase, a full moon around the full phase and a crescent the rest of the month */
+    var SYNODIC = 29.530588853;
+    var NEW_MOON = Date.UTC(2000, 0, 6, 18, 14); /* a known new moon */
+    var age = (((Date.now() - NEW_MOON) / 86400000) % SYNODIC + SYNODIC) % SYNODIC;
+    var phase = age / SYNODIC; /* 0 is new and .5 is full */
+    var lit = (1 - Math.cos(2 * Math.PI * phase)) / 2;
+    if (lit >= 0.8) {
+      moonCut.setAttribute('cx', '120'); /* the cut-out slides clear of the disc, so it is a full moon */
+    } else {
+      var width = Math.max(lit, 0.16) * 2 * 28 * 0.9;
+      moonCut.setAttribute('cx', ((phase < 0.5 ? -1 : 1) * width).toFixed(1)); /* waxing is lit on the right, waning on the left */
+    }
+    var skyHint = (window.location.search.match(/[?&]sky=(day|night)/) || [])[1];
+    var setSky = function () {
+      var h = new Date().getHours();
+      sky.setAttribute('data-sky', skyHint || (h >= 6 && h < 18 ? 'day' : 'night'));
+    };
+    setSky();
+    setInterval(setSky, 60000);
+  }
+
+  /* ---- Clips play on their own while they are in front of you, muted, and stop when they scroll away ---- */
+  var autoplayInView = function (v, area, hooks) {
+    var ctl = { inView: function () { return false; } };
+    hooks = hooks || {};
+    if (reduceMotion || !('IntersectionObserver' in window)) return ctl;
+    if (navigator.connection && navigator.connection.saveData) return ctl;
+    v.muted = true; /* browsers only let a clip start by itself when it is silent, the controls turn the sound on */
+    var inView = false, userStopped = false, ourPause = false;
+    var start = function () {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+    var stop = function () {
+      if (!v.paused) { ourPause = true; v.pause(); }
+      if (hooks.onStop) hooks.onStop();
+    };
+    /* someone pressing pause on the clip keeps it paused until it has scrolled out of view and back */
+    v.addEventListener('pause', function () {
+      if (ourPause) ourPause = false;
+      else if (inView) userStopped = true;
+    });
+    v.addEventListener('playing', function () { if (hooks.onPlay) hooks.onPlay(); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        /* in front of you means half of the clip is showing, or half of the screen is full of it */
+        inView = e.isIntersecting && (e.intersectionRatio >= 0.5 || e.intersectionRect.height >= window.innerHeight * 0.5);
+        if (inView) { if (!userStopped && !document.hidden) start(); }
+        else { userStopped = false; stop(); }
+      });
+    }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+    io.observe(area || v);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { if (!v.paused) { ourPause = true; v.pause(); } }
+      else if (inView && !userStopped) start();
+    });
+    ctl.inView = function () { return inView; };
+    return ctl;
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('video[data-autoplay]'), function (v) { autoplayInView(v, v.closest('figure') || v); });
 
   /* ---- Tooltip tap support (touch devices don't fire :hover) ---- */
   var tooltips = Array.prototype.slice.call(document.querySelectorAll('.tooltip-trigger'));
@@ -637,10 +704,13 @@
       if (p && p.catch) p.catch(function () {});
     };
     var off = function () { v.pause(); v.currentTime = 0; card.classList.remove('is-playing'); };
+    /* the cover clip also plays by itself while the card is in front of you, and then the pointer leaving does not stop it */
+    var watch = autoplayInView(v, card, { onStop: function () { card.classList.remove('is-playing'); if (v.currentTime) v.currentTime = 0; } });
+    var offUnlessWatched = function () { if (!watch.inView()) off(); };
     card.addEventListener('mouseenter', on);
-    card.addEventListener('mouseleave', off);
+    card.addEventListener('mouseleave', offUnlessWatched);
     card.addEventListener('focus', on);
-    card.addEventListener('blur', off);
+    card.addEventListener('blur', offUnlessWatched);
   });
   var thumbButton = function (m, label) {
     var b = document.createElement('button');
