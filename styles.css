@@ -2012,6 +2012,9 @@ html.is-pulling { overflow: hidden; }
 .pull__body--panel .panel__body { max-width: none; font-size: var(--fs-small); }
 .pull__body--panel .panel__foot { flex-direction: column; align-items: flex-start; }
 /* a leadership row on the pulled card, stacked instead of in columns */
+/* a picture that only shows once a card is pulled out (data-pull-photo), the part that shows is set from data-pull-photo-pos */
+.pull__pic { flex: none; margin: 0; aspect-ratio: 5 / 4; overflow: hidden; border-radius: 12px; border: 1px solid var(--color--line-strong); background: #0b0b0b; }
+.pull__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pull__body--row { gap: .7rem; }
 .pull__body--row .row__title { font-size: clamp(1.5rem, 4.4vw, 2rem); }
 .pull__body--row .row__body { font-size: var(--fs-small); }

@@ -802,6 +802,12 @@
       el.classList.add('pullable');
       el.tabIndex = 0;
       el.setAttribute('aria-haspopup', 'dialog');
+      /* a hidden picture starts downloading the first time the card is pointed at, so it is ready by the time it is pulled out */
+      if (el.getAttribute('data-pull-photo')) {
+        var warm = function () { new Image().src = el.getAttribute('data-pull-photo'); el.removeEventListener('pointerenter', warm); el.removeEventListener('focus', warm); };
+        el.addEventListener('pointerenter', warm);
+        el.addEventListener('focus', warm);
+      }
       if (el.tagName !== 'TR' && el.tagName !== 'BUTTON') {
         var t = el.querySelector('.project__name, .aside-card__title, .feature__role, .row__title, .panel__title');
         el.setAttribute('role', 'group');
@@ -910,6 +916,18 @@
         var h = body.querySelector('.project__name, .aside-card__title, .feature__role, .row__title, .panel__title');
         if (h && k.kind === 'Leadership' && h.firstChild) title = h.firstChild.textContent.trim(); /* the small line under the role stays out of the title */
         else title = h ? textOf(h) : '';
+        /* a card can keep a picture back until it is pulled out. data-pull-photo is the file and data-pull-photo-pos picks the part that shows */
+        var pic = el.getAttribute('data-pull-photo');
+        if (pic) {
+          var pf = document.createElement('figure');
+          pf.className = 'pull__pic';
+          var pim = new Image();
+          pim.src = pic;
+          pim.alt = el.getAttribute('data-pull-photo-alt') || '';
+          pim.style.objectPosition = el.getAttribute('data-pull-photo-pos') || '50% 50%';
+          pf.appendChild(pim);
+          body.insertBefore(pf, body.firstChild);
+        }
       }
       var group = el.getAttribute('data-pull-group');
       var all = Array.prototype.slice.call(document.querySelectorAll(group ? '[data-pull-group="' + group + '"]' : k.sel))
