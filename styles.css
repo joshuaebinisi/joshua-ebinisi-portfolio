@@ -24,7 +24,7 @@
   --color--off-white: #edebe7;
   --color--off-white-darker: #dfddd9;
   --color--charcoal: #272a2a;
-  --color--orange: #ED8064;
+  --color--orange: #E27859;
 
   --font--main: "Pragmatica Cond", "Archivo Narrow", Arial, sans-serif;
   --font--body: "Pragmatica", "Archivo", Arial, sans-serif;
@@ -35,10 +35,10 @@
   --color--line: rgba(223, 221, 217, .14);
   --color--line-strong: rgba(223, 221, 217, .28);
   --color--dim: #8f918e;
-  --color--orange-dim: rgba(237, 128, 100, .16);
-  --color--orange-ink: #ED8064; /* orange used for small text; light mode swaps in a darker one */
+  --color--orange-dim: rgba(226, 120, 89, .16);
+  --color--orange-ink: #E27859; /* orange used for small text; light mode swaps in a darker one */
   --color--nav-bg: rgba(11, 11, 11, .9);
-  --color--on-accent: #0b0b0b; /* dark text on the orange fills, white only reaches 2.7:1 on this coral */
+  --color--on-accent: #0b0b0b; /* dark text on the orange fills, white only reaches 3:1 on this coral */
 
   /* --- mountain (flat tones, no gradients) --- */
   --mtn-far: #1c1e1e;
@@ -1777,13 +1777,13 @@ html.has-cursor .cursor { opacity: .9; }
 
 .ugc-empty { border: 1px dashed var(--color--line-strong); border-radius: 14px; padding: 1.6rem; text-align: center; color: var(--color--off-white-darker); }
 /* the two analytics screenshots on the faceless side */
-.ugc-shots { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.ugc-shots { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: .8rem; align-items: start; max-width: 34rem; }
 .ugc-shot { margin: 0; display: flex; flex-direction: column; gap: .55rem; }
 .ugc-shot a, .ugc-shot__card { display: block; width: 100%; padding: 0; font: inherit; color: inherit; text-align: left; border: 1px solid var(--color--line-strong); border-radius: 12px; overflow: hidden; background: #0b0b0b; transition: border-color .2s ease; }
 .ugc-shot a:hover, .ugc-shot a:focus-visible, .ugc-shot__card:focus-visible { border-color: var(--color--orange); }
 .ugc-shot img { display: block; width: 100%; height: auto; }
 .ugc-shot figcaption { font-family: var(--font--mono); font-size: .6875rem; line-height: 1.45; letter-spacing: .08em; color: var(--color--dim); }
-@media (max-width: 760px) { .ugc-shots { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .ugc-shots { grid-template-columns: minmax(0, 1fr); } .ugc-shot { max-width: 20rem; } }
 
 .ugc-contact {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem;
@@ -1915,7 +1915,7 @@ html.is-pulling { overflow: hidden; }
 /* the "you bagged one" glow: a soft orange aura and two rings that burst out when the card lands */
 .pull__glow {
   position: absolute; inset: 0; border-radius: 24px; pointer-events: none; opacity: 0;
-  box-shadow: 0 0 32px 2px rgba(237, 128, 100, .2);
+  box-shadow: 0 0 32px 2px rgba(226, 120, 89, .2);
 }
 .pull__ring {
   position: absolute; inset: -6%; border: 2px solid var(--color--orange); border-radius: 36px; pointer-events: none; opacity: 0;
