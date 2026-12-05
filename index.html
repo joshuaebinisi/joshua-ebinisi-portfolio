@@ -28,6 +28,11 @@
       }
     } catch (e) {}
   </script>
+  <!-- Vercel Web Analytics, page views only and no cookies. /_vercel/insights/script.js exists only on the Vercel deployment, so it 404s on a local preview. -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
