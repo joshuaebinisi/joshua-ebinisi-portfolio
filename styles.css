@@ -252,6 +252,45 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 .nav.is-stuck { border-color: var(--color--line-strong); }
 
+/* the top bar can be hidden with the small arrow at its right end, and a Show bar pill brings it back. The choice is remembered. */
+.nav { transition: border-color .3s ease, transform .4s var(--ease), opacity .3s ease, visibility 0s linear 0s; }
+html.nav-hidden .nav {
+  transform: translateY(calc(-100% - 1.2rem));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: border-color .3s ease, transform .4s var(--ease), opacity .3s ease, visibility 0s linear .4s;
+}
+html.nav-hidden { scroll-padding-top: 1.5rem; }
+.nav__hide {
+  flex: none;
+  display: inline-grid; place-items: center;
+  width: 32px; height: 32px;
+  border: 1px solid var(--color--line-strong); border-radius: 50%;
+  background: none; color: var(--color--off-white-darker);
+  cursor: pointer;
+  transition: border-color .25s ease, color .25s ease;
+}
+.nav__hide span { width: 7px; height: 7px; margin-top: 3px; border-left: 1.5px solid currentColor; border-top: 1.5px solid currentColor; transform: rotate(45deg); }
+.nav__hide:hover, .nav__hide:focus-visible { border-color: var(--color--orange); color: var(--color--white); }
+.nav__hide:focus-visible, .nav-reveal:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 3px; }
+.nav-reveal {
+  display: none;
+  position: fixed; z-index: 100; top: .7rem; right: .7rem;
+  align-items: center; gap: .55rem;
+  height: 34px; padding: 0 .95rem;
+  border: 1px solid var(--color--line-strong); border-radius: 100px;
+  background: var(--color--nav-bg);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--color--off-white-darker);
+  cursor: pointer;
+  transition: border-color .25s ease, color .25s ease;
+}
+html.nav-hidden .nav-reveal { display: inline-flex; }
+.nav-reveal:hover { border-color: var(--color--orange); color: var(--color--white); }
+.nav-reveal__chev { width: 7px; height: 7px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+
 .nav__mark {
   display: inline-flex;
   align-items: center;
@@ -437,7 +476,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 [data-theme="light"] .hero__stars .star--accent { background: var(--color--orange-ink); }
 @keyframes starFloat {
   0%, 100% { transform: translate(0, 0); opacity: var(--o, .55); }
-  50% { transform: translate(var(--dx, 6px), calc(-1 * var(--dy, 12px))); opacity: 1; }
+  35% { transform: translate(var(--dx, 6px), calc(-1 * var(--dy, 12px))); opacity: 1; }
+  70% { transform: translate(calc(var(--dx, 6px) * -.8), calc(var(--dy, 12px) * -.45)); opacity: var(--o, .55); }
 }
 
 .hero__layout {
@@ -1076,8 +1116,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .to-top { display: inline-flex; align-items: center; gap: .5rem; }
 
 /* =============================================================
-   INTRO LOADER. Space theme: dark star field, orange progress.
-   Always dark, whichever theme the page uses.
+   INTRO LOADER. Space theme: star field, orange progress.
+   Dark by default. If the page was left in light mode the loader
+   opens in light mode too (the theme is set before first paint).
    ============================================================= */
 .loader {
   --l-bg: #0b0b0b;
@@ -1098,6 +1139,15 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   cursor: pointer;
   transition: transform .9s cubic-bezier(.76, 0, .24, 1);
 }
+:root[data-theme="light"] .loader {
+  --l-bg: #f4f2ee;
+  --l-ink: #0b0b0b;
+  --l-soft: #3a3c3b;
+  --l-dim: #4d504d;
+  --l-line: rgba(11, 11, 11, .28);
+}
+:root[data-theme="light"] .loader__stars .star { width: calc(var(--s, 3px) * 1.3); height: calc(var(--s, 3px) * 1.3); }
+:root[data-theme="light"] .loader__stars .star--accent { background: var(--color--orange-ink); }
 html.has-loader { overflow: hidden; }
 html.has-loader .loader { display: flex; }
 .loader.is-done { transform: translateY(-100%); }
@@ -1306,35 +1356,52 @@ html.has-loader:not(.is-loaded) .peak { opacity: 0; transform: translateY(14px);
   background: #0b0b0b;
 }
 .lo-air__clip video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0b0b0b; }
+/* the clip is a pull card, so it is a button that pushes out on hover and pulls out whole on a click */
+button.lo-air__card { display: block; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.lo-air__card:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 4px; }
 .lo-tile__head { display: flex; flex-direction: column; gap: .7rem; max-width: 62ch; }
 .lo-tile__label { font-family: var(--font--mono); font-size: var(--fs-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--color--orange); }
 .lo-tile__title { font-family: var(--font--main); font-weight: 700; text-transform: uppercase; font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: .98; }
 .lo-tile__text { color: var(--color--off-white-darker); max-width: 62ch; }
 .lo-link { color: var(--color--white); border-bottom: 1px solid var(--color--orange); transition: color .2s ease; }
 .lo-link:hover, .lo-link:focus-visible { color: var(--color--orange); }
-/* each style of jazz is a row, the artists slide open under it on hover, on keyboard focus, or on a tap */
-.lo-genres { margin: .2rem 0 0; display: flex; flex-direction: column; gap: .5rem; }
-.lo-genres > div { border: 1px solid var(--color--line); border-radius: 14px; transition: border-color .2s ease; }
-.lo-genres dt { margin: 0; font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--color--orange); }
+/* the four styles of jazz sit side by side as small pills (they wrap on a narrow screen), and the artists drop down underneath the row
+   on a mouse hover, on keyboard focus, or on a tap. The wrapper div disappears from the layout so every pill lines up in one row
+   (order 1) and every drop down panel comes after them on its own full width line (order 2). Only the open panel has any height. */
+.lo-genres { margin: .2rem 0 0; display: flex; flex-wrap: wrap; align-items: flex-start; }
+.lo-genres > div { display: contents; }
+.lo-genres dt { order: 1; margin: 0 .5rem .5rem 0; font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--color--orange); }
 .lo-genres dt button {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  width: 100%; padding: .75rem 1rem;
-  background: none; border: 0; border-radius: 14px;
-  font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-align: left;
-  cursor: pointer;
+  display: inline-flex; align-items: center; gap: .55rem;
+  padding: .55rem .95rem;
+  background: none; border: 1px solid var(--color--line-strong); border-radius: 999px;
+  font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; white-space: nowrap;
+  cursor: pointer; transition: border-color .2s ease, background-color .2s ease;
 }
-.lo-genres dt button::after { content: "+"; font-size: 1.1rem; line-height: 1; transition: transform .25s ease; }
+/* a small chevron that points down and turns up while the panel is open */
+.lo-genres dt button::after {
+  content: ""; width: .42rem; height: .42rem; margin-top: -.15rem;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); transition: transform .25s ease, margin .25s ease;
+}
 .lo-genres dt button:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 2px; }
-.lo-genres dd { margin: 0; padding: 0 1rem; max-height: 0; overflow: hidden; opacity: 0; color: var(--color--off-white); transition: max-height .3s ease, opacity .25s ease, padding .3s ease; }
-.lo-genres > div.is-open { border-color: var(--color--orange); }
-.lo-genres > div.is-open dd { max-height: 8rem; opacity: 1; padding: 0 1rem .85rem; }
-.lo-genres > div.is-open dt button::after { transform: rotate(45deg); }
-.lo-genres > div:has(button:focus-visible) { border-color: var(--color--orange); }
-.lo-genres > div:has(button:focus-visible) dd { max-height: 8rem; opacity: 1; padding: 0 1rem .85rem; }
-/* is-hover is set from a mouse pointer only, so a tap on a phone does not leave a row stuck open */
-.lo-genres > div.is-hover { border-color: var(--color--orange); }
-.lo-genres > div.is-hover dd { max-height: 8rem; opacity: 1; padding: 0 1rem .85rem; }
-.lo-genres > div.is-hover dt button::after { transform: rotate(45deg); }
+.lo-genres dd {
+  order: 2; flex: 0 0 100%; margin: 0;
+  max-height: 0; padding: 0 1rem; overflow: hidden; opacity: 0;
+  border: 0 solid var(--color--orange); border-radius: 14px;
+  color: var(--color--off-white);
+  transition: max-height .3s ease, opacity .25s ease, padding .3s ease, margin .3s ease, border-width .3s ease;
+}
+.lo-genres > div.is-open dt button,
+.lo-genres > div.is-hover dt button,
+.lo-genres > div:has(button:focus-visible) dt button { border-color: var(--color--orange); background: var(--color--orange-dim); }
+.lo-genres > div.is-open dt button::after,
+.lo-genres > div.is-hover dt button::after,
+.lo-genres > div:has(button:focus-visible) dt button::after { transform: rotate(225deg); margin-top: .15rem; }
+.lo-genres > div.is-open dd,
+.lo-genres > div.is-hover dd,
+.lo-genres > div:has(button:focus-visible) dd { max-height: 8rem; opacity: 1; padding: .8rem 1rem; margin: 0 0 .4rem; border-width: 1px; }
+/* is-hover is set from a mouse pointer only, so a tap on a phone does not leave a panel stuck open */
 @media (prefers-reduced-motion: reduce) {
   .lo-genres dd, .lo-genres dt button::after { transition: none; }
 }
@@ -1576,6 +1643,39 @@ html.has-loader:not(.is-loaded) .peak { opacity: 0; transform: translateY(14px);
   transition: opacity .5s ease, transform .5s var(--ease);
 }
 html.has-loader:not(.is-loaded) .hud { opacity: 0; transform: translateY(14px); }
+/* clicking the tracker scrolls back to the top. The dotted line under the arrow and altitude says it is clickable, and the tip names it. */
+a.hud { text-decoration: none; cursor: pointer; transition: opacity .5s ease, transform .5s var(--ease), border-color .2s ease; }
+.hud__top { display: inline-flex; align-items: center; gap: .7rem; padding-bottom: 2px; border-bottom: 1px dashed var(--color--dim); transition: border-color .2s ease; }
+.hud::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + .55rem);
+  left: .4rem;
+  padding: 6px 12px;
+  border-radius: 3px;
+  background-color: var(--color--charcoal);
+  border: 1px solid var(--color--line-strong);
+  color: var(--color--white);
+  font-family: var(--font--mono);
+  font-size: .72rem;
+  letter-spacing: .04em;
+  text-transform: none;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity .3s var(--ease), transform .3s var(--ease);
+  pointer-events: none;
+}
+.hud:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 3px; }
+.hud:focus-visible::after { opacity: 1; visibility: visible; transform: translateY(0); }
+.hud:hover .hud__top, .hud:focus-visible .hud__top { border-color: var(--color--orange); }
+.hud:hover .hud__tent, .hud:focus-visible .hud__tent { animation: hudNudge .9s ease-in-out infinite; }
+@keyframes hudNudge { 50% { transform: translateY(-3px); } }
+@media (hover: hover) {
+  a.hud:hover { border-color: var(--color--orange); }
+  .hud:hover::after { opacity: 1; visibility: visible; transform: translateY(0); }
+}
 .hud b { color: var(--color--white); font-weight: 500; }
 .hud__alt { min-width: 7.6ch; }
 .hud__bar { width: clamp(40px, 12vw, 84px); height: 3px; border-radius: 3px; background: var(--color--line-strong); overflow: hidden; }
@@ -1798,6 +1898,12 @@ html.has-cursor .cursor { opacity: .9; }
 
 .ugc-empty { border: 1px dashed var(--color--line-strong); border-radius: 14px; padding: 1.6rem; text-align: center; color: var(--color--off-white-darker); }
 /* the two analytics screenshots on the faceless side */
+/* the two screenshots sit on the left at a small size and their numbers fill the space beside them, then stack on a narrow screen */
+.ugc-shotrow { display: grid; grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 2.4rem); align-items: start; }
+.ugc-shotfacts { display: flex; flex-direction: column; gap: 1rem; }
+.ugc-shotfacts .ugc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ugc-shotfacts .ugc-stat { height: 100%; }
+@media (max-width: 900px) { .ugc-shotrow { grid-template-columns: minmax(0, 1fr); } }
 .ugc-shots { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: .8rem; align-items: start; max-width: 34rem; }
 .ugc-shot { margin: 0; display: flex; flex-direction: column; gap: .55rem; }
 .ugc-shot a, .ugc-shot__card { display: block; width: 100%; padding: 0; font: inherit; color: inherit; text-align: left; border: 1px solid var(--color--line-strong); border-radius: 12px; overflow: hidden; background: #0b0b0b; transition: border-color .2s ease; }
@@ -1846,7 +1952,7 @@ html.has-cursor .cursor { opacity: .9; }
 .pullable:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 4px; }
 .pullable.is-pulled { opacity: .2; }
 @media (hover: hover) {
-  .project.pullable:hover, .feature.pullable:hover, .panel.pullable:hover, .travel__card.pullable:hover, .hist__stop.pullable:hover, .lo-snap.pullable:hover, .ugc-shot__card.pullable:hover { border-color: var(--color--orange); box-shadow: 6px 6px 0 var(--color--orange); translate: -2px -3px; }
+  .project.pullable:hover, .feature.pullable:hover, .panel.pullable:hover, .travel__card.pullable:hover, .hist__stop.pullable:hover, .lo-snap.pullable:hover, .ugc-shot__card.pullable:hover, .lo-air__card.pullable:hover { border-color: var(--color--orange); box-shadow: 6px 6px 0 var(--color--orange); translate: -2px -3px; }
   .prog-item.pullable:hover { box-shadow: 0 0 0 1px var(--color--orange), 5px 5px 0 var(--color--orange); translate: -2px -3px; }
   .rows .row.pullable:hover { background: var(--color--orange-dim); box-shadow: -4px 0 0 var(--color--orange); }
   .ledger tbody tr.pullable:hover > * { background: var(--color--orange-dim); }

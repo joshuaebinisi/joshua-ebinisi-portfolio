@@ -37,17 +37,17 @@
   var loader = document.getElementById('loader');
   if (loader && root.classList.contains('has-loader')) {
     var loaderStars = document.getElementById('loaderStars');
-    for (var k = 0; k < 40; k++) {
+    for (var k = 0; k < 70; k++) {
       var ls = document.createElement('span');
-      ls.className = 'star' + (Math.random() < 0.15 ? ' star--accent' : '');
+      ls.className = 'star' + (Math.random() < 0.18 ? ' star--accent' : '');
       ls.style.setProperty('--x', (Math.random() * 100).toFixed(1) + '%');
       ls.style.setProperty('--y', (Math.random() * 100).toFixed(1) + '%');
-      ls.style.setProperty('--s', (Math.random() * 2.5 + 1.5).toFixed(1) + 'px');
-      ls.style.setProperty('--o', (Math.random() * 0.4 + 0.35).toFixed(2));
+      ls.style.setProperty('--s', (Math.random() * 2.5 + 1.8).toFixed(1) + 'px');
+      ls.style.setProperty('--o', (Math.random() * 0.45 + 0.5).toFixed(2));
       ls.style.setProperty('--dur', (Math.random() * 5 + 5).toFixed(1) + 's');
       ls.style.setProperty('--delay', (Math.random() * -8).toFixed(1) + 's');
-      ls.style.setProperty('--dx', (Math.random() * 14 - 7).toFixed(1) + 'px');
-      ls.style.setProperty('--dy', (Math.random() * 10 + 6).toFixed(1) + 'px');
+      ls.style.setProperty('--dx', (Math.random() * 60 - 30).toFixed(1) + 'px');
+      ls.style.setProperty('--dy', (Math.random() * 38 + 17).toFixed(1) + 'px');
       loaderStars.appendChild(ls);
     }
 
@@ -118,6 +118,21 @@
     if (e.key === 'Escape' && nav.classList.contains('is-open')) setMenu(false);
   });
 
+  /* ---- Hide or show the top bar. The arrow at the right end of the bar hides it, the Show bar pill brings it back, and the choice is remembered ---- */
+  var navHide = document.getElementById('navHide');
+  var navShow = document.getElementById('navShow');
+  var setNavHidden = function (hidden) {
+    if (hidden) setMenu(false);
+    root.classList.toggle('nav-hidden', hidden);
+    try { localStorage.setItem('navHidden', hidden ? '1' : '0'); } catch (e) {}
+    /* keyboard focus moves to the control that is still on screen */
+    (hidden ? navShow : navHide).focus({ preventScroll: true });
+  };
+  if (navHide && navShow) {
+    navHide.addEventListener('click', function () { setNavHidden(true); });
+    navShow.addEventListener('click', function () { setNavHidden(false); });
+  }
+
   /* ---- A link marked data-jump (the last word of the Market talk question) scrolls to the question form, then puts the cursor in the answer box ---- */
   Array.prototype.forEach.call(document.querySelectorAll('a[data-jump]'), function (a) {
     a.addEventListener('click', function (e) {
@@ -160,8 +175,9 @@
       star.style.setProperty('--o', (Math.random() * 0.45 + 0.5).toFixed(2));
       star.style.setProperty('--dur', (Math.random() * 5 + 5).toFixed(1) + 's');
       star.style.setProperty('--delay', (Math.random() * -8).toFixed(1) + 's');
-      star.style.setProperty('--dx', (Math.random() * 14 - 7).toFixed(1) + 'px');
-      star.style.setProperty('--dy', (Math.random() * 10 + 6).toFixed(1) + 'px');
+      /* each star roams a wide loop, up to about 30px sideways and 55px up, so the sky keeps moving */
+      star.style.setProperty('--dx', (Math.random() * 60 - 30).toFixed(1) + 'px');
+      star.style.setProperty('--dy', (Math.random() * 38 + 17).toFixed(1) + 'px');
       starField.appendChild(star);
     }
   }
@@ -191,6 +207,28 @@
     setInterval(setSky, 60000);
   }
 
+  /* ---- A clip that is left running stops by itself after 5 plays in a row, so a forgotten video does not loop all day ----
+     the count restarts whenever the clip is paused, so only an unbroken run reaches 5 */
+  var MAX_PLAYS = 5;
+  var limitPlays = function (v, before, after) {
+    var plays = 0, last = 0;
+    v.addEventListener('timeupdate', function () {
+      var t = v.currentTime;
+      /* a loop shows up as the time jumping from the last second of the clip back to the start, a scrub from the middle does not count */
+      if (v.duration && last >= v.duration - 1 && t < last - 0.5 && ++plays >= MAX_PLAYS) {
+        plays = 0;
+        last = 0;
+        if (before) before();
+        v.pause();
+        v.currentTime = 0;
+        if (after) after();
+        return;
+      }
+      last = t;
+    });
+    v.addEventListener('pause', function () { plays = 0; last = 0; });
+  };
+
   /* ---- Clips play on their own while they are in front of you, muted, and stop when they scroll away ---- */
   var autoplayInView = function (v, area, hooks) {
     var ctl = { inView: function () { return false; } };
@@ -213,6 +251,8 @@
       else if (inView) userStopped = true;
     });
     v.addEventListener('playing', function () { if (hooks.onPlay) hooks.onPlay(); });
+    /* after 5 plays in a row it stops and stays stopped until it has scrolled out of view and back */
+    limitPlays(v, function () { ourPause = true; userStopped = true; }, hooks.onStop);
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         /* in front of you means half of the clip is showing, or half of the screen is full of it */
@@ -229,7 +269,7 @@
     ctl.inView = function () { return inView; };
     return ctl;
   };
-  Array.prototype.forEach.call(document.querySelectorAll('video[data-autoplay]'), function (v) { autoplayInView(v, v.closest('figure') || v); });
+  Array.prototype.forEach.call(document.querySelectorAll('video[data-autoplay]'), function (v) { autoplayInView(v, v.closest('figure, button') || v); });
 
   /* ---- Tooltip tap support (touch devices don't fire :hover) ---- */
   var tooltips = Array.prototype.slice.call(document.querySelectorAll('.tooltip-trigger'));
@@ -746,7 +786,7 @@
         var k = KINDS[i];
         if (!el.matches(k.sel)) continue;
         if (k.type !== 'data') return { kind: k.kind, type: k.type, sel: k.sel };
-        var isPhoto = el.classList.contains('travel__card') || el.classList.contains('hist__stop') || el.classList.contains('lo-snap') || el.classList.contains('ugc-shot__card');
+        var isPhoto = el.classList.contains('travel__card') || el.classList.contains('hist__stop') || el.classList.contains('lo-snap') || el.classList.contains('ugc-shot__card') || el.classList.contains('lo-air__card');
         return { kind: el.getAttribute('data-pull'), type: isPhoto ? 'photo' : 'feature', sel: k.sel };
       }
       return null;
@@ -818,6 +858,7 @@
               node.poster = m.poster;
               node.src = m.src;
               node.setAttribute('aria-label', m.alt);
+              limitPlays(node); /* the pulled card stops a forgotten clip after 5 plays too, and the play button starts it again */
             } else {
               node = new Image();
               node.src = m.src;
@@ -1169,14 +1210,32 @@
     carousel({ track: 'travelTrack', dots: 'travelDots', prev: 'travelPrev', next: 'travelNext', cards: '.travel__card', onActive: renderShots });
   })();
 
-  /* jazz styles: a tap or click opens the artists under that style and closes the others (hover and keyboard focus are handled in the stylesheet) */
+  /* jazz styles: the four pills sit side by side and the artists drop down under the row.
+     A tap or click opens that one and closes the others, a mouse hover opens it too, and keyboard focus is handled in the stylesheet */
   (function () {
     var rows = Array.prototype.slice.call(document.querySelectorAll('.lo-genres > div'));
+    var closeOthers = function (keep) {
+      rows.forEach(function (r) {
+        if (r === keep) return;
+        clearTimeout(r._t);
+        r.classList.remove('is-hover', 'is-open');
+        var b = r.querySelector('button');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+    };
     rows.forEach(function (row) {
       var btn = row.querySelector('button');
       if (!btn) return;
-      row.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') row.classList.add('is-hover'); });
-      row.addEventListener('pointerleave', function () { row.classList.remove('is-hover'); });
+      row.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(row._t);
+        closeOthers(row);
+        row.classList.add('is-hover');
+      });
+      /* a short pause before it closes lets the pointer cross the small gap from the pill down to its panel */
+      row.addEventListener('pointerleave', function () {
+        row._t = setTimeout(function () { row.classList.remove('is-hover'); }, 220);
+      });
       btn.addEventListener('click', function () {
         var open = !row.classList.contains('is-open');
         rows.forEach(function (r) {

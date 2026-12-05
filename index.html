@@ -20,6 +20,8 @@
     document.documentElement.classList.add('js');
     /* Apply saved theme before paint. Dark is the default. */
     try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
+    /* the top bar stays hidden if the visitor hid it last time */
+    try { if (localStorage.getItem('navHidden') === '1') document.documentElement.classList.add('nav-hidden'); } catch (e) {}
     /* Intro loader: plays on every load, never with reduced motion. The timeout is a failsafe. */
     try {
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -76,8 +78,11 @@
       <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
         <span></span><span></span><span></span>
       </button>
+      <button class="nav__hide" id="navHide" type="button" aria-label="Hide the top bar" title="Hide the top bar"><span aria-hidden="true"></span></button>
     </div>
   </header>
+  <!-- shown only while the top bar is hidden, brings it back (the choice is remembered) -->
+  <button class="nav-reveal" id="navShow" type="button" aria-label="Show the top bar"><span class="nav-reveal__chev" aria-hidden="true"></span>Show bar</button>
 
   <!-- mobile menu -->
   <nav class="menu" id="menu" aria-label="Mobile">
@@ -673,7 +678,7 @@
               <p class="ugc-now__what">UGC for consumer apps.</p>
               <dl><div><dt>Format</dt><dd>Text-chat video</dd></div><div><dt>Platforms</dt><dd>Instagram, Facebook, YouTube Shorts, Snapchat, TikTok</dd></div><div><dt>Making these since</dt><dd>October 2026</dd></div><div><dt>Status</dt><dd>Ongoing</dd></div></dl>
             </div>
-            <div class="ugc-block"><h5 class="ugc-h">Analytics screenshots in my 1st month</h5><div class="ugc-shots"><figure class="ugc-shot ugc-shot--wide"><button class="ugc-shot__card" type="button" data-pull="Analytics" data-pull-group="analytics" data-base="assets/ugc/" data-photos="faceless-youtube" data-alts="YouTube Shorts analytics with 161 subscribers and 51.2K views in the last 7 days" aria-label="YouTube Shorts analytics, pull the card out"><img src="assets/ugc/faceless-youtube.jpg" alt="" width="1000" height="864" loading="lazy" decoding="async" /></button></figure><figure class="ugc-shot"><button class="ugc-shot__card" type="button" data-pull="Analytics" data-pull-group="analytics" data-base="assets/ugc/" data-photos="faceless-instagram" data-alts="Instagram insights with 2,436,062 views over the last 90 days" aria-label="Instagram insights, pull the card out"><img src="assets/ugc/faceless-instagram.jpg" alt="" width="800" height="1600" loading="lazy" decoding="async" /></button></figure></div></div>
+            <div class="ugc-block"><h5 class="ugc-h">Analytics screenshots in my 1st month</h5><div class="ugc-shotrow"><div class="ugc-shots"><figure class="ugc-shot ugc-shot--wide"><button class="ugc-shot__card" type="button" data-pull="Analytics" data-pull-group="analytics" data-base="assets/ugc/" data-photos="faceless-youtube" data-alts="YouTube Shorts analytics with 161 subscribers and 51.2K views in the last 7 days" aria-label="YouTube Shorts analytics, pull the card out"><img src="assets/ugc/faceless-youtube.jpg" alt="" width="1000" height="864" loading="lazy" decoding="async" /></button></figure><figure class="ugc-shot"><button class="ugc-shot__card" type="button" data-pull="Analytics" data-pull-group="analytics" data-base="assets/ugc/" data-photos="faceless-instagram" data-alts="Instagram insights with 2,436,062 views over the last 90 days" aria-label="Instagram insights, pull the card out"><img src="assets/ugc/faceless-instagram.jpg" alt="" width="800" height="1600" loading="lazy" decoding="async" /></button></figure></div><div class="ugc-shotfacts"><div class="ugc-stats"><div class="ugc-stat"><b>193.0K</b><span>YouTube Shorts views</span><small>All time, as of Dec 4</small></div><div class="ugc-stat"><b>2.4M</b><span>Instagram views</span><small>Last 90 days, to Dec 3</small></div><div class="ugc-stat"><b>51.2K</b><span>YouTube Shorts views in a week</span><small>Nov 27 to Dec 4</small></div><div class="ugc-stat"><b>161</b><span>YouTube subscribers</span><small>As of Dec 4</small></div></div><p class="ugc-note">These numbers are read straight from the two dashboards next to them. Click a screenshot to pull it out and see all of it.</p></div></div></div>
           </div>
 
           <div class="ugc-pane" role="tabpanel" id="panel-talking-head" aria-labelledby="tab-talking-head" hidden>
@@ -870,12 +875,13 @@
                   <span class="lo-tile__label">Flying</span>
                   <h4 class="lo-tile__title">Watch me in the sky</h4>
                   <p class="lo-tile__text">I have flown a plane before, and I have 30 minutes under my belt.</p>
+                  <p class="lo-tile__text">One thing I love about flying is that I finally understand what it truly means to trust and enjoy the moment, and to soak in the views up with the clouds. Click the clip to pull it out.</p>
                 </div>
-                <figure class="lo-air__clip">
-                  <video controls playsinline loop preload="none" data-autoplay poster="assets/travel/flight-poster.jpg" aria-label="A short clip from the cockpit during my flight">
+                <button class="lo-air__clip lo-air__card" type="button" data-pull="Flying" data-pull-group="flying" data-video="flight" data-video-first data-video-alt="Up with the clouds, I finally understood what it means to trust and enjoy the moment" aria-label="Flying, pull the card out">
+                  <video muted loop playsinline preload="none" data-autoplay poster="assets/travel/flight-poster.jpg" aria-hidden="true" tabindex="-1">
                     <source src="assets/travel/flight.mp4" type="video/mp4" />
                   </video>
-                </figure>
+                </button>
               </section>
 
               <section class="lo-tile lo-tile--hist" aria-label="History">
@@ -964,14 +970,14 @@
                 <div class="lo-links">
                   <a class="tag tag--hot tag--link" href="https://open.spotify.com/playlist/1gj0xu23JJsLuZ6Z1fv2y7" target="_blank" rel="noopener noreferrer">Open my playlist <span class="arw" aria-hidden="true">&#8599;</span></a>
                 </div>
-                <figure class="lo-snap lo-snap--clip">
-                  <div class="lo-snap__photo">
-                    <video controls playsinline loop preload="none" data-autoplay poster="assets/travel/jazz-club-poster.jpg" aria-label="A trio and a trumpet playing live in a small jazz club">
+                <button class="lo-snap lo-snap--clip" type="button" data-pull="Jazz" data-pull-group="jazz" data-video="jazz-club" data-video-first data-video-alt="A trio and a trumpet playing live in a small jazz club" data-photos="jazz-set" data-alts="Live jazz at Blues Alley" aria-label="Jazz bars I visited, pull the card out">
+                  <span class="lo-snap__photo">
+                    <video muted loop playsinline preload="none" data-autoplay poster="assets/travel/jazz-club-poster.jpg" aria-hidden="true" tabindex="-1">
                       <source src="assets/travel/jazz-club.mp4" type="video/mp4" />
                     </video>
-                  </div>
-                  <figcaption class="lo-snap__cap">Jazz</figcaption>
-                </figure>
+                  </span>
+                  <span class="lo-snap__cap">Jazz bars I visited</span>
+                </button>
               </section>
 
               <section class="lo-tile" aria-label="Comedy">
@@ -1065,12 +1071,12 @@
   </main>
 
   <!-- altitude tracker, achievement toasts, cursor follower -->
-  <aside class="hud" id="hud" aria-label="Altitude tracker">
-    <span class="hud__tent" aria-hidden="true"></span>
-    <span class="hud__alt"><b id="hudAlt">14,000</b> ft</span>
+  <!-- the whole tracker is a link back to the top, with a dotted line under the arrow and altitude, and a tip that says so -->
+  <a class="hud" id="hud" href="#top" data-tooltip="Back to the top" aria-label="Altitude tracker, click to go back to the top">
+    <span class="hud__top"><span class="hud__tent" aria-hidden="true"></span><span class="hud__alt"><b id="hudAlt">14,000</b> ft</span></span>
     <span class="hud__bar" aria-hidden="true"><i id="hudFill"></i></span>
     <span class="hud__camps"><b id="hudCamps">0</b>/8 camps</span>
-  </aside>
+  </a>
   <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
   <!-- a project, program or strategy pulled out as a spinning collector card (built by main.js) -->
