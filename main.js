@@ -1283,7 +1283,7 @@
   /* ---- The question: a mailto that opens the visitor's email app with their answer ready to send ---- */
   (function () {
     var form = document.getElementById('askForm');
-    var link = document.querySelector('#contact a[href^="mailto:"]'); /* the address that is on the contact section, not the UGC one */
+    var link = document.querySelector('#contact a[href^="mailto:"]'); /* the address that is on the contact section */
     if (!form || !link) return;
     var ans = document.getElementById('askAnswer');
     var who = document.getElementById('askName');
