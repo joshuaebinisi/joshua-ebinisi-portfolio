@@ -1613,6 +1613,17 @@ button.lo-air__card { display: block; padding: 0; font: inherit; color: inherit;
 .resume-strip__qr img { width: 96px; height: 96px; border-radius: 6px; }
 .resume-strip__body { display: flex; flex-direction: column; gap: .35rem; flex: 1; min-width: 12rem; }
 .resume-strip__title { font-family: var(--font--main); font-weight: 700; text-transform: uppercase; font-size: 1.4rem; line-height: 1; }
+/* the strip is a pull card, the line about the phone camera only shows on the pulled card */
+.resume-strip__note { display: none; }
+.resume-strip.pullable { transition: border-color .3s ease, box-shadow .2s ease, translate .2s ease, opacity .3s ease, scale .3s ease; }
+.pull__body--resume { align-items: center; justify-content: center; text-align: center; gap: 1.1rem; }
+.pull__body--resume .resume-strip__qr { padding: .9rem; border-radius: 16px; }
+.pull__body--resume .resume-strip__qr img { width: min(15rem, 62vw); height: auto; aspect-ratio: 1; border-radius: 10px; }
+.pull__body--resume .resume-strip__body { flex: none; min-width: 0; align-items: center; gap: .6rem; }
+.pull__body--resume .kicker { display: none; } /* the card's own header already says Pocket version */
+.pull__body--resume .resume-strip__title { font-size: clamp(1.8rem, 5vw, 2.3rem); }
+.pull__body--resume .resume-strip__note { display: block; max-width: 28ch; font-family: var(--font--mono); font-size: var(--fs-mono-xs); letter-spacing: .06em; line-height: 1.6; color: var(--color--dim); }
+.pull__body--resume .btn { align-self: center; }
 
 @media (max-width: 760px) {
   .lo-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1954,7 +1965,7 @@ html.has-cursor .cursor { opacity: .9; }
 .pullable:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 4px; }
 .pullable.is-pulled { opacity: .2; }
 @media (hover: hover) {
-  .project.pullable:hover, .feature.pullable:hover, .panel.pullable:hover, .travel__card.pullable:hover, .hist__stop.pullable:hover, .lo-snap.pullable:hover, .ugc-shot__card.pullable:hover, .lo-air__card.pullable:hover { border-color: var(--color--orange); box-shadow: 6px 6px 0 var(--color--orange); translate: -2px -3px; }
+  .project.pullable:hover, .feature.pullable:hover, .panel.pullable:hover, .travel__card.pullable:hover, .hist__stop.pullable:hover, .lo-snap.pullable:hover, .ugc-shot__card.pullable:hover, .lo-air__card.pullable:hover, .resume-strip.pullable:hover { border-color: var(--color--orange); box-shadow: 6px 6px 0 var(--color--orange); translate: -2px -3px; }
   .prog-item.pullable:hover { box-shadow: 0 0 0 1px var(--color--orange), 5px 5px 0 var(--color--orange); translate: -2px -3px; }
   .rows .row.pullable:hover { background: var(--color--orange-dim); box-shadow: -4px 0 0 var(--color--orange); }
   .ledger tbody tr.pullable:hover > * { background: var(--color--orange-dim); }
@@ -2039,15 +2050,15 @@ html.is-pulling { overflow: hidden; }
 .pull__shine { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .pull__shine::before {
   content: ""; position: absolute; top: -10%; bottom: -10%; width: 32%;
-  left: calc(var(--shine, -80) * 1%); transform: skewX(-18deg); background: rgba(255, 255, 255, .07);
+  left: calc(var(--shine, -80) * 1%); transform: skewX(-18deg); background: rgba(255, 255, 255, .13);
 }
-:root[data-theme="light"] .pull__shine::before { background: rgba(255, 255, 255, .28); }
+:root[data-theme="light"] .pull__shine::before { background: rgba(255, 255, 255, .4); }
 :root[data-theme="light"] .pull__top span:last-child { color: var(--color--orange-ink); }
 
 /* the "you bagged one" glow: a soft orange aura and two rings that burst out when the card lands */
 .pull__glow {
   position: absolute; inset: 0; border-radius: 24px; pointer-events: none; opacity: 0;
-  box-shadow: 0 0 32px 2px rgba(226, 120, 89, .2);
+  box-shadow: 0 0 44px 6px rgba(226, 120, 89, .45);
 }
 .pull__ring {
   position: absolute; inset: -6%; border: 2px solid var(--color--orange); border-radius: 36px; pointer-events: none; opacity: 0;
@@ -2055,7 +2066,7 @@ html.is-pulling { overflow: hidden; }
 .pull.is-bagged .pull__glow { animation: pullGlow 2.8s ease-in-out .35s infinite; }
 .pull.is-bagged .pull__ring { animation: pullRing 1.2s cubic-bezier(.2, .7, .3, 1) .15s both; }
 .pull.is-bagged .pull__ring--2 { animation-delay: .4s; }
-@keyframes pullGlow { 0%, 100% { opacity: .08; } 50% { opacity: .32; } }
+@keyframes pullGlow { 0%, 100% { opacity: .2; } 50% { opacity: .7; } }
 @keyframes pullRing { from { opacity: .28; scale: .85; } to { opacity: 0; scale: 1.45; } }
 
 /* travel cards pulled out: the picture (or the state mark) fills the card */

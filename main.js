@@ -796,7 +796,7 @@
     /* a heading's text with line breaks read as spaces, so Governance<br>AI News Bot is not squashed together */
     var textOf = function (n) { return n.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(); };
     var S = { open: false, closing: false, src: null, last: null, ry: 0, rx: 0, vy: 0, tiltX: 0, tiltY: 0,
-              shine: -80, shineT: -80, wide: false, dragging: false, tween: null, raf: 0 };
+              shine: -80, shineT: -80, t0: 0, wide: false, dragging: false, tween: null, raf: 0 };
 
     Array.prototype.forEach.call(document.querySelectorAll(SRC), function (el) {
       el.classList.add('pullable');
@@ -809,7 +809,7 @@
         el.addEventListener('focus', warm);
       }
       if (el.tagName !== 'TR' && el.tagName !== 'BUTTON') {
-        var t = el.querySelector('.project__name, .aside-card__title, .feature__role, .row__title, .panel__title');
+        var t = el.querySelector('.project__name, .aside-card__title, .feature__role, .row__title, .panel__title, .resume-strip__title');
         el.setAttribute('role', 'group');
         el.setAttribute('aria-label', (t ? textOf(t) : 'Card') + ', press Enter to pull the card out');
       }
@@ -912,8 +912,9 @@
         if (k.kind === 'Program') body.classList.add('pull__body--prog');
         if (k.kind === 'Leadership') body.classList.add('pull__body--row');
         if (el.classList.contains('panel')) body.classList.add('pull__body--panel');
+        if (el.classList.contains('resume-strip')) body.classList.add('pull__body--resume'); /* the QR code, big and centred */
         Array.prototype.forEach.call(body.querySelectorAll('[id], [tabindex]'), function (n) { n.removeAttribute('id'); n.removeAttribute('tabindex'); });
-        var h = body.querySelector('.project__name, .aside-card__title, .feature__role, .row__title, .panel__title');
+        var h = body.querySelector('.project__name, .aside-card__title, .feature__role, .row__title, .panel__title, .resume-strip__title');
         if (h && k.kind === 'Leadership' && h.firstChild) title = h.firstChild.textContent.trim(); /* the small line under the role stays out of the title */
         else title = h ? textOf(h) : '';
         /* a card can keep a picture back until it is pulled out. data-pull-photo is the file and data-pull-photo-pos picks the part that shows */
@@ -960,6 +961,12 @@
       S.tween = { from: S.ry, to: to, t0: performance.now(), ms: ms, done: done };
     };
     var snap180 = function () { return Math.round(S.ry / 180) * 180; };
+    /* a 1.5 second sweep every 5.2 seconds, first one just after the card lands (reduced motion keeps the line off the card) */
+    var idleSweep = function (now) {
+      if (reduceMotion) return -80;
+      var p = ((now - S.t0 + 3700) % 5200) / 1500;
+      return p < 1 ? -80 + ease(p) * 260 : -80;
+    };
     var flip = function (dir) { tweenTo(snap180() + 180 * dir, 650); };
 
     var frame = function (now) {
@@ -978,9 +985,13 @@
       var ry = S.ry + (S.tween || S.dragging || reduceMotion ? 0 : S.tiltY);
       card.style.transform = 'rotateX(' + S.rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
       var m = ((ry % 360) + 360) % 360;
-      /* the glare follows the mouse while the card floats, sweeps across while it turns, and rests off the card */
-      if (!S.tween && !S.dragging && finePointer) S.shine += (S.shineT - S.shine) * 0.15;
-      else S.shine = ((m % 180) / 180) * 260 - 80;
+      /* the glare follows the mouse while the card floats, sweeps across while it turns, and when nobody is pointing at the card
+         a silver line still crosses it every few seconds (idleSweep) instead of resting off the card for good */
+      if (!S.tween && !S.dragging && finePointer) {
+        S.shine += ((S.shineT <= -79 ? idleSweep(now) : S.shineT) - S.shine) * 0.15;
+      } else if (!S.tween && !S.dragging && Math.abs(S.vy) < 0.05 && Math.abs(snap180() - S.ry) < 1) {
+        S.shine += (idleSweep(now) - S.shine) * 0.3;
+      } else S.shine = ((m % 180) / 180) * 260 - 80;
       card.style.setProperty('--shine', S.shine.toFixed(1));
       S.raf = requestAnimationFrame(frame);
     };
@@ -1003,7 +1014,7 @@
       pull.hidden = false;
       root.classList.add('is-pulling');
       S.ry = 0; S.rx = 0; S.vy = 0; S.tiltX = 0; S.tiltY = 0; S.tween = null;
-      S.shine = -80; S.shineT = -80; S.wide = k.type === 'feature';
+      S.shine = -80; S.shineT = -80; S.t0 = performance.now(); S.wide = k.type === 'feature' && !el.classList.contains('resume-strip');
       card.style.transform = '';
       layout();
       pull.classList.remove('is-bagged');
@@ -1282,7 +1293,7 @@
     /* an answer needs at least 3 letters or numbers before it can be sent */
     var enough = function () { return (ans.value.match(/[\p{L}\p{N}]/gu) || []).length >= 3; };
     var sync = function () { if (sendBtn) sendBtn.setAttribute('aria-disabled', enough() ? 'false' : 'true'); };
-    ans.addEventListener('input', function () { ans.classList.remove('is-invalid'); sync(); });
+    ans.addEventListener('input', function () { ans.classList.remove('is-invalid'); note.textContent = ''; sync(); });
     sync();
     form.addEventListener('submit', function (e) {
       e.preventDefault();
