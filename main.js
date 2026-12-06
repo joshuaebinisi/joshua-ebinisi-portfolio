@@ -133,7 +133,7 @@
     navShow.addEventListener('click', function () { setNavHidden(false); });
   }
 
-  /* ---- A link marked data-jump (the last word of the Market talk question) scrolls to the question form, then puts the cursor in the answer box ---- */
+  /* ---- A link marked data-jump (the last word of the question in the Markets tile) scrolls to the question form, then puts the cursor in the answer box ---- */
   Array.prototype.forEach.call(document.querySelectorAll('a[data-jump]'), function (a) {
     a.addEventListener('click', function (e) {
       var target = document.getElementById((a.getAttribute('href') || '').slice(1));
