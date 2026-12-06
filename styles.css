@@ -1387,20 +1387,22 @@ button.lo-air__card { display: block; padding: 0; font: inherit; color: inherit;
 .lo-genres dt button:focus-visible { outline: 2px solid var(--color--orange); outline-offset: 2px; }
 .lo-genres dd {
   order: 2; flex: 0 0 100%; margin: 0;
-  max-height: 0; padding: 0 1rem; overflow: hidden; opacity: 0;
+  max-height: 0; padding: 0 1rem; overflow: hidden; opacity: 0; visibility: hidden;
   border: 0 solid var(--color--orange); border-radius: 14px;
   color: var(--color--off-white);
-  transition: max-height .3s ease, opacity .25s ease, padding .3s ease, margin .3s ease, border-width .3s ease;
+  transition: max-height .3s ease, opacity .25s ease, padding .3s ease, margin .3s ease, border-width .3s ease, visibility 0s linear .3s;
 }
+/* the artist names in a panel are Google search links, so a closed panel is hidden (visibility) to keep its links out of the tab order,
+   and the panel also opens while a link inside it has the keyboard focus so tabbing from the pill into the names does not close it */
 .lo-genres > div.is-open dt button,
 .lo-genres > div.is-hover dt button,
-.lo-genres > div:has(button:focus-visible) dt button { border-color: var(--color--orange); background: var(--color--orange-dim); }
+.lo-genres > div:has(:focus-visible) dt button { border-color: var(--color--orange); background: var(--color--orange-dim); }
 .lo-genres > div.is-open dt button::after,
 .lo-genres > div.is-hover dt button::after,
-.lo-genres > div:has(button:focus-visible) dt button::after { transform: rotate(225deg); margin-top: .15rem; }
+.lo-genres > div:has(:focus-visible) dt button::after { transform: rotate(225deg); margin-top: .15rem; }
 .lo-genres > div.is-open dd,
 .lo-genres > div.is-hover dd,
-.lo-genres > div:has(button:focus-visible) dd { max-height: 8rem; opacity: 1; padding: .8rem 1rem; margin: 0 0 .4rem; border-width: 1px; }
+.lo-genres > div:has(:focus-visible) dd { max-height: 8rem; opacity: 1; visibility: visible; padding: .8rem 1rem; margin: 0 0 .4rem; border-width: 1px; transition-delay: 0s; }
 /* is-hover is set from a mouse pointer only, so a tap on a phone does not leave a panel stuck open */
 @media (prefers-reduced-motion: reduce) {
   .lo-genres dd, .lo-genres dt button::after { transition: none; }
