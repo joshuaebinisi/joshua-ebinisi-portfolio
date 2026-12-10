@@ -14,7 +14,7 @@ The camps, top to bottom:
 5. **Trading Desk:** Backtesting scripts, order flow analysis, and the strategy ledger.
 6. **Content:** A UGC portfolio with a Talking head and Faceless switch (`#talking-head` and `#faceless` open each side), plus my lifestyle short-form content.
 7. **Leadership:** NSBE Co-Finance Chair, Streetwise Georgia, and Earth Savers.
-8. **Base Camp:** The big "Things the resume leaves out" card (travel carousel, flying, markets, jazz, comedy, soccer, history, and a question form), with a small resume strip and QR code underneath.
+8. **Base Camp:** The big "Things my resume leaves out" card (travel carousel, flying, markets, jazz, comedy, soccer, history, and a question form), with a small resume strip and QR code underneath.
 
 Small touches: achievement toasts as you reach each camp, scroll reveals, tilt and magnetic hover effects on fine pointers, and a light and dark toggle. Projects, programs, the strategy logbook rows, the two camp cards at the top, and every travel card get an orange pushout on hover, and a click pulls the card out so you can drag it to spin it 360, tap it to flip it, or move the mouse to tilt it under a glow. Everything respects `prefers-reduced-motion`.
 
