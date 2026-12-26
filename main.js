@@ -985,6 +985,18 @@
       var ry = S.ry + (S.tween || S.dragging || reduceMotion ? 0 : S.tiltY);
       card.style.transform = 'rotateX(' + S.rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
       var m = ((ry % 360) + 360) % 360;
+      /* iOS lets a video show through the back of a turned card, so the front is hidden once it faces away */
+      card.classList.toggle('is-back', m > 90 && m < 270);
+      /* a clip stops while the card rests on its back, and carries on when the front comes round again */
+      var backUp = Math.abs(Math.round((S.tween ? S.tween.to : snap180()) / 180)) % 2 === 1;
+      Array.prototype.forEach.call(body.querySelectorAll('video'), function (v) {
+        if (backUp) { if (!v.paused) { v.dataset.flipPaused = '1'; v.pause(); } }
+        else if (v.dataset.flipPaused) {
+          delete v.dataset.flipPaused;
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+      });
       /* the glare follows the mouse while the card floats, sweeps across while it turns, and when nobody is pointing at the card
          a silver line still crosses it every few seconds (idleSweep) instead of resting off the card for good */
       if (!S.tween && !S.dragging && finePointer) {
@@ -1015,6 +1027,7 @@
       root.classList.add('is-pulling');
       S.ry = 0; S.rx = 0; S.vy = 0; S.tiltX = 0; S.tiltY = 0; S.tween = null;
       S.shine = -80; S.shineT = -80; S.t0 = performance.now(); S.wide = k.type === 'feature' && !el.classList.contains('resume-strip');
+      card.classList.remove('is-back');
       card.style.transform = '';
       layout();
       pull.classList.remove('is-bagged');

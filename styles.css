@@ -1999,6 +1999,7 @@ html.is-pulling { overflow: hidden; }
 .pull__card { position: relative; width: 100%; transform-style: preserve-3d; will-change: transform; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .pull__card.is-dragging { cursor: grabbing; }
 .pull__face { border-radius: 22px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+.pull__card.is-back .pull__face--front { visibility: hidden; }
 .pull__face--front {
   position: relative; display: flex; flex-direction: column; gap: 1rem;
   padding: 1rem 1.25rem; background: var(--color--charcoal); border: 3px solid var(--color--orange);
